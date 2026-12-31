@@ -63,6 +63,21 @@ node src/pack.js           # pages liminaires + assemblage du pack
 
 Le script signale tout débordement de page. Prérequis : Node.js, Playwright avec Chromium, `pdfunite` (poppler), accès à Google Fonts.
 
+### Bonus et diffusion
+
+```
+node src/bonus/exercices.js         # dist/bonus/exercices-calcul.pdf (réponses : python3 src/bonus/gen_subnet.py)
+node src/bonus/memo.js              # dist/bonus/memo-a4.pdf
+node src/bonus/qcm.js               # dist/bonus/banque-qcm.pdf (questions : data/qcm-banque.js)
+node src/bonus/labs.js              # dist/bonus/labs-packet-tracer.pdf + labs/NN-*/<équipement>.txt
+node src/pack.js --a4               # pack en A4 paysage, recto et verso d'une fiche sur la même feuille
+node src/pack.js --extrait          # extrait gratuit (couverture, fiches 05, 23, 34, page de présentation)
+node src/pack.js --acheteur "Nom"   # exemplaire nominatif dans dist/acheteurs/ (non versionné)
+python3 src/check-glyphs.py dist/html/*.html   # aucun caractère hors des polices chargées
+```
+
+Le lien de vente et le contact affichés dans l'extrait se règlent dans `data/vente.json`.
+
 ### Sources
 
 - `src/fiches/NN.js` : contenu d'une fiche (texte, schéma SVG, commandes, pièges, QCM)

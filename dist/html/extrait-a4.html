@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Fiches de révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: "VÉRIF. ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+
+.cover { padding-top: 14mm; }
+.cover .kicker { font-family: var(--f-title); font-weight: 600; font-size: 8pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); border-bottom: var(--hair) solid var(--ink); padding-bottom: 1.6mm; display: flex; justify-content: space-between; }
+.cover .big { font-family: var(--f-title); font-weight: 700; font-size: 64pt; line-height: .9; letter-spacing: .005em; margin-top: 10mm; }
+.cover .exam { font-family: var(--f-title); font-weight: 600; font-size: 30pt; line-height: 1; color: var(--ink-2); }
+.cover .sub { font-family: var(--f-title); font-weight: 700; font-size: 20pt; margin-top: 6mm; }
+.cover .count { margin-top: 8mm; display: flex; align-items: baseline; gap: 3mm; border-top: var(--hair) solid var(--rule); padding-top: 3mm; }
+.cover .count b { font-family: var(--f-title); font-size: 30pt; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+.cover .count span { font-size: 10pt; color: var(--ink-2); }
+table.dom { width: 100%; border-collapse: collapse; margin-top: auto; font-variant-numeric: tabular-nums; }
+table.dom th { font-family: var(--f-title); font-weight: 600; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); text-align: left; border-bottom: var(--hair) solid var(--ink); padding: 0 1mm 0.8mm; }
+table.dom td { border-bottom: var(--hair) solid var(--rule); padding: 1mm; font-size: 9pt; vertical-align: middle; }
+table.dom td.n, table.dom th.n { text-align: right; width: 12mm; }
+table.dom td.code { font-family: var(--f-title); font-weight: 600; width: 9mm; }
+table.dom td.bar { width: 30mm; }
+table.dom td.bar i { display: block; height: 2mm; background: var(--ink); }
+.cover .author { font-family: var(--f-title); font-weight: 600; font-size: 10pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-top: 2mm; }
+.cover .edition { margin-top: 4mm; font-size: 8pt; color: var(--ink-2); }
+.howto h1 { margin-top: 0; }
+.howto h2 { margin-top: 2.6mm; }
+.howto p, .howto li { font-size: 9.5pt; }
+.howto ol.parts { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm; }
+.howto ol.parts li { padding-left: 5mm; position: relative; margin-bottom: .6mm; }
+.howto ol.parts li b.k { position: absolute; left: 0; font-family: var(--f-title); color: var(--ink-2); }
+.howto table.conv { width: 100%; border-collapse: collapse; }
+.howto table.conv td { border-bottom: var(--hair) solid var(--rule); padding: .7mm 1mm; font-size: 9pt; vertical-align: top; }
+.howto table.conv td:first-child { font-family: var(--f-mono); font-size: 8.5pt; white-space: nowrap; width: 38%; }
+.howto .legal { margin-top: auto; font-size: 7.5pt; color: var(--ink-2); border-top: var(--hair) solid var(--rule); padding-top: 1.2mm; }
+table.toc { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.toc tr.d td { font-family: var(--f-title); font-weight: 600; font-size: 7.5pt; letter-spacing: .04em; text-transform: uppercase; border-bottom: var(--hair) solid var(--ink); padding: 2.4mm 1mm .8mm; }
+table.toc tr.d td.w { text-align: right; color: var(--ink-2); }
+table.toc td { border-bottom: var(--hair) solid var(--rule); padding: .75mm 1mm; font-size: 9pt; }
+table.toc td.num { font-family: var(--f-title); font-weight: 700; color: var(--accent); width: 8mm; }
+table.toc td.obj { color: var(--ink-2); font-size: 8pt; width: 24mm; }
+table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); font-weight: 600; }
+
+
+@page { size: 297mm 210mm; margin: 0; }
+.sheet { width: 297mm; height: 210mm; display: flex; break-after: page; background: var(--paper); }
+.sheet:last-child { break-after: auto; }
+.sheet .page { break-after: auto; }
+.sheet .page + .page { border-left: 0.3pt dashed var(--rule); }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="kicker"><span>Examen 200-301 · blueprint v1.1</span><span>Format A5</span></div>
+  <div class="big">CCNA</div>
+  <div class="exam">200-301</div>
+  <div class="sub">Fiches de révision · extrait gratuit</div>
+  <div class="author">Seidou Hama Abdou Rahimou</div>
+  <div class="count"><b>40</b><span>fiches recto-verso, alignées sur les six domaines de l’examen et leur pondération</span></div>
+  <table class="dom"><thead><tr><th></th><th>Domaine</th><th></th><th class="n">Poids</th><th class="n">Fiches</th></tr></thead><tbody><tr><td class="code">1.0</td><td>Network Fundamentals</td><td class="bar"><i style="width:80%"></i></td><td class="n">20 %</td><td class="n">8</td></tr><tr><td class="code">2.0</td><td>Network Access</td><td class="bar"><i style="width:80%"></i></td><td class="n">20 %</td><td class="n">8</td></tr><tr><td class="code">3.0</td><td>IP Connectivity</td><td class="bar"><i style="width:100%"></i></td><td class="n">25 %</td><td class="n">10</td></tr><tr><td class="code">4.0</td><td>IP Services</td><td class="bar"><i style="width:40%"></i></td><td class="n">10 %</td><td class="n">4</td></tr><tr><td class="code">5.0</td><td>Security Fundamentals</td><td class="bar"><i style="width:60%"></i></td><td class="n">15 %</td><td class="n">6</td></tr><tr><td class="code">6.0</td><td>Automation & Programmability</td><td class="bar"><i style="width:40%"></i></td><td class="n">10 %</td><td class="n">4</td></tr></tbody></table>
+  <p class="edition">Édition 2026 · en français</p>
+  <footer class="foot"><span class="t">CCNA 200-301 — Extrait gratuit</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg"></span></footer>
+</section>
+
+
+<section class="page recto">
+  <header class="band">
+    <span class="dom">1.0 Network Fundamentals</span>
+    <span class="obj">1.6 · 1.7 · 1.10</span>
+    <span class="num">05<small>/40</small></span>
+  </header>
+  <h1>IPv4 : sous-réseaux et adressage privé</h1>
+  <div class="attend"><span class="lbl">Ce que l’examen attend</span><p>Configurer et vérifier l’adressage IPv4 d’une interface et d’un poste client, découper un bloc en sous-réseaux et identifier les plages privées.</p></div>
+  <section><h2><span class="n">01</span>L’essentiel</h2><ol class="ess"><li>Préfixe /n : n bits réseau, h = 32 – n bits hôtes. Hôtes utilisables : 2<sup>h</sup> – 2, adresse réseau et broadcast (diffusion) exclues. Exception : /31 sur lien point à point (RFC 3021).</li>
+<li>Pas du découpage = 256 – valeur de l’octet du masque. /27 → 255.255.255.224 → pas de 32 : sous-réseaux .0, .32, .64, .96…<table class="ref"><tbody><tr><th>Préfixe</th><td>/25</td><td>/26</td><td>/27</td><td>/28</td><td>/29</td><td>/30</td></tr><tr><th>4<sup>e</sup> octet</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td></tr><tr><th>Pas</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td></tr><tr><th>Hôtes</th><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td>2</td></tr></tbody></table></li>
+<li>VLSM (Variable Length Subnet Mask, masque de longueur variable) : allouer les besoins par taille décroissante, chaque bloc commençant sur un multiple de sa taille.</li>
+<li>Plages privées RFC 1918, non routées sur Internet (NAT requis) : <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. Distinctes de <code>169.254.0.0/16</code> (APIPA, auto-attribuée sans DHCP) et de <code>127.0.0.0/8</code> (loopback).</li>
+<li>Poste client, vérifier adresse, masque, passerelle et DNS : Windows <code>ipconfig /all</code> ; Linux <code>ip addr</code>, <code>ip route</code> ; macOS <code>ifconfig</code>, <code>netstat -rn</code>.</li></ol></section>
+  <figure class="schema"><svg viewBox="0 0 124 46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan VLSM de 192.168.10.0/24">
+<defs>
+  <marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#1C1F26"/></marker>
+  <marker id="aha" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#C8432B"/></marker>
+</defs>
+<line x1="22" y1="7" x2="58" y2="7" stroke="#1C1F26" stroke-width="0.25"/><line x1="66" y1="7" x2="102" y2="7" stroke="#1C1F26" stroke-width="0.25"/><text x="40" y="5.6" font-size="2.3" text-anchor="middle" class="m">WAN1 .224/30</text><text x="24" y="10.2" font-size="2.1" class="m t2">.226</text><text x="56" y="10.2" font-size="2.1" text-anchor="end" class="m t2">.225</text><text x="84" y="5.6" font-size="2.3" text-anchor="middle" class="m">WAN2 .228/30</text><text x="68" y="10.2" font-size="2.1" class="m t2">.229</text><text x="100" y="10.2" font-size="2.1" text-anchor="end" class="m t2">.230</text><line x1="18" y1="11" x2="18" y2="17.3" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="18" cy="7" r="4"/>
+<line x1="15.52" y1="4.52" x2="20.48" y2="9.48"/>
+<line x1="15.52" y1="9.48" x2="20.48" y2="4.52"/></g><text x="16.6" y="15.4" font-size="2.6" text-anchor="end" font-weight="600">R2</text><line x1="62" y1="11" x2="62" y2="17.3" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="62" cy="7" r="4"/>
+<line x1="59.52" y1="4.52" x2="64.48" y2="9.48"/>
+<line x1="59.52" y1="9.48" x2="64.48" y2="4.52"/></g><text x="60.6" y="15.4" font-size="2.6" text-anchor="end" font-weight="600">R1</text><line x1="106" y1="11" x2="106" y2="17.3" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="106" cy="7" r="4"/>
+<line x1="103.52" y1="4.52" x2="108.48" y2="9.48"/>
+<line x1="103.52" y1="9.48" x2="108.48" y2="4.52"/></g><text x="104.6" y="15.4" font-size="2.6" text-anchor="end" font-weight="600">R3</text><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="12.5" y="17.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="14.5" y1="19" x2="21.5" y2="19" marker-end="url(#ah)"/>
+<line x1="21.5" y1="21" x2="14.5" y2="21" marker-end="url(#ah)"/></g><text x="19.2" y="16.4" font-size="2.1" class="m t2">.129</text><text x="18" y="25.6" font-size="2.5" text-anchor="middle" font-weight="600">LAN B · 50 hôtes</text><text x="18" y="28.6" font-size="2.3" text-anchor="middle" class="m">192.168.10.128/26</text><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="56.5" y="17.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="58.5" y1="19" x2="65.5" y2="19" marker-end="url(#ah)"/>
+<line x1="65.5" y1="21" x2="58.5" y2="21" marker-end="url(#ah)"/></g><text x="63.2" y="16.4" font-size="2.1" class="m t2">.1</text><text x="62" y="25.6" font-size="2.5" text-anchor="middle" font-weight="600">LAN A · 100 hôtes</text><text x="62" y="28.6" font-size="2.3" text-anchor="middle" class="m">192.168.10.0/25</text><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="100.5" y="17.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="102.5" y1="19" x2="109.5" y2="19" marker-end="url(#ah)"/>
+<line x1="109.5" y1="21" x2="102.5" y2="21" marker-end="url(#ah)"/></g><text x="107.2" y="16.4" font-size="2.1" class="m t2">.193</text><text x="106" y="25.6" font-size="2.5" text-anchor="middle" font-weight="600">LAN C · 20 hôtes</text><text x="106" y="28.6" font-size="2.3" text-anchor="middle" class="m">192.168.10.192/27</text><rect x="2" y="34" width="60" height="4.6" fill="#E9E4D8" stroke="#1C1F26" stroke-width="0.25"/><text x="32" y="37.2" font-size="2.3" text-anchor="middle">A  /25</text><rect x="62" y="34" width="30" height="4.6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/><text x="77" y="37.2" font-size="2.3" text-anchor="middle">B  /26</text><rect x="92" y="34" width="15" height="4.6" fill="#E9E4D8" stroke="#1C1F26" stroke-width="0.25"/><text x="99.5" y="37.2" font-size="2.3" text-anchor="middle">C  /27</text><rect x="107" y="34" width="1.88" height="4.6" fill="#5B6470" stroke="#1C1F26" stroke-width="0.25"/><rect x="108.88" y="34" width="1.88" height="4.6" fill="#5B6470" stroke="#1C1F26" stroke-width="0.25"/><rect x="110.75" y="34" width="11.25" height="4.6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/><text x="116.38" y="37.2" font-size="2.3" text-anchor="middle" class="t2">libre</text><line x1="2" y1="38.6" x2="2" y2="39.6" stroke="#1C1F26" stroke-width="0.25"/><text x="2" y="42" font-size="2.1" text-anchor="start" class="m">.0</text><line x1="62" y1="38.6" x2="62" y2="39.6" stroke="#1C1F26" stroke-width="0.25"/><text x="62" y="42" font-size="2.1" text-anchor="middle" class="m">.128</text><line x1="92" y1="38.6" x2="92" y2="39.6" stroke="#1C1F26" stroke-width="0.25"/><text x="92" y="42" font-size="2.1" text-anchor="middle" class="m">.192</text><line x1="107" y1="38.6" x2="107" y2="39.6" stroke="#1C1F26" stroke-width="0.25"/><text x="107" y="42" font-size="2.1" text-anchor="end" class="m">.224</text><line x1="122" y1="38.6" x2="122" y2="39.6" stroke="#1C1F26" stroke-width="0.25"/><text x="122" y="42" font-size="2.1" text-anchor="end" class="m">.255</text><line x1="108.88" y1="38.6" x2="108.88" y2="43" stroke="#5B6470" stroke-width="0.25"/><text x="108.88" y="45.2" font-size="2.2" text-anchor="end" class="t2">WAN1 et WAN2 (.224 à .231)</text>
+</svg><figcaption><b>Fig. 05</b>Plan VLSM de 192.168.10.0/24. Blocs alloués du plus grand au plus petit ; 192.168.10.232 à .255 restent libres (un /29 puis un /28).</figcaption></figure>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">13</span>
+  </footer>
+</section>
+<section class="page verso">
+  <header class="band cont">
+    <span class="dom">1.0 Network Fundamentals</span>
+    <span class="obj">1.6 · 1.7 · 1.10 — suite</span>
+    <span class="num">05<small>/40</small></span>
+  </header>
+  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> interface g0/0/1</td><td class="role">Interface LAN A</td></tr>
+<tr><td class="c"><span class="p">R1(config-if)#</span> ip address 192.168.10.1 255.255.255.128</td><td class="role">Adresse et masque décimal pointé</td></tr>
+<tr><td class="c"><span class="p">R1(config-if)#</span> no shutdown</td><td class="role">Active l’interface (éteinte par défaut)</td></tr>
+<tr><td class="c"><span class="p">SW1(config-if)#</span> ip address 192.168.10.2 255.255.255.128</td><td class="role">Adresse de gestion (SVI VLAN 1)</td></tr>
+<tr><td class="c"><span class="p">SW1(config)#</span> ip default-gateway 192.168.10.1</td><td class="role">Passerelle d’un switch L2</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface brief</td><td class="role">Adresse et état de chaque interface</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role">Adresse /25, état, ACL</td></tr>
+<tr class="show"><td class="c"><span class="p">C:\&gt;</span> ipconfig /all</td><td class="role">Paramètres IP sous Windows</td></tr></tbody></table>
+  </section>
+  <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un /27 offre 30 hôtes, pas 32 : réseau et broadcast ne s’attribuent pas.</li>
+<li>IOS refuse <code>ip address 192.168.10.1/25</code> : en IPv4, le masque s’écrit en décimal pointé.</li>
+<li><code>172.32.0.1</code> est publique : le bloc privé <code>172.16.0.0/12</code> s’arrête à 172.31.255.255.</li></ol></section>
+  <section class="qcm"><h2><span class="n">04</span>Auto-test</h2><ol class="q"><li>Un hôte est configuré en <code>172.16.45.200/21</code>. Quelle est l’adresse de broadcast de son sous-réseau ?<ul class="o four"><li><span class="l">A.</span>172.16.45.255</li><li><span class="l">B.</span>172.16.47.255</li><li><span class="l">C.</span>172.16.48.255</li><li><span class="l">D.</span>172.16.40.255</li></ul></li>
+<li>Quel masque fournit au moins 50 hôtes utilisables en gaspillant le moins d’adresses ?<ul class="o four"><li><span class="l">A.</span>255.255.255.224</li><li><span class="l">B.</span>255.255.255.128</li><li><span class="l">C.</span>255.255.255.192</li><li><span class="l">D.</span>255.255.255.240</li></ul></li>
+<li>Un poste Windows affiche <code>169.254.12.7</code>, masque <code>255.255.0.0</code>, sans passerelle. Cause la plus probable ?<ul class="o"><li><span class="l">A.</span>Adresse RFC 1918 saisie à la main</li><li><span class="l">B.</span>Masque de sous-réseau erroné</li><li><span class="l">C.</span>Serveur DNS injoignable</li><li><span class="l">D.</span>Aucune réponse DHCP reçue</li></ul></li></ol></section>
+  <p class="mnemo"><span class="lbl">Repère</span>Masques : 128 · 192 · 224 · 240 · 248 · 252 · 254 · 255 ; chaque bit divise le pas par 2.</p>
+  <div class="reponses"><p><span class="lbl">Réponses</span><span class="a">1&nbsp;B</span> /21 = pas de 8 sur le 3<sup>e</sup> octet ; 45 est dans le bloc 40–47, broadcast 172.16.47.255.</p><p><span class="a">2&nbsp;C</span> /26 = 2<sup>6</sup> – 2 = 62 hôtes ; un /27 (30 hôtes) est insuffisant.</p><p><span class="a">3&nbsp;D</span> 169.254.0.0/16 (APIPA) est auto-attribuée faute d’offre DHCP.</p></div>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">14</span>
+  </footer>
+</section>
+
+
+
+<section class="page recto">
+  <header class="band">
+    <span class="dom">3.0 IP Connectivity</span>
+    <span class="obj">3.4</span>
+    <span class="num">23<small>/40</small></span>
+  </header>
+  <h1>OSPFv2 : configuration zone unique</h1>
+  <div class="attend"><span class="lbl">Ce que l’examen attend</span><p>Configurer et vérifier OSPFv2 dans une zone unique : activation sur les interfaces, router ID, interfaces passives et propagation de la route par défaut.</p></div>
+  <section><h2><span class="n">01</span>L’essentiel</h2><ol class="ess"><li><code>router ospf 1</code> : le process ID (1 à 65535) est local au routeur et peut différer entre voisins. L’area ID, lui, doit correspondre ; en zone unique, utiliser l’area 0 (backbone). Distance administrative : 110.</li>
+<li><code>network 10.0.12.0 0.0.0.3 area 0</code> active OSPF sur toute interface dont l’adresse correspond. Le préfixe annoncé est celui de l’interface, pas celui de la commande. Variante : <code>ip ospf 1 area 0</code> sur l’interface.</li>
+<li>Wildcard mask (masque générique) = 255.255.255.255 – masque : /30 → <code>0.0.0.3</code>, /24 → <code>0.0.0.255</code>. <code>0.0.0.0</code> cible une seule adresse d’interface.</li>
+<li>Router ID (identifiant 32 bits, unique) : <code>router-id</code> manuel, sinon plus haute IP de loopback active, sinon plus haute IP d’interface active. Un nouveau RID n’est appliqué qu’après <code>clear ip ospf process</code> ou redémarrage.</li>
+<li><code>passive-interface</code> : le réseau de l’interface reste annoncé, mais aucun Hello n’est émis, donc aucun voisin ne s’y forme. À utiliser vers les LAN d’utilisateurs.</li>
+<li>Coût = bande passante de référence ÷ bande passante de l’interface. Référence par défaut : 100 Mbit/s, donc FastEthernet, GigabitEthernet et 10 GbE coûtent tous 1. <code>auto-cost reference-bandwidth</code> doit être identique sur tous les routeurs.</li></ol></section>
+  <figure class="schema"><svg viewBox="0 0 124 46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topologie OSPFv2 zone unique">
+<defs>
+  <marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#1C1F26"/></marker>
+  <marker id="aha" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#C8432B"/></marker>
+</defs>
+<rect x="30" y="1.5" width="92" height="42.5" fill="none" stroke="#5B6470" stroke-width="0.25" stroke-dasharray="1.2 0.8"/><text x="120.5" y="42" font-size="2.4" text-anchor="end" font-weight="600" class="t2">AREA 0</text><ellipse cx="7" cy="13" rx="6" ry="4.4" fill="none" stroke="#5B6470" stroke-width="0.25" stroke-dasharray="1 0.8"/><text x="7" y="13.9" font-size="2.5" text-anchor="middle" font-weight="600" class="t2">FAI</text><line x1="13" y1="13" x2="36" y2="13" stroke="#1C1F26" stroke-width="0.25"/><text x="22" y="11.5" font-size="1.9" text-anchor="middle" class="m">203.0.113.0/30</text><text x="34.6" y="16.2" font-size="2" text-anchor="end" class="m t2">.2</text><text x="7" y="20.8" font-size="2.1" text-anchor="middle" class="t2">statique</text><text x="7" y="23.6" font-size="2" text-anchor="middle" class="m t2">0.0.0.0/0</text><line x1="44" y1="13" x2="70" y2="13" stroke="#1C1F26" stroke-width="0.25"/><line x1="78" y1="13" x2="104" y2="13" stroke="#1C1F26" stroke-width="0.25"/><text x="57" y="11.5" font-size="2.2" text-anchor="middle" class="m">10.0.12.0/30</text><text x="45" y="16.2" font-size="2" class="m t2">.1</text><text x="69" y="16.2" font-size="2" text-anchor="end" class="m t2">.2</text><text x="91" y="11.5" font-size="2.2" text-anchor="middle" class="m">10.0.23.0/30</text><text x="79" y="16.2" font-size="2" class="m t2">.1</text><text x="103" y="16.2" font-size="2" text-anchor="end" class="m t2">.2</text><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="40" cy="13" r="4"/>
+<line x1="37.52" y1="10.52" x2="42.48" y2="15.48"/>
+<line x1="37.52" y1="15.48" x2="42.48" y2="10.52"/></g><text x="40" y="7" font-size="2.6" text-anchor="middle" font-weight="600">R1</text><text x="40" y="4.199999999999999" font-size="2" text-anchor="middle" class="m t2">RID 1.1.1.1</text><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="74" cy="13" r="4"/>
+<line x1="71.52" y1="10.52" x2="76.48" y2="15.48"/>
+<line x1="71.52" y1="15.48" x2="76.48" y2="10.52"/></g><text x="74" y="7" font-size="2.6" text-anchor="middle" font-weight="600">R2</text><text x="74" y="4.199999999999999" font-size="2" text-anchor="middle" class="m t2">RID 2.2.2.2</text><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="108" cy="13" r="4"/>
+<line x1="105.52" y1="10.52" x2="110.48" y2="15.48"/>
+<line x1="105.52" y1="15.48" x2="110.48" y2="10.52"/></g><text x="108" y="7" font-size="2.6" text-anchor="middle" font-weight="600">R3</text><text x="108" y="4.199999999999999" font-size="2" text-anchor="middle" class="m t2">RID 3.3.3.3</text><line x1="40" y1="17" x2="40" y2="27.3" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="34.5" y="27.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="36.5" y1="29" x2="43.5" y2="29" marker-end="url(#ah)"/>
+<line x1="43.5" y1="31" x2="36.5" y2="31" marker-end="url(#ah)"/></g><text x="40" y="36" font-size="2.3" text-anchor="middle" class="m">192.168.1.0/24</text><text x="40" y="39" font-size="2" text-anchor="middle" class="m acc">passive-interface</text><line x1="108" y1="17" x2="108" y2="27.3" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="102.5" y="27.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="104.5" y1="29" x2="111.5" y2="29" marker-end="url(#ah)"/>
+<line x1="111.5" y1="31" x2="104.5" y2="31" marker-end="url(#ah)"/></g><text x="108" y="36" font-size="2.3" text-anchor="middle" class="m">192.168.3.0/24</text><line x1="48" y1="21.5" x2="100" y2="21.5" stroke="#1C1F26" stroke-width="0.2" marker-end="url(#ah)"/><text x="74" y="25.2" font-size="2.1" text-anchor="middle" class="m">default-information originate</text><text x="74" y="28.4" font-size="2.2" text-anchor="middle" class="t2">R2 et R3 reçoivent O*E2 0.0.0.0/0</text>
+</svg><figcaption><b>Fig. 23</b>R1 annonce 10.0.12.0/30 et son LAN passif, et propage sa route statique par défaut vers le FAI. Le lien FAI reste hors OSPF.</figcaption></figure>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">49</span>
+  </footer>
+</section>
+<section class="page verso">
+  <header class="band cont">
+    <span class="dom">3.0 IP Connectivity</span>
+    <span class="obj">3.4 — suite</span>
+    <span class="num">23<small>/40</small></span>
+  </header>
+  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> router ospf 1</td><td class="role">Crée le processus OSPF 1</td></tr>
+<tr><td class="c"><span class="p">R1(config-router)#</span> router-id 1.1.1.1</td><td class="role">Fixe le router ID</td></tr>
+<tr><td class="c"><span class="p">R1(config-router)#</span> network 10.0.12.0 0.0.0.3 area 0</td><td class="role">Active OSPF sur g0/0/1 ; idem pour le LAN (0.0.0.255)</td></tr>
+<tr><td class="c"><span class="p">R1(config-router)#</span> passive-interface g0/0/2</td><td class="role">Supprime les Hello vers le LAN</td></tr>
+<tr><td class="c"><span class="p">R1(config-router)#</span> default-information originate</td><td class="role">Propage la route par défaut existante</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">Voisins, états, DR/BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip protocols</td><td class="role">RID, réseaux, passives</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role">Routes O et O*E2</td></tr></tbody></table>
+  </section>
+  <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Process ID différents : adjacence formée. Area ID, Hello/Dead ou masque (réseau broadcast) différents : échec.</li>
+<li>Un <code>router-id</code> saisi sur un processus actif n’est appliqué qu’après <code>clear ip ospf process</code>.</li>
+<li><code>passive-interface</code> sur le lien R1–R2 : le /30 reste annoncé, mais l’adjacence tombe.</li></ol></section>
+  <section class="qcm"><h2><span class="n">04</span>Auto-test</h2><ol class="q"><li>Sans loopback ni <code>router-id</code>, R1 a les interfaces actives 10.0.12.1, 192.168.1.1, 172.16.5.1. RID ?<ul class="o four"><li><span class="l">A.</span>10.0.12.1</li><li><span class="l">B.</span>172.16.5.1</li><li><span class="l">C.</span>192.168.1.1</li><li><span class="l">D.</span>0.0.0.0</li></ul></li>
+<li>Le LAN 192.168.1.0/24 doit rester annoncé, sans Hello vers les PC. Que configurer ?<ul class="o"><li><span class="l">A.</span>passive-interface g0/0/2</li><li><span class="l">B.</span>ip ospf cost 65535</li><li><span class="l">C.</span>shutdown sur g0/0/2</li><li><span class="l">D.</span>Retirer le network du LAN</li></ul></li>
+<li>R1 (process 1) et R2 (process 10) partagent un /30 Ethernet en area 0, timers par défaut. État attendu ?<ul class="o four"><li><span class="l">A.</span>FULL</li><li><span class="l">B.</span>2WAY</li><li><span class="l">C.</span>EXSTART</li><li><span class="l">D.</span>Aucun voisin</li></ul></li></ol></section>
+  <p class="mnemo"><span class="lbl">Repère</span>RID : manuel, puis loopback, puis physique ; à chaque étape, la plus haute IP.</p>
+  <div class="reponses"><p><span class="lbl">Réponses</span><span class="a">1&nbsp;C</span> Ni RID manuel ni loopback : plus haute IP d’interface active.</p><p><span class="a">2&nbsp;A</span> L’interface passive reste annoncée mais n’émet plus de Hello.</p><p><span class="a">3&nbsp;A</span> Process ID local ; entre DR et BDR, l’adjacence atteint FULL.</p></div>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">50</span>
+  </footer>
+</section>
+
+
+
+<section class="page recto">
+  <header class="band">
+    <span class="dom">5.0 Security Fundamentals</span>
+    <span class="obj">5.6</span>
+    <span class="num">34<small>/40</small></span>
+  </header>
+  <h1>Listes de contrôle d’accès</h1>
+  <div class="attend"><span class="lbl">Ce que l’examen attend</span><p>Configurer et vérifier des ACL IPv4 standard et étendues, numérotées et nommées, puis les appliquer sur la bonne interface et dans le bon sens.</p></div>
+  <section><h2><span class="n">01</span>L’essentiel</h2><ol class="ess"><li>Lecture de haut en bas : la première ligne correspondante s’applique, les suivantes sont ignorées. Un <code>deny any</code> implicite termine chaque ACL : une liste sans <code>permit</code> bloque tout.</li>
+<li>Standard (1–99, 1300–1999) : adresse source seule, à placer près de la destination. Étendue (100–199, 2000–2699) : protocole, source, destination, ports, à placer près de la source.</li>
+<li>Une ACL par interface, par sens, par protocole. <code>in</code> : trafic entrant dans le routeur par l’interface, évalué avant le routage. <code>out</code> : trafic qui en sort. Une ACL <code>out</code> ne filtre pas le trafic généré par le routeur.</li>
+<li>Wildcard mask : bit 0 = vérifié, bit 1 = ignoré. <code>host 192.0.2.10</code> équivaut à <code>192.0.2.10 0.0.0.0</code> ; <code>any</code> à <code>0.0.0.0 255.255.255.255</code>.</li>
+<li>ACL nommée : lignes numérotées 10, 20, 30… par défaut. Insertion avec <code>15 deny …</code>, suppression avec <code>no 20</code>, sans réécrire la liste.</li>
+<li>Accès VTY (Telnet / SSH) : <code>access-class</code> sous <code>line vty</code>, et non <code>ip access-group</code>.</li></ol></section>
+  <figure class="schema"><svg viewBox="0 0 124 43" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placement des ACL standard et étendue">
+<defs>
+  <marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#1C1F26"/></marker>
+  <marker id="aha" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#C8432B"/></marker>
+</defs>
+<g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<rect x="2.6" y="6.2" width="4.8" height="3.2"/>
+<line x1="3.6" y1="10.1" x2="6.4" y2="10.1"/>
+<line x1="5" y1="9.4" x2="5" y2="10.1"/></g><line x1="7.6" y1="8" x2="13.5" y2="16" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<rect x="2.6" y="14.2" width="4.8" height="3.2"/>
+<line x1="3.6" y1="18.1" x2="6.4" y2="18.1"/>
+<line x1="5" y1="17.4" x2="5" y2="18.1"/></g><line x1="7.6" y1="16" x2="13.5" y2="16" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<rect x="2.6" y="22.2" width="4.8" height="3.2"/>
+<line x1="3.6" y1="26.1" x2="6.4" y2="26.1"/>
+<line x1="5" y1="25.4" x2="5" y2="26.1"/></g><line x1="7.6" y1="24" x2="13.5" y2="16" stroke="#1C1F26" stroke-width="0.25"/><text x="1" y="31.5" font-size="2.1" class="m">192.168.10.0/24</text><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="14" y="13.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="16" y1="15" x2="23" y2="15" marker-end="url(#ah)"/>
+<line x1="23" y1="17" x2="16" y2="17" marker-end="url(#ah)"/></g><line x1="25" y1="16" x2="56" y2="16" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<circle cx="60" cy="16" r="4"/>
+<line x1="57.52" y1="13.52" x2="62.48" y2="18.48"/>
+<line x1="57.52" y1="18.48" x2="62.48" y2="13.52"/></g><text x="60" y="10" font-size="2.6" text-anchor="middle" font-weight="600">R1</text><text x="55" y="19.4" font-size="2" text-anchor="end" class="m t2">g0/0/0</text><text x="65" y="14.4" font-size="2" class="m t2">g0/0/1</text><line x1="64" y1="16" x2="91.5" y2="16" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25">
+<rect x="91.5" y="13.3" width="11" height="5.4" fill="#F4F1EA"/>
+<line x1="93.5" y1="15" x2="100.5" y2="15" marker-end="url(#ah)"/>
+<line x1="100.5" y1="17" x2="93.5" y2="17" marker-end="url(#ah)"/></g><line x1="102.5" y1="16" x2="107.5" y2="8" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<rect x="108" y="5" width="4" height="6"/>
+<line x1="108.8" y1="6.6" x2="111.2" y2="6.6"/>
+<line x1="108.8" y1="8" x2="111.2" y2="8"/></g><line x1="102.5" y1="16" x2="107.5" y2="24" stroke="#1C1F26" stroke-width="0.25"/><g stroke="#1C1F26" stroke-width="0.25" fill="#F4F1EA">
+<rect x="108" y="21" width="4" height="6"/>
+<line x1="108.8" y1="22.6" x2="111.2" y2="22.6"/>
+<line x1="108.8" y1="24" x2="111.2" y2="24"/></g><text x="113" y="9" font-size="2" class="m t2">.10 web</text><text x="113" y="25" font-size="2" class="m t2">.20</text><text x="123" y="31.5" font-size="2.1" text-anchor="end" class="m">10.1.1.0/24</text><line x1="44" y1="8.4" x2="54.4" y2="14.6" stroke="#C8432B" stroke-width="0.3" marker-end="url(#aha)"/><text x="43" y="5.4" font-size="2.3" text-anchor="end" font-weight="600" class="acc">ACL étendue FILTRE-WEB</text><text x="43" y="8.4" font-size="2.2" text-anchor="end" class="t2">in, près de la source</text><line x1="76" y1="23.4" x2="66" y2="17.4" stroke="#1C1F26" stroke-width="0.25" stroke-dasharray="0.8 0.6" marker-end="url(#ah)"/><text x="77" y="25.6" font-size="2.2" class="t2">ACL standard : out,</text><text x="77" y="28.4" font-size="2.2" class="t2">près de la destination</text><line x1="12" y1="37" x2="112" y2="37" stroke="#1C1F26" stroke-width="0.25" marker-end="url(#ah)"/><text x="62" y="41.4" font-size="2.3" text-anchor="middle">Flux filtré : 192.168.10.0/24 <tspan class="m">→</tspan> 10.1.1.10, seul TCP 443 autorisé</text>
+</svg><figcaption><b>Fig. 34</b>L’ACL étendue bloque le flux dès son entrée dans R1. Une ACL standard ne voit que la source : placée près de celle-ci, elle couperait l’accès à toutes les destinations.</figcaption></figure>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">71</span>
+  </footer>
+</section>
+<section class="page verso">
+  <header class="band cont">
+    <span class="dom">5.0 Security Fundamentals</span>
+    <span class="obj">5.6 — suite</span>
+    <span class="num">34<small>/40</small></span>
+  </header>
+  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> ip access-list extended FILTRE-WEB</td><td class="role">Crée ou édite l’ACL étendue nommée</td></tr>
+<tr><td class="c"><span class="p">R1(config-ext-nacl)#</span> 10 permit tcp 192.168.10.0 0.0.0.255 host 10.1.1.10 eq 443</td><td class="role">Autorise HTTPS vers .10</td></tr>
+<tr><td class="c"><span class="p">R1(config-ext-nacl)#</span> 20 deny ip 192.168.10.0 0.0.0.255 host 10.1.1.10</td><td class="role">Bloque tout autre flux vers .10</td></tr>
+<tr><td class="c"><span class="p">R1(config-ext-nacl)#</span> 30 permit ip any any</td><td class="role">Laisse passer le reste</td></tr>
+<tr><td class="c"><span class="p">R1(config-if)#</span> ip access-group FILTRE-WEB in</td><td class="role">Applique l’ACL en entrée de g0/0/0</td></tr>
+<tr><td class="c"><span class="p">R1(config)#</span> access-list 10 permit host 192.168.10.5</td><td class="role">ACL standard : poste d’administration</td></tr>
+<tr><td class="c"><span class="p">R1(config-line)#</span> access-class 10 in</td><td class="role">VTY réservées au poste .5</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show access-lists</td><td class="role">Lignes et compteurs</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/0</td><td class="role">ACL in / out actives</td></tr></tbody></table>
+  </section>
+  <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un <code>deny ip any any</code> en séquence 10 rend inutiles tous les <code>permit</code> suivants.</li>
+<li>Sans <code>permit ip any any</code> final, tout est bloqué, Hello OSPF compris.</li>
+<li>ACL standard posée près de la source : l’hôte perd l’accès à toutes les destinations.</li></ol></section>
+  <section class="qcm"><h2><span class="n">04</span>Auto-test</h2><ol class="q"><li>Quel wildcard mask correspond au réseau <code>172.16.32.0/20</code> ?<ul class="o four"><li><span class="l">A.</span>0.0.16.255</li><li><span class="l">B.</span>0.0.31.255</li><li><span class="l">C.</span>0.0.15.0</li><li><span class="l">D.</span>0.0.15.255</li></ul></li>
+<li>ACL en entrée : <code>10 deny ip 192.168.10.0 0.0.0.255 any</code> puis <code>20 permit ip host 192.168.10.5 any</code>. Paquet issu de .5 ?<ul class="o"><li><span class="l">A.</span>Permis par la ligne 20</li><li><span class="l">B.</span>Bloqué par la ligne 10</li><li><span class="l">C.</span>Bloqué par le deny implicite</li><li><span class="l">D.</span>Permis, host étant plus précis</li></ul></li>
+<li>Selon Cisco, où appliquer l’ACL étendue filtrant 192.168.10.0/24 vers 10.1.1.10 ?<ul class="o four"><li><span class="l">A.</span>g0/0/0, in</li><li><span class="l">B.</span>g0/0/1, in</li><li><span class="l">C.</span>g0/0/0, out</li><li><span class="l">D.</span>line vty 0 4</li></ul></li></ol></section>
+  <p class="mnemo"><span class="lbl">Repère</span>Standard → Destination, Étendue → Source.</p>
+  <div class="reponses"><p><span class="lbl">Réponses</span><span class="a">1&nbsp;D</span> /20 = 255.255.240.0 ; 255.255.255.255 – 255.255.240.0 = 0.0.15.255.</p><p><span class="a">2&nbsp;B</span> Première correspondance : la ligne 10 couvre .5.</p><p><span class="a">3&nbsp;A</span> Étendue : au plus près de la source, en entrée de g0/0/0.</p></div>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Extrait gratuit</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">72</span>
+  </footer>
+</section>
+<section class="page howto">
+  <h1>Le pack complet</h1>
+  <p>Cet extrait gratuit contient 3 fiches : 05 IPv4 : sous-réseaux et adressage privé ; 23 OSPFv2 : configuration zone unique ; 34 Listes de contrôle d’accès.</p>
+  <h2>Contenu du pack</h2>
+  <ol class="ess">
+    <li>40 fiches recto-verso alignées sur le blueprint CCNA 200-301 v1.1, pondérées comme l’examen.</li>
+    <li>Une banque de 120 QCM au format de l’examen, avec corrigé justifié.</li>
+    <li>Douze labs Packet Tracer guidés, avec les configurations complètes.</li>
+    <li>Un cahier d’exercices de calcul : sous-réseaux, VLSM, wildcard, IPv6, résumé de routes.</li>
+    <li>Un mémo A4 de deux pages pour la veille de l’examen.</li>
+  </ol>
+  <h2>Se procurer le pack</h2>
+  <p>Lien de vente : à compléter dans data/vente.json.</p>
+  
+  <p class="legal">Cisco, CCNA et IOS sont des marques de Cisco Systems, Inc. Document indépendant, ni produit ni approuvé par Cisco.</p>
+  <footer class="foot"><span class="t">CCNA 200-301 — Extrait gratuit</span><span class="brand">Seidou Hama Abdou Rahimou</span><span class="pg"></span></footer>
+</section></body>
+</html>
