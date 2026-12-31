@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Exercices de calcul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: "VÉRIF. ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+
+code.p { background: none; padding: 0; white-space: nowrap; }
+table.ex { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1.6mm; }
+table.ex th { font-family: var(--f-title); font-weight: 600; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); text-align: left; border-bottom: var(--hair) solid var(--ink); padding: 0 1mm .6mm; }
+table.ex td { border-bottom: var(--hair) solid var(--rule); padding: .9mm 1mm; font-size: 9pt; vertical-align: top; }
+table.ex td.n { font-family: var(--f-title); font-weight: 700; color: var(--ink-2); width: 5mm; }
+table.ex td.m, table.ex td.m code { font-family: var(--f-mono); font-size: 8.5pt; }
+table.ex td.blank { height: 6.2mm; border-left: var(--hair) solid var(--rule); }
+table.ex td.ans { color: var(--ok); }
+.lead { font-size: 9.5pt; margin-bottom: 2mm; }
+.sec-title { font-family: var(--f-title); font-weight: 700; font-size: 13pt; margin: 2.4mm 0 1.6mm; }
+.note { font-size: 8pt; color: var(--ink-2); }
+
+
+
+</style>
+</head>
+<body>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Énoncés</span><span class="num">E1<small>/9</small></span></header>
+<h1>Exercices de calcul</h1>
+<p class="lead">Six séries, du plus simple au plus complet. Faire chaque série sans calculatrice, chronométrée : à l’examen, une question de sous-réseau doit prendre moins d’une minute. Corrigés en fin de cahier.</p>
+<section><h2><span class="n">01</span>Identifier un sous-réseau</h2>
+<p class="note" style="margin-bottom:1mm">Pour chaque adresse, donner le masque, l’adresse réseau, le broadcast et le nombre d’hôtes utilisables.</p>
+<table class="ex" style="table-layout:fixed"><colgroup><col style="width:5mm"><col style="width:33mm"><col><col><col><col style="width:12mm"></colgroup><thead><tr><th></th><th>Adresse</th><th>Masque</th><th>Réseau</th><th>Broadcast</th><th>Hôtes</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="m"><code class="p">10.42.111.186/19</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">2</td><td class="m"><code class="p">172.21.3.106/21</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">3</td><td class="m"><code class="p">192.168.125.225/28</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">4</td><td class="m"><code class="p">10.125.192.22/23</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">5</td><td class="m"><code class="p">172.24.242.208/18</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">6</td><td class="m"><code class="p">192.168.65.102/30</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">7</td><td class="m"><code class="p">10.157.235.156/25</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">8</td><td class="m"><code class="p">172.25.218.201/29</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">9</td><td class="m"><code class="p">192.168.184.143/27</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">10</td><td class="m"><code class="p">10.111.225.6/22</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">11</td><td class="m"><code class="p">172.29.16.107/20</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr><tr><td class="n">12</td><td class="m"><code class="p">192.168.181.20/26</code></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td><td class="blank" style="height:9.6mm"></td></tr>
+</tbody></table></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">1</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Énoncés</span><span class="num">E2<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">02</span>Choisir le masque</h2>
+<p class="note" style="margin-bottom:1mm">Donner le plus long préfixe (le moins d’adresses perdues) qui offre au moins le nombre d’hôtes demandé.</p>
+<table class="ex"><thead><tr><th></th><th>Hôtes requis</th><th>Préfixe</th><th>Masque</th><th>Hôtes offerts</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>25</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">2</td><td>12</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">3</td><td>2</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">4</td><td>100</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">5</td><td>1 000</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">6</td><td>6</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">7</td><td>2 000</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">8</td><td>50</td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td><td class="blank" style="height:7.4mm"></td></tr>
+</tbody></table></section>
+<section><h2><span class="n">03</span>Wildcard mask</h2>
+<p class="note" style="margin-bottom:1mm">Écrire le couple adresse / wildcard à utiliser dans une ACL ou une commande <code>network</code> OSPF.</p>
+<table class="ex"><thead><tr><th></th><th>Réseau</th><th>Wildcard</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="m"><code class="p">192.168.50.0/24</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">2</td><td class="m"><code class="p">10.20.0.0/16</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">3</td><td class="m"><code class="p">172.16.32.0/20</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">4</td><td class="m"><code class="p">192.168.8.64/26</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">5</td><td class="m"><code class="p">10.1.4.0/22</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">6</td><td class="m"><code class="p">203.0.113.16/28</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">7</td><td class="m"><code class="p">198.51.100.0/25</code></td><td class="blank" style="height:7.4mm"></td></tr><tr><td class="n">8</td><td class="m"><code class="p">172.20.128.0/17</code></td><td class="blank" style="height:7.4mm"></td></tr>
+</tbody></table></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">2</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Énoncés</span><span class="num">E3<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">04</span>Plan VLSM</h2>
+<p class="note" style="margin-bottom:1.4mm">Allouer les segments du plus grand au plus petit, chacun aligné sur un multiple de sa taille. Indiquer la première adresse restée libre.</p>
+
+<p style="margin-bottom:1mm"><b>Cas A</b> · bloc <code class="p">192.168.40.0/24</code> · besoins : Production (60), Bureaux (28), Wi-Fi invités (100), Serveurs (12), Lien R1–R2 (2), Lien R1–R3 (2).</p>
+<table class="ex"><thead><tr><th>Segment</th><th>Réseau / préfixe</th><th>Première – dernière</th><th>Broadcast</th></tr></thead><tbody>
+<tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr>
+</tbody></table>
+
+<p style="margin-bottom:1mm"><b>Cas B</b> · bloc <code class="p">10.50.0.0/22</code> · besoins : Étage 1 (250), Étage 2 (120), Voix (200), Gestion (20), Lien WAN (2).</p>
+<table class="ex"><thead><tr><th>Segment</th><th>Réseau / préfixe</th><th>Première – dernière</th><th>Broadcast</th></tr></thead><tbody>
+<tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr><tr><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td><td class="blank" style="height:8.6mm"></td></tr>
+</tbody></table>
+<p class="note">Première adresse libre : A ______________ · B ______________</p>
+</section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">3</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Énoncés</span><span class="num">E4<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">05</span>IPv6</h2>
+<p class="note" style="margin-bottom:1mm">a) Écrire la forme abrégée (RFC 5952 : minuscules, un seul <code>::</code> sur la plus longue suite de zéros).</p>
+<table class="ex"><tbody>
+<tr><td class="n">1</td><td class="m" style="font-size:7.8pt"><code class="p">2001:0db8:0000:0000:0000:0000:0000:0001</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr><tr><td class="n">2</td><td class="m" style="font-size:7.8pt"><code class="p">2001:0db8:00a0:0000:0000:0000:0000:0000</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr><tr><td class="n">3</td><td class="m" style="font-size:7.8pt"><code class="p">fe80:0000:0000:0000:0204:61ff:fe9d:f156</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr><tr><td class="n">4</td><td class="m" style="font-size:7.8pt"><code class="p">2001:0db8:0000:0001:0000:0000:0000:0010</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr><tr><td class="n">5</td><td class="m" style="font-size:7.8pt"><code class="p">fd00:0000:0000:0010:0000:0000:0000:0abc</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr><tr><td class="n">6</td><td class="m" style="font-size:7.8pt"><code class="p">2001:0db8:1234:0000:0000:abcd:0000:0001</code></td><td class="blank" style="width:38%;height:8.4mm"></td></tr>
+</tbody></table>
+<p class="note" style="margin-bottom:1mm">b) Identifiant EUI-64 modifié et adresse obtenue sur le préfixe <code class="p">2001:db8:acad:1::/64</code>.</p>
+<table class="ex"><tbody>
+<tr><td class="n">7</td><td class="m"><code class="p">00:1a:2b:3c:4d:5e</code></td><td class="blank" style="width:62%;height:8.4mm"></td></tr><tr><td class="n">8</td><td class="m"><code class="p">00:50:56:ab:cd:ef</code></td><td class="blank" style="width:62%;height:8.4mm"></td></tr><tr><td class="n">9</td><td class="m"><code class="p">28:6f:7f:12:34:56</code></td><td class="blank" style="width:62%;height:8.4mm"></td></tr>
+</tbody></table>
+<p class="note" style="margin-bottom:1mm">c) Le site reçoit <code class="p">2001:db8:cafe::/48</code>. Écrire le /64 numéro…</p>
+<table class="ex"><tbody>
+<tr><td class="n">10</td><td>0 (en décimal)</td><td class="blank" style="width:55%;height:8.4mm"></td></tr><tr><td class="n">11</td><td>1 (en décimal)</td><td class="blank" style="width:55%;height:8.4mm"></td></tr><tr><td class="n">12</td><td>10 (en décimal)</td><td class="blank" style="width:55%;height:8.4mm"></td></tr><tr><td class="n">13</td><td>255 (en décimal)</td><td class="blank" style="width:55%;height:8.4mm"></td></tr>
+</tbody></table></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">4</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Énoncés</span><span class="num">E5<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">06</span>Résumé de routes</h2>
+<p class="note" style="margin-bottom:1mm">Donner la plus petite route unique qui couvre tous les réseaux du groupe.</p>
+<table class="ex"><thead><tr><th></th><th>Réseaux</th><th>Résumé</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="m" style="font-size:8pt"><code class="p">172.16.0.0/24</code><br><code class="p">172.16.1.0/24</code><br><code class="p">172.16.2.0/24</code><br><code class="p">172.16.3.0/24</code></td><td class="blank" style="width:34%"></td></tr><tr><td class="n">2</td><td class="m" style="font-size:8pt"><code class="p">10.8.16.0/24</code><br><code class="p">10.8.17.0/24</code><br><code class="p">10.8.18.0/24</code><br><code class="p">10.8.19.0/24</code><br><code class="p">10.8.20.0/24</code><br><code class="p">10.8.21.0/24</code><br><code class="p">10.8.22.0/24</code><br><code class="p">10.8.23.0/24</code></td><td class="blank" style="width:34%"></td></tr><tr><td class="n">3</td><td class="m" style="font-size:8pt"><code class="p">192.168.64.0/26</code><br><code class="p">192.168.64.64/26</code><br><code class="p">192.168.64.128/26</code><br><code class="p">192.168.64.192/26</code></td><td class="blank" style="width:34%"></td></tr><tr><td class="n">4</td><td class="m" style="font-size:8pt"><code class="p">10.1.4.0/24</code><br><code class="p">10.1.5.0/24</code><br><code class="p">10.1.6.0/24</code><br><code class="p">10.1.7.0/24</code></td><td class="blank" style="width:34%"></td></tr>
+</tbody></table></section>
+<section><h2>Méthode express</h2>
+<ol class="ess">
+<li>Repérer l’octet « intéressant » : celui où le masque n’est ni 255 ni 0.</li>
+<li>Pas = 256 − valeur du masque dans cet octet. Les réseaux tombent sur les multiples du pas.</li>
+<li>Broadcast = réseau suivant − 1. Hôtes = 2<sup>h</sup> − 2.</li>
+<li>Wildcard = 255.255.255.255 − masque, octet par octet.</li>
+<li>Résumé : garder les bits communs à tous les réseaux, en partant de la gauche.</li>
+</ol></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">5</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Corrigés</span><span class="num">E6<small>/9</small></span></header>
+<h1 style="font-size:16pt">Corrigés</h1>
+<section><h2><span class="n">01</span>Identifier un sous-réseau</h2>
+<table class="ex"><tbody>
+<tr><td class="n">1</td><td class="m" style="font-size:8pt"><code class="p">10.42.111.186/19</code><br><span style="color:var(--ok)">255.255.224.0 · réseau 10.42.96.0 · bc 10.42.127.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">8 190</span></td></tr><tr><td class="n">2</td><td class="m" style="font-size:8pt"><code class="p">172.21.3.106/21</code><br><span style="color:var(--ok)">255.255.248.0 · réseau 172.21.0.0 · bc 172.21.7.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">2 046</span></td></tr><tr><td class="n">3</td><td class="m" style="font-size:8pt"><code class="p">192.168.125.225/28</code><br><span style="color:var(--ok)">255.255.255.240 · réseau 192.168.125.224 · bc 192.168.125.239</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">14</span></td></tr><tr><td class="n">4</td><td class="m" style="font-size:8pt"><code class="p">10.125.192.22/23</code><br><span style="color:var(--ok)">255.255.254.0 · réseau 10.125.192.0 · bc 10.125.193.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">510</span></td></tr><tr><td class="n">5</td><td class="m" style="font-size:8pt"><code class="p">172.24.242.208/18</code><br><span style="color:var(--ok)">255.255.192.0 · réseau 172.24.192.0 · bc 172.24.255.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">16 382</span></td></tr><tr><td class="n">6</td><td class="m" style="font-size:8pt"><code class="p">192.168.65.102/30</code><br><span style="color:var(--ok)">255.255.255.252 · réseau 192.168.65.100 · bc 192.168.65.103</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">2</span></td></tr><tr><td class="n">7</td><td class="m" style="font-size:8pt"><code class="p">10.157.235.156/25</code><br><span style="color:var(--ok)">255.255.255.128 · réseau 10.157.235.128 · bc 10.157.235.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">126</span></td></tr><tr><td class="n">8</td><td class="m" style="font-size:8pt"><code class="p">172.25.218.201/29</code><br><span style="color:var(--ok)">255.255.255.248 · réseau 172.25.218.200 · bc 172.25.218.207</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">6</span></td></tr><tr><td class="n">9</td><td class="m" style="font-size:8pt"><code class="p">192.168.184.143/27</code><br><span style="color:var(--ok)">255.255.255.224 · réseau 192.168.184.128 · bc 192.168.184.159</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">30</span></td></tr><tr><td class="n">10</td><td class="m" style="font-size:8pt"><code class="p">10.111.225.6/22</code><br><span style="color:var(--ok)">255.255.252.0 · réseau 10.111.224.0 · bc 10.111.227.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">1 022</span></td></tr><tr><td class="n">11</td><td class="m" style="font-size:8pt"><code class="p">172.29.16.107/20</code><br><span style="color:var(--ok)">255.255.240.0 · réseau 172.29.16.0 · bc 172.29.31.255</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">4 094</span></td></tr><tr><td class="n">12</td><td class="m" style="font-size:8pt"><code class="p">192.168.181.20/26</code><br><span style="color:var(--ok)">255.255.255.192 · réseau 192.168.181.0 · bc 192.168.181.63</span></td><td style="text-align:right;white-space:nowrap"><span style="color:var(--ok)">62</span></td></tr>
+</tbody></table></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">6</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Corrigés</span><span class="num">E7<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">02</span>Choisir le masque</h2>
+<table class="ex"><thead><tr><th></th><th>Requis</th><th>Préfixe</th><th>Masque</th><th>Offerts</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>25</td><td><span style="color:var(--ok)">/27</span></td><td class="m"><span style="color:var(--ok)">255.255.255.224</span></td><td><span style="color:var(--ok)">30</span></td></tr><tr><td class="n">2</td><td>12</td><td><span style="color:var(--ok)">/28</span></td><td class="m"><span style="color:var(--ok)">255.255.255.240</span></td><td><span style="color:var(--ok)">14</span></td></tr><tr><td class="n">3</td><td>2</td><td><span style="color:var(--ok)">/30</span></td><td class="m"><span style="color:var(--ok)">255.255.255.252</span></td><td><span style="color:var(--ok)">2</span></td></tr><tr><td class="n">4</td><td>100</td><td><span style="color:var(--ok)">/25</span></td><td class="m"><span style="color:var(--ok)">255.255.255.128</span></td><td><span style="color:var(--ok)">126</span></td></tr><tr><td class="n">5</td><td>1 000</td><td><span style="color:var(--ok)">/22</span></td><td class="m"><span style="color:var(--ok)">255.255.252.0</span></td><td><span style="color:var(--ok)">1 022</span></td></tr><tr><td class="n">6</td><td>6</td><td><span style="color:var(--ok)">/29</span></td><td class="m"><span style="color:var(--ok)">255.255.255.248</span></td><td><span style="color:var(--ok)">6</span></td></tr><tr><td class="n">7</td><td>2 000</td><td><span style="color:var(--ok)">/21</span></td><td class="m"><span style="color:var(--ok)">255.255.248.0</span></td><td><span style="color:var(--ok)">2 046</span></td></tr><tr><td class="n">8</td><td>50</td><td><span style="color:var(--ok)">/26</span></td><td class="m"><span style="color:var(--ok)">255.255.255.192</span></td><td><span style="color:var(--ok)">62</span></td></tr>
+</tbody></table></section>
+<section><h2><span class="n">03</span>Wildcard mask</h2>
+<table class="ex"><tbody>
+<tr><td class="n">1</td><td class="m"><code class="p">192.168.50.0/24</code></td><td class="m"><span style="color:var(--ok)">192.168.50.0 0.0.0.255</span></td></tr><tr><td class="n">2</td><td class="m"><code class="p">10.20.0.0/16</code></td><td class="m"><span style="color:var(--ok)">10.20.0.0 0.0.255.255</span></td></tr><tr><td class="n">3</td><td class="m"><code class="p">172.16.32.0/20</code></td><td class="m"><span style="color:var(--ok)">172.16.32.0 0.0.15.255</span></td></tr><tr><td class="n">4</td><td class="m"><code class="p">192.168.8.64/26</code></td><td class="m"><span style="color:var(--ok)">192.168.8.64 0.0.0.63</span></td></tr><tr><td class="n">5</td><td class="m"><code class="p">10.1.4.0/22</code></td><td class="m"><span style="color:var(--ok)">10.1.4.0 0.0.3.255</span></td></tr><tr><td class="n">6</td><td class="m"><code class="p">203.0.113.16/28</code></td><td class="m"><span style="color:var(--ok)">203.0.113.16 0.0.0.15</span></td></tr><tr><td class="n">7</td><td class="m"><code class="p">198.51.100.0/25</code></td><td class="m"><span style="color:var(--ok)">198.51.100.0 0.0.0.127</span></td></tr><tr><td class="n">8</td><td class="m"><code class="p">172.20.128.0/17</code></td><td class="m"><span style="color:var(--ok)">172.20.128.0 0.0.127.255</span></td></tr>
+</tbody></table></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">7</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Corrigés</span><span class="num">E8<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">04</span>Plan VLSM</h2>
+
+<p style="margin-bottom:1mm"><b>Cas A</b> · <code class="p">192.168.40.0/24</code></p>
+<table class="ex"><thead><tr><th>Segment</th><th>Réseau</th><th>Plage</th><th>Broadcast</th></tr></thead><tbody>
+<tr><td>Wi-Fi invités (100)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.0/25</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.1 – .126</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.127</span></td></tr><tr><td>Production (60)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.128/26</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.129 – .190</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.191</span></td></tr><tr><td>Bureaux (28)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.192/27</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.193 – .222</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.223</span></td></tr><tr><td>Serveurs (12)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.224/28</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.225 – .238</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.239</span></td></tr><tr><td>Lien R1–R2 (2)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.240/30</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.241 – .242</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.243</span></td></tr><tr><td>Lien R1–R3 (2)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.244/30</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.245 – .246</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">192.168.40.247</span></td></tr>
+</tbody></table>
+<p class="note" style="margin-bottom:1.6mm">Première adresse libre : <code class="p">192.168.40.248</code></p>
+
+<p style="margin-bottom:1mm"><b>Cas B</b> · <code class="p">10.50.0.0/22</code></p>
+<table class="ex"><thead><tr><th>Segment</th><th>Réseau</th><th>Plage</th><th>Broadcast</th></tr></thead><tbody>
+<tr><td>Étage 1 (250)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.0.0/24</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.1 – .254</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.0.255</span></td></tr><tr><td>Voix (200)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.1.0/24</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.1 – .254</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.1.255</span></td></tr><tr><td>Étage 2 (120)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.0/25</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.1 – .126</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.127</span></td></tr><tr><td>Gestion (20)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.128/27</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.129 – .158</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.159</span></td></tr><tr><td>Lien WAN (2)</td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.160/30</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">.161 – .162</span></td><td class="m" style="font-size:8pt"><span style="color:var(--ok)">10.50.2.163</span></td></tr>
+</tbody></table>
+<p class="note" style="margin-bottom:1.6mm">Première adresse libre : <code class="p">10.50.2.164</code></p>
+</section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">8</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Calcul</span><span class="obj">Corrigés</span><span class="num">E9<small>/9</small></span></header>
+<section style="margin-top:2.4mm"><h2><span class="n">05</span>IPv6</h2>
+<table class="ex"><tbody>
+<tr><td class="n">1</td><td class="m"><span style="color:var(--ok)"><code class="p">2001:db8::1</code></span></td></tr><tr><td class="n">2</td><td class="m"><span style="color:var(--ok)"><code class="p">2001:db8:a0::</code></span></td></tr><tr><td class="n">3</td><td class="m"><span style="color:var(--ok)"><code class="p">fe80::204:61ff:fe9d:f156</code></span></td></tr><tr><td class="n">4</td><td class="m"><span style="color:var(--ok)"><code class="p">2001:db8:0:1::10</code></span></td></tr><tr><td class="n">5</td><td class="m"><span style="color:var(--ok)"><code class="p">fd00:0:0:10::abc</code></span></td></tr><tr><td class="n">6</td><td class="m"><span style="color:var(--ok)"><code class="p">2001:db8:1234::abcd:0:1</code></span></td></tr>
+<tr><td class="n">7</td><td class="m" style="font-size:8pt"><code class="p">00:1a:2b:3c:4d:5e</code> → <span style="color:var(--ok)"><code class="p">21a:2bff:fe3c:4d5e</code></span><br><span style="color:var(--ok)"><code class="p">2001:db8:acad:1:21a:2bff:fe3c:4d5e</code></span></td></tr><tr><td class="n">8</td><td class="m" style="font-size:8pt"><code class="p">00:50:56:ab:cd:ef</code> → <span style="color:var(--ok)"><code class="p">250:56ff:feab:cdef</code></span><br><span style="color:var(--ok)"><code class="p">2001:db8:acad:1:250:56ff:feab:cdef</code></span></td></tr><tr><td class="n">9</td><td class="m" style="font-size:8pt"><code class="p">28:6f:7f:12:34:56</code> → <span style="color:var(--ok)"><code class="p">2a6f:7fff:fe12:3456</code></span><br><span style="color:var(--ok)"><code class="p">2001:db8:acad:1:2a6f:7fff:fe12:3456</code></span></td></tr>
+<tr><td class="n">10</td><td class="m">0 = 0x0 → <span style="color:var(--ok)"><code class="p">2001:db8:cafe::/64</code></span></td></tr><tr><td class="n">11</td><td class="m">1 = 0x1 → <span style="color:var(--ok)"><code class="p">2001:db8:cafe:1::/64</code></span></td></tr><tr><td class="n">12</td><td class="m">10 = 0xa → <span style="color:var(--ok)"><code class="p">2001:db8:cafe:a::/64</code></span></td></tr><tr><td class="n">13</td><td class="m">255 = 0xff → <span style="color:var(--ok)"><code class="p">2001:db8:cafe:ff::/64</code></span></td></tr>
+</tbody></table></section>
+<section><h2><span class="n">06</span>Résumé de routes</h2>
+<table class="ex"><tbody>
+<tr><td class="n">1</td><td class="m"><span style="color:var(--ok)"><code class="p">172.16.0.0/22</code></span> · <code class="p">255.255.252.0</code></td></tr><tr><td class="n">2</td><td class="m"><span style="color:var(--ok)"><code class="p">10.8.16.0/21</code></span> · <code class="p">255.255.248.0</code></td></tr><tr><td class="n">3</td><td class="m"><span style="color:var(--ok)"><code class="p">192.168.64.0/24</code></span> · <code class="p">255.255.255.0</code></td></tr><tr><td class="n">4</td><td class="m"><span style="color:var(--ok)"><code class="p">10.1.4.0/22</code></span> · <code class="p">255.255.252.0</code></td></tr>
+</tbody></table>
+<p class="note">Tous ces résumés sont exacts : ils couvrent les réseaux du groupe et rien d’autre.</p></section><footer class="foot"><span class="t">CCNA 200-301 — Exercices de calcul</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">9</span></footer></section>
+</body>
+</html>
