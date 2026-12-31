@@ -7,12 +7,12 @@ const FONTS =
   'https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700' +
   '&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400' +
   '&family=JetBrains+Mono:wght@400;600&display=swap';
-// Symboles absents du sous-ensemble latin servi par défaut (→ ↔ ≈ ☑ ☐) :
+// Symboles absents du sous-ensemble latin servi par défaut (→ ↔ ≈ ☑ ☐ ≤ ≥) :
 // même familles, limitées à ces caractères (Google ajoute l'unicode-range).
 const FONTS_SYMBOLS =
   'https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700' +
   '&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600' +
-  '&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90&display=swap';
+  '&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap';
 
 const TOTAL = 40;
 const AUTHOR = 'Seidou Hama Abdou Rahimou';
@@ -34,7 +34,7 @@ function typo(html) {
         .replace(/« /g, '«' + NNBSP)
         .replace(/ »/g, NNBSP + '»')
         .replace(/ᵉ/g, '<sup>e</sup>')
-        .replace(/⁶/g, '<sup>6</sup>');
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '<sup>' + [...m].map((ch) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch)).join('') + '</sup>');
     })
     .join('');
 }

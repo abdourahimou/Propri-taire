@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap">
 <style>
 /* Charte — Fiches CCNA 200-301 */
 :root {
@@ -355,6 +355,7 @@ table.ex td.ans { color: var(--ok); }
 .sec-title { font-family: var(--f-title); font-weight: 700; font-size: 13pt; margin: 2.4mm 0 1.6mm; }
 .note { font-size: 8pt; color: var(--ink-2); }
 
+.flowbox { flex: 1; overflow: hidden; min-height: 0; padding-top: 2.2mm; }
 @page { size: 210mm 297mm; margin: 0; } .page { width: 210mm; height: 297mm; }
 
 .cols { column-count: 3; column-gap: 5mm; column-fill: balance; height: 252mm; }
@@ -370,6 +371,36 @@ table.mm.st .k code { font-weight: 600; }
 .memo-title { font-family: var(--f-title); font-weight: 700; font-size: 20pt; line-height: 1; margin: 2.6mm 0 1.4mm; }
 
 </style>
+<script>
+window.paginate = function (opts) {
+  const flow = document.getElementById('flow');
+  const blocks = [...flow.children];
+  flow.remove();
+  const pages = [];
+  let cur = null;
+  const make = (b) => {
+    const p = document.createElement('section');
+    p.className = 'page';
+    p.innerHTML = '<header class="band"><span class="dom">' + (b.dataset.left || '') + '</span><span class="obj">' + (b.dataset.mid || '') + '</span><span class="num"></span></header><div class="flowbox"></div>';
+    document.body.appendChild(p);
+    pages.push(p);
+    return p.querySelector('.flowbox');
+  };
+  for (const b of blocks) {
+    if (!cur || b.dataset.break === 'page') cur = make(b);
+    cur.appendChild(b);
+    if (cur.scrollHeight > cur.clientHeight + 1 && cur.children.length > 1) {
+      cur.removeChild(b);
+      cur = make(b);
+      cur.appendChild(b);
+    }
+  }
+  pages.forEach((p, i) => {
+    p.querySelector('.num').innerHTML = (opts.prefix || '') + (i + 1) + '<small>/' + pages.length + '</small>';
+    p.insertAdjacentHTML('beforeend', '<footer class="foot"><span class="t">' + opts.label + '</span><span class="brand">' + opts.author + '</span><span class="pg">' + (i + 1) + '</span></footer>');
+  });
+  return pages.length;
+};</script>
 </head>
 <body>
 <section class="page"><header class="band"><span class="dom">Bonus · Mémo</span><span class="obj">À relire la veille</span><span class="num">M1<small>/2</small></span></header>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Banque de QCM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: "VÉRIF. ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+
+code.p { background: none; padding: 0; white-space: nowrap; }
+table.ex { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1.6mm; }
+table.ex th { font-family: var(--f-title); font-weight: 600; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); text-align: left; border-bottom: var(--hair) solid var(--ink); padding: 0 1mm .6mm; }
+table.ex td { border-bottom: var(--hair) solid var(--rule); padding: .9mm 1mm; font-size: 9pt; vertical-align: top; }
+table.ex td.n { font-family: var(--f-title); font-weight: 700; color: var(--ink-2); width: 5mm; }
+table.ex td.m, table.ex td.m code { font-family: var(--f-mono); font-size: 8.5pt; }
+table.ex td.blank { height: 6.2mm; border-left: var(--hair) solid var(--rule); }
+table.ex td.ans { color: var(--ok); }
+.lead { font-size: 9.5pt; margin-bottom: 2mm; }
+.sec-title { font-family: var(--f-title); font-weight: 700; font-size: 13pt; margin: 2.4mm 0 1.6mm; }
+.note { font-size: 8pt; color: var(--ink-2); }
+
+.flowbox { flex: 1; overflow: hidden; min-height: 0; padding-top: 2.2mm; }
+
+
+.qq { margin-bottom: 2.4mm; break-inside: avoid; }
+.qq .h { display: flex; gap: 2mm; align-items: baseline; }
+.qq .n { font-family: var(--f-title); font-weight: 700; font-size: 9.5pt; min-width: 6mm; }
+.qq .t { font-size: 9.5pt; flex: 1; }
+.qq .d { font-family: var(--f-title); font-size: 7pt; color: var(--ink-2); letter-spacing: .04em; }
+.qq ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm; margin: .6mm 0 0 8mm; font-size: 9.5pt; font-variant-ligatures: none; }
+.qq ul.one { grid-template-columns: 1fr; }
+.qq ul li { padding-left: 4mm; text-indent: -4mm; }
+.qq ul li b { font-family: var(--f-title); display: inline-block; width: 4mm; text-indent: 0; }
+.qq code.p { font-size: 8.5pt; }
+.dh { font-family: var(--f-title); font-weight: 700; font-size: 13pt; border-bottom: var(--hair) solid var(--ink); padding-bottom: 1mm; margin-bottom: 2.4mm; }
+.dh small { font-weight: 600; font-size: 8pt; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; margin-left: 2mm; }
+.an { display: grid; grid-template-columns: 7mm 9mm 1fr; column-gap: 1mm; font-size: 8.5pt; line-height: 1.3; border-bottom: var(--hair) solid var(--rule); padding: .5mm 0; }
+.an .k { font-family: var(--f-title); font-weight: 700; }
+.an .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); }
+.an .w { color: var(--ink-2); }
+.intro p { font-size: 9.5pt; margin-bottom: 1.6mm; }
+
+</style>
+<script>
+window.paginate = function (opts) {
+  const flow = document.getElementById('flow');
+  const blocks = [...flow.children];
+  flow.remove();
+  const pages = [];
+  let cur = null;
+  const make = (b) => {
+    const p = document.createElement('section');
+    p.className = 'page';
+    p.innerHTML = '<header class="band"><span class="dom">' + (b.dataset.left || '') + '</span><span class="obj">' + (b.dataset.mid || '') + '</span><span class="num"></span></header><div class="flowbox"></div>';
+    document.body.appendChild(p);
+    pages.push(p);
+    return p.querySelector('.flowbox');
+  };
+  for (const b of blocks) {
+    if (!cur || b.dataset.break === 'page') cur = make(b);
+    cur.appendChild(b);
+    if (cur.scrollHeight > cur.clientHeight + 1 && cur.children.length > 1) {
+      cur.removeChild(b);
+      cur = make(b);
+      cur.appendChild(b);
+    }
+  }
+  pages.forEach((p, i) => {
+    p.querySelector('.num').innerHTML = (opts.prefix || '') + (i + 1) + '<small>/' + pages.length + '</small>';
+    p.insertAdjacentHTML('beforeend', '<footer class="foot"><span class="t">' + opts.label + '</span><span class="brand">' + opts.author + '</span><span class="pg">' + (i + 1) + '</span></footer>');
+  });
+  return pages.length;
+};</script>
+</head>
+<body>
+<div id="flow"><div data-left="Bonus · QCM" data-mid="Présentation"><div class="intro">
+<h1>Banque de 120 QCM</h1>
+<p>Questions au format de l’examen CCNA 200-301 v1.1, réparties selon le poids des domaines : 24 / 24 / 30 / 12 / 18 / 12. Sept questions demandent deux réponses, comme à l’examen.</p>
+<p>Conseil : traiter un domaine d’une traite, chronométré à environ une minute par question, puis corriger avec les justifications en fin de cahier. Le numéro d’objectif du blueprint figure à droite de chaque question, pour revenir à la fiche correspondante.</p>
+<table class="ex"><thead><tr><th>Domaine</th><th>Questions</th><th>Numéros</th></tr></thead><tbody>
+<tr><td>1.0 Network Fundamentals</td><td>24</td><td>1 à 24</td></tr><tr><td>2.0 Network Access</td><td>24</td><td>25 à 48</td></tr><tr><td>3.0 IP Connectivity</td><td>30</td><td>49 à 78</td></tr><tr><td>4.0 IP Services</td><td>12</td><td>79 à 90</td></tr><tr><td>5.0 Security Fundamentals</td><td>18</td><td>91 à 108</td></tr><tr><td>6.0 Automation & Programmability</td><td>12</td><td>109 à 120</td></tr>
+</tbody></table></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals" data-break="page"><div class="dh">1.0 Network Fundamentals<small>24 questions</small></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">1</span><span class="t">Quel équipement prend ses décisions de transfert d’après l’adresse IP de destination ?</span><span class="d">1.1</span></div>
+<ul class=""><li><b>A.</b>Point d’accès autonome</li><li><b>B.</b>Routeur</li><li><b>C.</b>Hub</li><li><b>D.</b>Switch L2</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">2</span><span class="t">Un site de taille moyenne fusionne les couches cœur et distribution. Quelle architecture ?</span><span class="d">1.2</span></div>
+<ul class=""><li><b>A.</b>Three-tier</li><li><b>B.</b>Two-tier (cœur replié)</li><li><b>C.</b>Hub-and-spoke</li><li><b>D.</b>Spine-leaf</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">3</span><span class="t">Quel câble relie deux switchs qui ne gèrent pas l’Auto-MDIX ?</span><span class="d">1.3</span></div>
+<ul class=""><li><b>A.</b>Câble série DCE</li><li><b>B.</b>Câble croisé</li><li><b>C.</b>Câble droit</li><li><b>D.</b>Câble console (rollover)</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">4</span><span class="t">Quelle affirmation sur la fibre multimode est exacte ?</span><span class="d">1.3</span></div>
+<ul class="one"><li><b>A.</b>Cœur plus large, portée plus courte que la monomode</li><li><b>B.</b>Cœur d’environ 9 µm</li><li><b>C.</b>Prévue pour des dizaines de kilomètres</li><li><b>D.</b>Sensible aux perturbations électromagnétiques</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">5</span><span class="t">Un côté du lien compte des late collisions, l’autre des erreurs CRC. Cause probable ?</span><span class="d">1.4</span></div>
+<ul class=""><li><b>A.</b>MTU différente</li><li><b>B.</b>Discordance de duplex</li><li><b>C.</b>Native VLAN différent</li><li><b>D.</b>Port en err-disabled</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">6</span><span class="t">Quel protocole assure le séquencement et la retransmission des segments perdus ?</span><span class="d">1.5</span></div>
+<ul class=""><li><b>A.</b>ICMP</li><li><b>B.</b>TCP</li><li><b>C.</b>ARP</li><li><b>D.</b>UDP</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">7</span><span class="t">Quel service utilise UDP 69 ?</span><span class="d">1.5</span></div>
+<ul class=""><li><b>A.</b>SNMP</li><li><b>B.</b>Syslog</li><li><b>C.</b>TFTP</li><li><b>D.</b>FTP</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">8</span><span class="t">Combien d’hôtes utilisables le réseau 172.16.8.0/22 contient-il ?</span><span class="d">1.6</span></div>
+<ul class=""><li><b>A.</b><code class="p">1022</code></li><li><b>B.</b><code class="p">2046</code></li><li><b>C.</b><code class="p">1024</code></li><li><b>D.</b><code class="p">510</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">9</span><span class="t">Quelle est l’adresse réseau de 10.10.77.200/20 ?</span><span class="d">1.6</span></div>
+<ul class=""><li><b>A.</b><code class="p">10.10.48.0</code></li><li><b>B.</b><code class="p">10.10.72.0</code></li><li><b>C.</b><code class="p">10.10.77.0</code></li><li><b>D.</b><code class="p">10.10.64.0</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">10</span><span class="t">Quelle est l’adresse de broadcast de 192.168.20.130/27 ?</span><span class="d">1.6</span></div>
+<ul class=""><li><b>A.</b><code class="p">192.168.20.191</code></li><li><b>B.</b><code class="p">192.168.20.255</code></li><li><b>C.</b><code class="p">192.168.20.143</code></li><li><b>D.</b><code class="p">192.168.20.159</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">11</span><span class="t">Quelle adresse appartient à une plage privée RFC 1918 ?</span><span class="d">1.7</span></div>
+<ul class=""><li><b>A.</b><code class="p">192.169.1.1</code></li><li><b>B.</b><code class="p">172.32.0.1</code></li><li><b>C.</b><code class="p">172.31.200.1</code></li><li><b>D.</b><code class="p">11.0.0.1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">12</span><span class="t">Quel masque, hors /31, convient à un lien point à point en perdant le moins d’adresses ?</span><span class="d">1.6</span></div>
+<ul class=""><li><b>A.</b><code class="p">255.255.255.248</code></li><li><b>B.</b><code class="p">255.255.255.240</code></li><li><b>C.</b><code class="p">255.255.255.252</code></li><li><b>D.</b><code class="p">255.255.255.0</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">13</span><span class="t">Quelle est la forme abrégée de 2001:0db8:0000:0000:0000:ff00:0042:8329 ?</span><span class="d">1.8</span></div>
+<ul class=""><li><b>A.</b><code class="p">2001:db8:0:0:ff00:42:8329</code></li><li><b>B.</b><code class="p">2001:db8:::ff00:42:8329</code></li><li><b>C.</b><code class="p">2001:db8::ff00:42:8329</code></li><li><b>D.</b><code class="p">2001:db8::ff:42:8329</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">14</span><span class="t">Quel type d’adresse est FD12:3456:789A:1::1 ?</span><span class="d">1.9</span></div>
+<ul class=""><li><b>A.</b>Unique local (ULA)</li><li><b>B.</b>Multicast</li><li><b>C.</b>Global unicast (GUA)</li><li><b>D.</b>Link-local</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">15</span><span class="t">Quel préfixe identifie les adresses multicast IPv6 ?</span><span class="d">1.9</span></div>
+<ul class=""><li><b>A.</b><code class="p">FE80::/10</code></li><li><b>B.</b><code class="p">FC00::/7</code></li><li><b>C.</b><code class="p">2000::/3</code></li><li><b>D.</b><code class="p">FF00::/8</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">16</span><span class="t">Une même adresse unicast est portée par plusieurs serveurs ; chaque client joint le plus proche. Type d’adresse ?</span><span class="d">1.9</span></div>
+<ul class=""><li><b>A.</b>Multicast</li><li><b>B.</b>Broadcast</li><li><b>C.</b>Anycast</li><li><b>D.</b>Link-local</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">17</span><span class="t">Quelle commande Windows affiche passerelle, serveurs DNS et adresse MAC ?</span><span class="d">1.10</span></div>
+<ul class=""><li><b>A.</b>arp -d</li><li><b>B.</b>ipconfig /all</li><li><b>C.</b>netstat -r</li><li><b>D.</b>ipconfig</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">18</span><span class="t">Quelle commande Linux affiche la passerelle par défaut ?</span><span class="d">1.10</span></div>
+<ul class=""><li><b>A.</b>nslookup</li><li><b>B.</b><code class="p">ip link</code></li><li><b>C.</b>ifconfig -a</li><li><b>D.</b><code class="p">ip route</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">19</span><span class="t">Combien de canaux sans chevauchement offre la bande 2,4 GHz (plan 1, 6, 11) ?</span><span class="d">1.11</span></div>
+<ul class=""><li><b>A.</b><code class="p">3</code></li><li><b>B.</b><code class="p">1</code></li><li><b>C.</b><code class="p">23</code></li><li><b>D.</b><code class="p">11</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">20</span><span class="t">Quel identifiant correspond au nom d’un réseau Wi-Fi ?</span><span class="d">1.11</span></div>
+<ul class=""><li><b>A.</b>Canal</li><li><b>B.</b>BSSID</li><li><b>C.</b>RSSI</li><li><b>D.</b>SSID</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">21</span><span class="t">Quel hyperviseur s’exécute directement sur le matériel ?</span><span class="d">1.12</span></div>
+<ul class=""><li><b>A.</b>VRF</li><li><b>B.</b>Moteur de conteneurs</li><li><b>C.</b>Type 2</li><li><b>D.</b>Type 1</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">22</span><span class="t">Quelle technologie permet à un routeur de tenir plusieurs tables de routage isolées ?</span><span class="d">1.12</span></div>
+<ul class=""><li><b>A.</b>VLAN</li><li><b>B.</b>VRF</li><li><b>C.</b>VTP</li><li><b>D.</b>HSRP</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">23</span><span class="t">Un switch reçoit une trame broadcast sur un port du VLAN 20. Que fait-il ?</span><span class="d">1.13</span></div>
+<ul class="one"><li><b>A.</b>Il la copie sur tous les ports de tous les VLAN</li><li><b>B.</b>Il la rejette</li><li><b>C.</b>Il la copie sur tous les ports du VLAN 20 sauf le port d’entrée</li><li><b>D.</b>Il l’envoie au routeur</li></ul></div></div><div data-left="Bonus · QCM" data-mid="1.0 Network Fundamentals"><div class="qq"><div class="h"><span class="n">24</span><span class="t">Quelles informations un switch enregistre-t-il dans sa table MAC ? (Choisissez deux.)</span><span class="d">1.13</span></div>
+<ul class="one"><li><b>A.</b>Le port d’entrée</li><li><b>B.</b>Le TTL</li><li><b>C.</b>L’adresse IP source</li><li><b>D.</b>L’adresse MAC source</li><li><b>E.</b>L’adresse MAC de destination</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access" data-break="page"><div class="dh">2.0 Network Access<small>24 questions</small></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">25</span><span class="t">Quelle commande place le port g0/5 dans le VLAN 30 ?</span><span class="d">2.1</span></div>
+<ul class="one"><li><b>A.</b><code class="p">switchport voice vlan 30</code></li><li><b>B.</b><code class="p">switchport access vlan 30</code></li><li><b>C.</b><code class="p">switchport trunk allowed vlan 30</code></li><li><b>D.</b>vlan 30 access</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">26</span><span class="t">Deux PC du VLAN 10 sur deux switchs ne se joignent pas ; le lien entre switchs est en accès VLAN 1. Correctif ?</span><span class="d">2.2</span></div>
+<ul class=""><li><b>A.</b>Activer ip routing</li><li><b>B.</b>Activer PortFast</li><li><b>C.</b>Configurer ce lien en trunk</li><li><b>D.</b>Changer le native VLAN</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">27</span><span class="t">Sur un trunk 802.1Q, quel VLAN circule sans étiquette ?</span><span class="d">2.2</span></div>
+<ul class=""><li><b>A.</b>Le native VLAN</li><li><b>B.</b>Le VLAN voix</li><li><b>C.</b>Le VLAN 1002</li><li><b>D.</b>Le VLAN de gestion</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">28</span><span class="t">Un port en dynamic desirable fait face à un port en dynamic auto. Résultat ?</span><span class="d">2.2</span></div>
+<ul class=""><li><b>A.</b>Access</li><li><b>B.</b>Err-disabled</li><li><b>C.</b>Trunk</li><li><b>D.</b>Aucun lien</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">29</span><span class="t">Quelle commande désactive la négociation DTP sur un trunk ?</span><span class="d">2.2</span></div>
+<ul class=""><li><b>A.</b><code class="p">no switchport</code></li><li><b>B.</b><code class="p">switchport mode dynamic auto</code></li><li><b>C.</b><code class="p">switchport nonegotiate</code></li><li><b>D.</b><code class="p">no cdp enable</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">30</span><span class="t">Quelle commande affiche le native VLAN et les VLAN autorisés de chaque trunk ?</span><span class="d">2.2</span></div>
+<ul class=""><li><b>A.</b><code class="p">show interfaces trunk</code></li><li><b>B.</b><code class="p">show vlan brief</code></li><li><b>C.</b><code class="p">show cdp neighbors</code></li><li><b>D.</b><code class="p">show ip interface brief</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">31</span><span class="t">Quelle commande associe la sous-interface g0/0/1.20 au VLAN 20 ?</span><span class="d">2.1</span></div>
+<ul class=""><li><b>A.</b><code class="p">encapsulation dot1Q 20</code></li><li><b>B.</b>vlan 20</li><li><b>C.</b><code class="p">switchport access vlan 20</code></li><li><b>D.</b><code class="p">ip vlan 20</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">32</span><span class="t">Sur un switch L3, quelle commande permet de router entre les SVI ?</span><span class="d">2.1</span></div>
+<ul class=""><li><b>A.</b><code class="p">ip routing</code></li><li><b>B.</b><code class="p">spanning-tree mode rapid-pvst</code></li><li><b>C.</b><code class="p">ip default-gateway</code></li><li><b>D.</b><code class="p">no switchport sur chaque SVI</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">33</span><span class="t">Quelle information show cdp neighbors (sans detail) ne donne-t-il pas ?</span><span class="d">2.3</span></div>
+<ul class=""><li><b>A.</b>Le port du voisin</li><li><b>B.</b>L’adresse IP du voisin</li><li><b>C.</b>La plateforme du voisin</li><li><b>D.</b>L’interface locale</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">34</span><span class="t">Quelle commande coupe seulement la réception LLDP sur une interface ?</span><span class="d">2.3</span></div>
+<ul class=""><li><b>A.</b>lldp transmit</li><li><b>B.</b><code class="p">no lldp receive</code></li><li><b>C.</b><code class="p">no cdp enable</code></li><li><b>D.</b><code class="p">no lldp run</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">35</span><span class="t">Quelle norme définit LLDP ?</span><span class="d">2.3</span></div>
+<ul class=""><li><b>A.</b>IEEE 802.3ad</li><li><b>B.</b>IEEE 802.1Q</li><li><b>C.</b>IEEE 802.1X</li><li><b>D.</b>IEEE 802.1AB</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">36</span><span class="t">Quelle combinaison de modes forme un EtherChannel LACP ?</span><span class="d">2.4</span></div>
+<ul class=""><li><b>A.</b>active / passive</li><li><b>B.</b>passive / passive</li><li><b>C.</b>on / active</li><li><b>D.</b>auto / auto</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">37</span><span class="t">Combien de liens actifs au maximum dans un EtherChannel ?</span><span class="d">2.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">16</code></li><li><b>B.</b><code class="p">8</code></li><li><b>C.</b><code class="p">2</code></li><li><b>D.</b><code class="p">4</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">38</span><span class="t">Un membre d’un EtherChannel a un native VLAN différent des autres. Effet ?</span><span class="d">2.4</span></div>
+<ul class="one"><li><b>A.</b>Il est suspendu du canal</li><li><b>B.</b>Il devient le port principal</li><li><b>C.</b>Le canal bascule en PAgP</li><li><b>D.</b>Aucun, le native VLAN est ignoré</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">39</span><span class="t">SW1 priorité 28672, SW2 priorité 32768 avec la plus petite MAC, SW3 priorité 4096. Quel switch est root ?</span><span class="d">2.5</span></div>
+<ul class=""><li><b>A.</b>SW1</li><li><b>B.</b>Celui qui a la plus petite MAC</li><li><b>C.</b>SW3</li><li><b>D.</b>SW2</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">40</span><span class="t">Quel est le coût STP par défaut d’un lien 1 Gbit/s ?</span><span class="d">2.5</span></div>
+<ul class=""><li><b>A.</b><code class="p">4</code></li><li><b>B.</b><code class="p">2</code></li><li><b>C.</b><code class="p">100</code></li><li><b>D.</b><code class="p">19</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">41</span><span class="t">Quel rôle désigne un port en discarding qui offre un autre chemin vers le root bridge ?</span><span class="d">2.5</span></div>
+<ul class=""><li><b>A.</b>Designated</li><li><b>B.</b>Root</li><li><b>C.</b>Disabled</li><li><b>D.</b>Alternate</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">42</span><span class="t">Quelle commande fait de SW1 le root du VLAN 10 sans calculer de priorité ?</span><span class="d">2.5</span></div>
+<ul class="one"><li><b>A.</b><code class="p">spanning-tree vlan 10 priority 32768</code></li><li><b>B.</b><code class="p">spanning-tree vlan 10 cost 1</code></li><li><b>C.</b><code class="p">spanning-tree portfast</code></li><li><b>D.</b><code class="p">spanning-tree vlan 10 root primary</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">43</span><span class="t">Sur quels ports activer PortFast ?</span><span class="d">2.5</span></div>
+<ul class="one"><li><b>A.</b>Port menant au root bridge</li><li><b>B.</b>Ports d’accès reliés à des terminaux</li><li><b>C.</b>Trunks entre switchs</li><li><b>D.</b>Membres d’un EtherChannel</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">44</span><span class="t">Quelle commande réactive automatiquement les ports coupés par BPDU Guard ?</span><span class="d">2.5</span></div>
+<ul class="one"><li><b>A.</b><code class="p">errdisable recovery cause bpduguard</code></li><li><b>B.</b><code class="p">spanning-tree bpduguard disable</code></li><li><b>C.</b>clear spanning-tree detected-protocols</li><li><b>D.</b><code class="p">no shutdown vlan 1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">45</span><span class="t">Quel mode d’AP capture le trafic radio pour un analyseur, sans servir de clients ?</span><span class="d">2.6</span></div>
+<ul class=""><li><b>A.</b>Bridge</li><li><b>B.</b>Local</li><li><b>C.</b>FlexConnect</li><li><b>D.</b>Sniffer</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">46</span><span class="t">Comment configurer le switch face au LAG d’un WLC AireOS ?</span><span class="d">2.7</span></div>
+<ul class=""><li><b>A.</b>EtherChannel en mode on</li><li><b>B.</b>PAgP en mode desirable</li><li><b>C.</b>LACP en mode active</li><li><b>D.</b>Ports d’accès séparés</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">47</span><span class="t">Quel protocole d’administration à distance chiffre la session ?</span><span class="d">2.8</span></div>
+<ul class=""><li><b>A.</b>Telnet</li><li><b>B.</b>SSH</li><li><b>C.</b>TFTP</li><li><b>D.</b>HTTP</li></ul></div></div><div data-left="Bonus · QCM" data-mid="2.0 Network Access"><div class="qq"><div class="h"><span class="n">48</span><span class="t">Quels protocoles servent à l’authentification centralisée des administrateurs ? (Choisissez deux.)</span><span class="d">2.8</span></div>
+<ul class="one"><li><b>A.</b>RADIUS</li><li><b>B.</b>NTP</li><li><b>C.</b>SNMP</li><li><b>D.</b>Syslog</li><li><b>E.</b>TACACS+</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity" data-break="page"><div class="dh">3.0 IP Connectivity<small>30 questions</small></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">49</span><span class="t">Dans O 10.2.0.0/16 [110/20] via 192.0.2.1, quelle est la distance administrative ?</span><span class="d">3.1</span></div>
+<ul class=""><li><b>A.</b><code class="p">20</code></li><li><b>B.</b><code class="p">110</code></li><li><b>C.</b><code class="p">16</code></li><li><b>D.</b><code class="p">1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">50</span><span class="t">Que signifie le code O IA dans la table de routage ?</span><span class="d">3.1</span></div>
+<ul class=""><li><b>A.</b>Route OSPF inter-area</li><li><b>B.</b>Route OSPF intra-area</li><li><b>C.</b>Route de secours inactive</li><li><b>D.</b>Route OSPF externe de type 1</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">51</span><span class="t">La table indique « Gateway of last resort is not set ». Conséquence ?</span><span class="d">3.1</span></div>
+<ul class="one"><li><b>A.</b>Un paquet sans route correspondante est rejeté</li><li><b>B.</b>Il utilise la route connectée la plus proche</li><li><b>C.</b>Il interroge le FAI en ARP</li><li><b>D.</b>Le routeur diffuse le paquet</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">52</span><span class="t">Routes : 10.0.0.0/8, 10.1.0.0/16, 10.1.1.0/24, 0.0.0.0/0. Laquelle sert pour 10.1.2.5 ?</span><span class="d">3.2</span></div>
+<ul class=""><li><b>A.</b><code class="p">10.1.1.0/24</code></li><li><b>B.</b><code class="p">0.0.0.0/0</code></li><li><b>C.</b><code class="p">10.1.0.0/16</code></li><li><b>D.</b><code class="p">10.0.0.0/8</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">53</span><span class="t">172.16.0.0/16 est connu par une statique et par OSPF. Laquelle est installée ?</span><span class="d">3.2</span></div>
+<ul class=""><li><b>A.</b>La statique</li><li><b>B.</b>Les deux</li><li><b>C.</b>Aucune</li><li><b>D.</b>La route OSPF</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">54</span><span class="t">Quelle AD donner à une statique flottante qui secourt une route OSPF ?</span><span class="d">3.3</span></div>
+<ul class=""><li><b>A.</b><code class="p">90</code></li><li><b>B.</b><code class="p">130</code></li><li><b>C.</b><code class="p">110</code></li><li><b>D.</b><code class="p">1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">55</span><span class="t">Quelle commande crée une route par défaut IPv4 via 203.0.113.1 ?</span><span class="d">3.3</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip default-network 203.0.113.1</code></li><li><b>B.</b><code class="p">ip route 0.0.0.0 255.255.255.255 203.0.113.1</code></li><li><b>C.</b><code class="p">ip default-gateway 203.0.113.1</code></li><li><b>D.</b><code class="p">ip route 0.0.0.0 0.0.0.0 203.0.113.1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">56</span><span class="t">Quelle commande crée une route d’hôte vers 198.51.100.7 via 10.0.0.2 ?</span><span class="d">3.3</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip host 198.51.100.7 10.0.0.2</code></li><li><b>B.</b><code class="p">ip route 198.51.100.7 255.255.255.0 10.0.0.2</code></li><li><b>C.</b><code class="p">ip route 198.51.100.7 255.255.255.255 10.0.0.2</code></li><li><b>D.</b><code class="p">ip route 198.51.100.7 0.0.0.0 10.0.0.2</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">57</span><span class="t">Quelle commande crée une route par défaut IPv6 via 2001:db8:f::1 ?</span><span class="d">3.3</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ipv6 route ::/64 2001:db8:f::1</code></li><li><b>B.</b><code class="p">ip route ::/0 2001:db8:f::1</code></li><li><b>C.</b><code class="p">ipv6 route ::/0 2001:db8:f::1</code></li><li><b>D.</b><code class="p">ipv6 route ::/128 2001:db8:f::1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">58</span><span class="t">Quelle commande est indispensable pour qu’un routeur relaie des paquets IPv6 ?</span><span class="d">3.3</span></div>
+<ul class=""><li><b>A.</b><code class="p">ipv6 unicast-routing</code></li><li><b>B.</b><code class="p">ip routing</code></li><li><b>C.</b><code class="p">ipv6 address autoconfig</code></li><li><b>D.</b><code class="p">ipv6 enable</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">59</span><span class="t">Inconvénient d’une statique qui ne précise que l’interface de sortie Ethernet ?</span><span class="d">3.3</span></div>
+<ul class="one"><li><b>A.</b>Elle n’entre jamais dans la table</li><li><b>B.</b>Sa distance administrative vaut 0</li><li><b>C.</b>Elle désactive CEF</li><li><b>D.</b>Le routeur envoie une requête ARP pour chaque destination</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">60</span><span class="t">Quelle est l’AD d’une route EIGRP interne ?</span><span class="d">3.2</span></div>
+<ul class=""><li><b>A.</b><code class="p">170</code></li><li><b>B.</b><code class="p">110</code></li><li><b>C.</b><code class="p">120</code></li><li><b>D.</b><code class="p">90</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">61</span><span class="t">Quelle affirmation sur le process ID OSPF est exacte ?</span><span class="d">3.4</span></div>
+<ul class="one"><li><b>A.</b>Il doit être identique dans toute l’aire</li><li><b>B.</b>Il est annoncé dans les Hello</li><li><b>C.</b>Il est local et peut différer entre voisins</li><li><b>D.</b>Il sert de router ID</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">62</span><span class="t">Quelle commande active OSPF sur la seule interface 10.1.1.1 ?</span><span class="d">3.4</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip ospf 1 area 0 en configuration globale</code></li><li><b>B.</b><code class="p">network 10.1.1.1 0.0.0.0 area 0</code></li><li><b>C.</b><code class="p">network 10.0.0.0 0.255.255.255 area 0</code></li><li><b>D.</b><code class="p">network 10.1.1.1 255.255.255.255 area 0</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">63</span><span class="t">Quel wildcard correspond à 10.20.0.0/14 ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">0.3.255.255</code></li><li><b>B.</b><code class="p">0.0.3.255</code></li><li><b>C.</b><code class="p">0.252.255.255</code></li><li><b>D.</b><code class="p">0.4.255.255</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">64</span><span class="t">Lo0 1.1.1.1, Lo1 9.9.9.9, g0/0 192.168.1.1, pas de router-id. Quel RID ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">9.9.9.9</code></li><li><b>B.</b><code class="p">0.0.0.0</code></li><li><b>C.</b><code class="p">192.168.1.1</code></li><li><b>D.</b><code class="p">1.1.1.1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">65</span><span class="t">Quels paramètres doivent correspondre pour une adjacence OSPF ? (Choisissez deux.)</span><span class="d">3.4</span></div>
+<ul class="one"><li><b>A.</b>Le process ID</li><li><b>B.</b>La priorité d’interface</li><li><b>C.</b>L’area ID</li><li><b>D.</b>Les timers Hello et Dead</li><li><b>E.</b>Le router ID</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">66</span><span class="t">Quel état indique une adjacence OSPF complète ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b>ExStart</li><li><b>B.</b>2-Way</li><li><b>C.</b>Full</li><li><b>D.</b>Loading</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">67</span><span class="t">Vers quelle adresse partent les Hello OSPF ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">224.0.0.10</code></li><li><b>B.</b><code class="p">224.0.0.9</code></li><li><b>C.</b><code class="p">224.0.0.5</code></li><li><b>D.</b><code class="p">224.0.0.6</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">68</span><span class="t">R1 priorité 0, R2 priorité 1 (RID 2.2.2.2), R3 priorité 1 (RID 3.3.3.3), démarrage simultané. Qui est DR ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b>R2</li><li><b>B.</b>Aucun</li><li><b>C.</b>R3</li><li><b>D.</b>R1</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">69</span><span class="t">Quelle commande supprime l’élection DR/BDR sur un lien Ethernet entre deux routeurs ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b>passive-interface</li><li><b>B.</b><code class="p">ip ospf priority 255</code></li><li><b>C.</b><code class="p">ip ospf cost 1</code></li><li><b>D.</b><code class="p">ip ospf network point-to-point</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">70</span><span class="t">Coût OSPF d’un lien FastEthernet avec la bande passante de référence par défaut ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">1</code></li><li><b>B.</b><code class="p">100</code></li><li><b>C.</b><code class="p">19</code></li><li><b>D.</b><code class="p">10</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">71</span><span class="t">Pourquoi modifier auto-cost reference-bandwidth ?</span><span class="d">3.4</span></div>
+<ul class="one"><li><b>A.</b>Pour accélérer la convergence</li><li><b>B.</b>Pour distinguer les coûts des liens de 100 Mbit/s et plus</li><li><b>C.</b>Pour réduire le nombre de LSA</li><li><b>D.</b>Pour changer l’AD d’OSPF</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">72</span><span class="t">Quelle commande affiche à la fois le router ID et les réseaux annoncés par OSPF ?</span><span class="d">3.4</span></div>
+<ul class=""><li><b>A.</b><code class="p">show ip route ospf</code></li><li><b>B.</b><code class="p">show ip interface brief</code></li><li><b>C.</b><code class="p">show ip protocols</code></li><li><b>D.</b><code class="p">show ip ospf neighbor</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">73</span><span class="t">Deux voisins OSPF restent en INIT. Cause probable ?</span><span class="d">3.4</span></div>
+<ul class="one"><li><b>A.</b>Process ID différents</li><li><b>B.</b>La communication ne passe que dans un sens</li><li><b>C.</b>Priorité 0 des deux côtés</li><li><b>D.</b>MTU différente</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">74</span><span class="t">Quel problème un FHRP résout-il ?</span><span class="d">3.5</span></div>
+<ul class="one"><li><b>A.</b>La lenteur de convergence d’OSPF</li><li><b>B.</b>La panne de la passerelle par défaut des hôtes</li><li><b>C.</b>Les boucles de couche 2</li><li><b>D.</b>L’épuisement des adresses DHCP</li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">75</span><span class="t">Quelle est la priorité HSRP par défaut ?</span><span class="d">3.5</span></div>
+<ul class=""><li><b>A.</b><code class="p">100</code></li><li><b>B.</b><code class="p">255</code></li><li><b>C.</b><code class="p">0</code></li><li><b>D.</b><code class="p">1</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">76</span><span class="t">Quelle est la MAC virtuelle VRRP du groupe 5 ?</span><span class="d">3.5</span></div>
+<ul class=""><li><b>A.</b><code class="p">0007.B400.0501</code></li><li><b>B.</b><code class="p">0000.0C07.AC05</code></li><li><b>C.</b><code class="p">0000.0C9F.F005</code></li><li><b>D.</b><code class="p">0000.5E00.0105</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">77</span><span class="t">Que faut-il pour qu’un routeur HSRP prioritaire reprenne le rôle actif après une panne ?</span><span class="d">3.5</span></div>
+<ul class=""><li><b>A.</b>Une IP virtuelle différente</li><li><b>B.</b><code class="p">standby timers 1 3</code></li><li><b>C.</b><code class="p">standby version 2</code></li><li><b>D.</b><code class="p">standby preempt</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="3.0 IP Connectivity"><div class="qq"><div class="h"><span class="n">78</span><span class="t">Quelles affirmations sur VRRP sont vraies ? (Choisissez deux.)</span><span class="d">3.5</span></div>
+<ul class="one"><li><b>A.</b>C’est un standard IETF</li><li><b>B.</b>Il est propriétaire Cisco</li><li><b>C.</b>Ses rôles sont actif et standby</li><li><b>D.</b>Il utilise 224.0.0.102</li><li><b>E.</b>La préemption est activée par défaut</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services" data-break="page"><div class="dh">4.0 IP Services<small>12 questions</small></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">79</span><span class="t">Comment nomme-t-on l’adresse publique qui représente un hôte interne ?</span><span class="d">4.1</span></div>
+<ul class=""><li><b>A.</b>Outside local</li><li><b>B.</b>Inside global</li><li><b>C.</b>Inside local</li><li><b>D.</b>Outside global</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">80</span><span class="t">Quelle commande active le PAT sur g0/0/0 pour les adresses de l’ACL 1 ?</span><span class="d">4.1</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip nat inside source list 1 pool PUB</code></li><li><b>B.</b><code class="p">ip nat outside source list 1 interface g0/0/0</code></li><li><b>C.</b><code class="p">ip nat inside source list 1 interface g0/0/0 overload</code></li><li><b>D.</b><code class="p">ip nat inside source static 1 g0/0/0</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">81</span><span class="t">Quelle commande affiche les traductions NAT en cours ?</span><span class="d">4.1</span></div>
+<ul class=""><li><b>A.</b><code class="p">show ip nat statistics</code></li><li><b>B.</b><code class="p">show ip route nat</code></li><li><b>C.</b><code class="p">show ip nat translations</code></li><li><b>D.</b><code class="p">show nat table</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">82</span><span class="t">Plus le stratum NTP d’une source est bas…</span><span class="d">4.2</span></div>
+<ul class="one"><li><b>A.</b>…plus elle est proche de l’horloge de référence</li><li><b>B.</b>…plus le délai réseau est grand</li><li><b>C.</b>…moins elle est fiable</li><li><b>D.</b>…plus la synchronisation est lente</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">83</span><span class="t">Quel message le client DHCP envoie-t-il pour accepter une offre ?</span><span class="d">4.3</span></div>
+<ul class=""><li><b>A.</b>Offer</li><li><b>B.</b>Request</li><li><b>C.</b>Ack</li><li><b>D.</b>Discover</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">84</span><span class="t">Comment faire relayer les requêtes DHCP des clients vers le serveur 10.0.0.10 ?</span><span class="d">4.6</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip address dhcp sur l'interface côté clients</code></li><li><b>B.</b><code class="p">ip helper-address 10.0.0.10 sur l'interface côté serveur</code></li><li><b>C.</b><code class="p">ip helper-address 10.0.0.10 sur l'interface côté clients</code></li><li><b>D.</b><code class="p">ip dhcp pool sur le routeur</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">85</span><span class="t">Quel enregistrement DNS associe un nom à une adresse IPv6 ?</span><span class="d">4.3</span></div>
+<ul class=""><li><b>A.</b>PTR</li><li><b>B.</b><code class="p">AAAA</code></li><li><b>C.</b><code class="p">A</code></li><li><b>D.</b>MX</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">86</span><span class="t">Quel message SNMP l’agent envoie-t-il de lui-même, sans accusé de réception ?</span><span class="d">4.4</span></div>
+<ul class=""><li><b>A.</b>Inform</li><li><b>B.</b>Trap</li><li><b>C.</b>Get</li><li><b>D.</b>Set</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">87</span><span class="t">Quel nom porte le niveau de gravité Syslog 3 ?</span><span class="d">4.5</span></div>
+<ul class=""><li><b>A.</b>Critical</li><li><b>B.</b>Warning</li><li><b>C.</b>Notification</li><li><b>D.</b>Error</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">88</span><span class="t">Où le marquage DSCP est-il porté ?</span><span class="d">4.7</span></div>
+<ul class="one"><li><b>A.</b>Dans les 6 premiers bits de l’octet ToS / Traffic Class</li><li><b>B.</b>Dans le champ TTL</li><li><b>C.</b>Dans le champ Protocol</li><li><b>D.</b>Dans les 3 bits PCP de 802.1Q</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">89</span><span class="t">Où placer idéalement la frontière de confiance QoS ?</span><span class="d">4.7</span></div>
+<ul class="one"><li><b>A.</b>Au cœur du réseau</li><li><b>B.</b>Sur les serveurs</li><li><b>C.</b>Au plus près de la source : téléphone IP ou port d’accès</li><li><b>D.</b>Sur le routeur de bordure</li></ul></div></div><div data-left="Bonus · QCM" data-mid="4.0 IP Services"><div class="qq"><div class="h"><span class="n">90</span><span class="t">Quelles affirmations sur FTP sont vraies ? (Choisissez deux.)</span><span class="d">4.9</span></div>
+<ul class="one"><li><b>A.</b>Il chiffre les données par défaut</li><li><b>B.</b>Il n’a aucune authentification</li><li><b>C.</b>Il utilise UDP 69</li><li><b>D.</b>Il utilise TCP 20 et 21</li><li><b>E.</b>Il demande un identifiant et un mot de passe</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals" data-break="page"><div class="dh">5.0 Security Fundamentals<small>18 questions</small></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">91</span><span class="t">Comment nomme-t-on une faiblesse non corrigée d’un logiciel ?</span><span class="d">5.1</span></div>
+<ul class=""><li><b>A.</b>Menace</li><li><b>B.</b>Vulnérabilité</li><li><b>C.</b>Atténuation</li><li><b>D.</b>Exploit</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">92</span><span class="t">Un courriel frauduleux vise précisément le directeur général. Type d’attaque ?</span><span class="d">5.1</span></div>
+<ul class=""><li><b>A.</b>Vishing</li><li><b>B.</b>Smishing</li><li><b>C.</b>Phishing de masse</li><li><b>D.</b>Whaling</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">93</span><span class="t">Quelle attaque sature une cible depuis de nombreuses machines compromises ?</span><span class="d">5.1</span></div>
+<ul class=""><li><b>A.</b>Usurpation d’adresse</li><li><b>B.</b>Reconnaissance</li><li><b>C.</b>DDoS</li><li><b>D.</b>Man-in-the-middle</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">94</span><span class="t">Quel élément est un facteur de possession ?</span><span class="d">5.4</span></div>
+<ul class=""><li><b>A.</b>Un code PIN</li><li><b>B.</b>Un mot de passe</li><li><b>C.</b>Une empreinte digitale</li><li><b>D.</b>Un jeton matériel</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">95</span><span class="t">Quelle commande stocke le mot de passe du mode privilégié sous forme de hachage ?</span><span class="d">5.3</span></div>
+<ul class=""><li><b>A.</b>service password-encryption</li><li><b>B.</b><code class="p">enable password</code></li><li><b>C.</b><code class="p">enable secret</code></li><li><b>D.</b>password</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">96</span><span class="t">Comment bloquer les connexions 120 s après 3 échecs en 60 s ?</span><span class="d">5.3</span></div>
+<ul class="one"><li><b>A.</b>security passwords min-length 3</li><li><b>B.</b><code class="p">login block-for 60 attempts 3 within 120</code></li><li><b>C.</b>exec-timeout 120</li><li><b>D.</b><code class="p">login block-for 120 attempts 3 within 60</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">97</span><span class="t">Sur quel port UDP IKE négocie-t-il les clés IPsec, sans NAT ?</span><span class="d">5.5</span></div>
+<ul class=""><li><b>A.</b><code class="p">50</code></li><li><b>B.</b><code class="p">1812</code></li><li><b>C.</b><code class="p">500</code></li><li><b>D.</b><code class="p">443</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">98</span><span class="t">Quel VPN relie deux sites en permanence, sans logiciel sur les postes ?</span><span class="d">5.5</span></div>
+<ul class=""><li><b>A.</b>VPN SSL sans client</li><li><b>B.</b>Site à site</li><li><b>C.</b>Accès distant avec client</li><li><b>D.</b>Tunnel personnel du poste</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">99</span><span class="t">Quelles plages de numéros identifient une ACL standard ?</span><span class="d">5.6</span></div>
+<ul class=""><li><b>A.</b>1–99 et 1300–1999</li><li><b>B.</b>100–199 et 2000–2699</li><li><b>C.</b>200–299</li><li><b>D.</b>1–199</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">100</span><span class="t">ACL appliquée : seule ligne permit 192.168.1.0 0.0.0.255. Que devient un paquet de 10.0.0.5 ?</span><span class="d">5.6</span></div>
+<ul class="one"><li><b>A.</b>Il est journalisé puis autorisé</li><li><b>B.</b>Il est autorisé</li><li><b>C.</b>Il est autorisé car l’ACL est standard</li><li><b>D.</b>Il est bloqué par le deny implicite</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">101</span><span class="t">Comment restreindre les lignes VTY avec l’ACL 5 ?</span><span class="d">5.6</span></div>
+<ul class="one"><li><b>A.</b><code class="p">ip access-group 5 in sous line vty</code></li><li><b>B.</b>access-list 5 vty</li><li><b>C.</b><code class="p">ip access-class 5 en mode global</code></li><li><b>D.</b><code class="p">access-class 5 in sous line vty</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">102</span><span class="t">Quelle ligne autorise SSH de 10.1.1.0/24 vers le seul hôte 10.2.2.2 ?</span><span class="d">5.6</span></div>
+<ul class="one"><li><b>A.</b><code class="p">permit tcp 10.1.1.0 0.0.0.255 host 10.2.2.2 eq 22</code></li><li><b>B.</b><code class="p">permit udp 10.1.1.0 0.0.0.255 host 10.2.2.2 eq 22</code></li><li><b>C.</b><code class="p">permit tcp host 10.2.2.2 10.1.1.0 0.0.0.255 eq 22</code></li><li><b>D.</b><code class="p">permit tcp 10.1.1.0 255.255.255.0 host 10.2.2.2 eq 22</code></li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">103</span><span class="t">Effet de switchport port-security mac-address sticky ?</span><span class="d">5.7</span></div>
+<ul class="one"><li><b>A.</b>Le port accepte toutes les MAC</li><li><b>B.</b>Le port passe en trunk</li><li><b>C.</b>Les MAC apprises sont inscrites dans la running-config</li><li><b>D.</b>Les MAC sont écrites directement en NVRAM</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">104</span><span class="t">Quel mode de violation rejette, journalise et compte, sans couper le port ?</span><span class="d">5.7</span></div>
+<ul class=""><li><b>A.</b>restrict</li><li><b>B.</b>drop</li><li><b>C.</b>protect</li><li><b>D.</b>shutdown</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">105</span><span class="t">Quelle fonction bloque un serveur DHCP pirate branché sur un port d’accès ?</span><span class="d">5.7</span></div>
+<ul class=""><li><b>A.</b>BPDU Guard</li><li><b>B.</b>Dynamic ARP Inspection</li><li><b>C.</b>DHCP snooping</li><li><b>D.</b>Port security</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">106</span><span class="t">Quelle fonction AAA enregistre les commandes saisies par un administrateur ?</span><span class="d">5.8</span></div>
+<ul class=""><li><b>A.</b>Accounting</li><li><b>B.</b>Authentication</li><li><b>C.</b>Administration</li><li><b>D.</b>Authorization</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">107</span><span class="t">Dans la GUI d’un WLC AireOS, où choisit-on WPA2 et le chiffrement AES ?</span><span class="d">5.10</span></div>
+<ul class=""><li><b>A.</b>Onglet Advanced</li><li><b>B.</b>Onglet QoS</li><li><b>C.</b>Onglet General</li><li><b>D.</b>Onglet Security, Layer 2</li></ul></div></div><div data-left="Bonus · QCM" data-mid="5.0 Security Fundamentals"><div class="qq"><div class="h"><span class="n">108</span><span class="t">Quels éléments sont requis pour un WLAN WPA2-Personal ? (Choisissez deux.)</span><span class="d">5.10</span></div>
+<ul class="one"><li><b>A.</b>Un certificat client</li><li><b>B.</b>Un serveur RADIUS</li><li><b>C.</b>Une clé PSK de 8 à 63 caractères</li><li><b>D.</b>Le chiffrement AES</li><li><b>E.</b>Le chiffrement TKIP seul</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability" data-break="page"><div class="dh">6.0 Automation & Programmability<small>12 questions</small></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">109</span><span class="t">Quel bénéfice l’automatisation apporte-t-elle par rapport à la CLI manuelle ?</span><span class="d">6.1</span></div>
+<ul class="one"><li><b>A.</b>Suppression du plan de contrôle</li><li><b>B.</b>Moins d’erreurs et des configurations cohérentes</li><li><b>C.</b>Débit des liens plus élevé</li><li><b>D.</b>Plus besoin de sauvegardes</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">110</span><span class="t">Comment nomme-t-on l’API entre le contrôleur et les équipements ?</span><span class="d">6.3</span></div>
+<ul class=""><li><b>A.</b>Southbound</li><li><b>B.</b>Eastbound</li><li><b>C.</b>Westbound</li><li><b>D.</b>Northbound</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">111</span><span class="t">Quel plan transfère les paquets ?</span><span class="d">6.3</span></div>
+<ul class=""><li><b>A.</b>Le plan de gestion</li><li><b>B.</b>Le plan de contrôle</li><li><b>C.</b>L’overlay</li><li><b>D.</b>Le plan de données</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">112</span><span class="t">Comment appelle-t-on le réseau logique construit par des tunnels au-dessus du réseau physique ?</span><span class="d">6.3</span></div>
+<ul class=""><li><b>A.</b>Plan de gestion</li><li><b>B.</b>Overlay</li><li><b>C.</b>Native VLAN</li><li><b>D.</b>Underlay</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">113</span><span class="t">Quel type d’IA prévoit une panne à partir de l’historique de télémétrie ?</span><span class="d">6.4</span></div>
+<ul class=""><li><b>A.</b>Règle statique de seuil</li><li><b>B.</b>IA prédictive</li><li><b>C.</b>Playbook Ansible</li><li><b>D.</b>IA générative</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">114</span><span class="t">Que faire d’une configuration produite par une IA générative ?</span><span class="d">6.4</span></div>
+<ul class="one"><li><b>A.</b>La convertir en JSON</li><li><b>B.</b>La diffuser sans vérification</li><li><b>C.</b>L’appliquer directement en production</li><li><b>D.</b>La relire et la tester avant déploiement</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">115</span><span class="t">Quel verbe HTTP modifie partiellement une ressource ?</span><span class="d">6.5</span></div>
+<ul class=""><li><b>A.</b>PATCH</li><li><b>B.</b>GET</li><li><b>C.</b>PUT</li><li><b>D.</b>POST</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">116</span><span class="t">Que signifie le code HTTP 201 ?</span><span class="d">6.5</span></div>
+<ul class=""><li><b>A.</b>No Content</li><li><b>B.</b>OK</li><li><b>C.</b>Unauthorized</li><li><b>D.</b>Created</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">117</span><span class="t">Que signifie « sans état » (stateless) pour une API REST ?</span><span class="d">6.5</span></div>
+<ul class="one"><li><b>A.</b>Les réponses ne sont jamais mises en cache</li><li><b>B.</b>Aucune authentification n’est exigée</li><li><b>C.</b>Le serveur conserve la session du client</li><li><b>D.</b>Chaque requête contient tout ce qu’il faut pour la traiter</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">118</span><span class="t">Dans {"vlans": [10, 20, 30]}, que représente [10, 20, 30] ?</span><span class="d">6.7</span></div>
+<ul class=""><li><b>A.</b>Une clé</li><li><b>B.</b>Une chaîne</li><li><b>C.</b>Un tableau</li><li><b>D.</b>Un objet</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">119</span><span class="t">Comment Ansible se connecte-t-il aux équipements réseau ?</span><span class="d">6.6</span></div>
+<ul class="one"><li><b>A.</b>Par un agent installé sur chaque équipement</li><li><b>B.</b>Par TFTP</li><li><b>C.</b>Par des traps SNMP</li><li><b>D.</b>Sans agent, par SSH ou API</li></ul></div></div><div data-left="Bonus · QCM" data-mid="6.0 Automation & Programmability"><div class="qq"><div class="h"><span class="n">120</span><span class="t">Quelles caractéristiques décrivent Terraform ? (Choisissez deux.)</span><span class="d">6.6</span></div>
+<ul class="one"><li><b>A.</b>Modèle pull</li><li><b>B.</b>Agent obligatoire</li><li><b>C.</b>Fichier d’état (state)</li><li><b>D.</b>Playbooks en YAML</li><li><b>E.</b>Langage déclaratif HCL</li></ul></div></div><div data-left="Bonus · QCM" data-mid="Corrigé" data-break="page"><div class="dh">Corrigé<small>réponses et justifications</small></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">1</span><span class="a">B</span><span class="w">Le routeur travaille en couche 3 ; le switch L2 décide sur l’adresse MAC.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">2</span><span class="a">B</span><span class="w">Collapsed core : distribution et cœur réunis sur les mêmes switchs.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">3</span><span class="a">B</span><span class="w">Équipements de même type : émission et réception doivent être croisées.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">4</span><span class="a">A</span><span class="w">Multimode : cœur de 50 ou 62,5 µm, centaines de mètres. 9 µm : monomode.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">5</span><span class="a">B</span><span class="w">Le côté half voit des collisions tardives, le côté full des trames corrompues.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">6</span><span class="a">B</span><span class="w">TCP numérote et accuse réception ; UDP n’offre aucune garantie.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">7</span><span class="a">C</span><span class="w">TFTP : UDP 69. FTP : TCP 20/21 ; SNMP : UDP 161 ; Syslog : UDP 514.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">8</span><span class="a">A</span><span class="w">/22 : 10 bits d’hôte, 2<sup>10</sup> − 2 = 1022.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">9</span><span class="a">D</span><span class="w">/20 : pas de 16 sur le 3<sup>e</sup> octet ; 77 tombe dans le bloc 64–79.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">10</span><span class="a">D</span><span class="w">/27 : pas de 32 ; .130 est dans le bloc .128–.159.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">11</span><span class="a">C</span><span class="w">172.16.0.0/12 va de 172.16.0.0 à 172.31.255.255.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">12</span><span class="a">C</span><span class="w">/30 : exactement 2 adresses utilisables.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">13</span><span class="a">C</span><span class="w">Zéros de tête retirés, une seule suite nulle remplacée par :: ; ff00 garde ses zéros de fin.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">14</span><span class="a">A</span><span class="w">FC00::/7, en pratique FD00::/8 : ULA.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">15</span><span class="a">D</span><span class="w">FF00::/8 : multicast. IPv6 n’a pas de broadcast.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">16</span><span class="a">C</span><span class="w">Anycast : adresse partagée, le routage choisit l’instance la plus proche.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">17</span><span class="a">B</span><span class="w">ipconfig seul n’affiche ni les DNS ni la MAC.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">18</span><span class="a">D</span><span class="w">ip route liste la table de routage, dont la ligne default via.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">19</span><span class="a">A</span><span class="w">Canaux d’environ 22 MHz espacés de 5 MHz : seuls 1, 6 et 11 sont disjoints.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">20</span><span class="a">D</span><span class="w">Le BSSID est la MAC de la radio ; le RSSI mesure le signal reçu.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">21</span><span class="a">D</span><span class="w">Type 1 (bare-metal) : ESXi, Hyper-V. Type 2 : au-dessus d’un OS.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">22</span><span class="a">B</span><span class="w">Chaque VRF a sa propre table ; un même préfixe peut exister dans deux VRF.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">23</span><span class="a">C</span><span class="w">Le broadcast est inondé dans son seul VLAN.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">24</span><span class="a">A, D</span><span class="w">Apprentissage : MAC source associée au port (et au VLAN) d’entrée.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">25</span><span class="a">B</span><span class="w">En mode interface, access vlan fixe le VLAN de données du port.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">26</span><span class="a">C</span><span class="w">Un port d’accès ne transporte qu’un VLAN : il faut un trunk.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">27</span><span class="a">A</span><span class="w">Seul le native VLAN (1 par défaut) n’est pas étiqueté.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">28</span><span class="a">C</span><span class="w">desirable sollicite le trunk, auto l’accepte.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">29</span><span class="a">C</span><span class="w">nonegotiate supprime l’émission des trames DTP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">30</span><span class="a">A</span><span class="w">show vlan brief ne liste pas les trunks.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">31</span><span class="a">A</span><span class="w">Le numéro .20 est un nom ; l’encapsulation fixe le VLAN.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">32</span><span class="a">A</span><span class="w">Sans ip routing, le switch ne route pas entre ses interfaces VLAN.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">33</span><span class="a">B</span><span class="w">L’adresse n’apparaît qu’avec detail ou show cdp entry.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">34</span><span class="a">B</span><span class="w">LLDP se règle par sens ; no lldp run le coupe partout.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">35</span><span class="a">D</span><span class="w">802.1Q : trunk ; 802.3ad : LACP ; 802.1X : contrôle d’accès.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">36</span><span class="a">A</span><span class="w">Au moins un côté active ; on ne négocie pas ; auto relève de PAgP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">37</span><span class="a">B</span><span class="w">8 actifs ; LACP admet 8 liens supplémentaires en attente.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">38</span><span class="a">A</span><span class="w">Les membres doivent être identiques ; l’incohérent est suspendu (flag s).</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">39</span><span class="a">C</span><span class="w">La priorité est comparée avant la MAC : 4096 l’emporte.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">40</span><span class="a">A</span><span class="w">100 Mbit/s = 19 ; 1 Gbit/s = 4 ; 10 Gbit/s = 2.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">41</span><span class="a">D</span><span class="w">Alternate : secours du root port.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">42</span><span class="a">D</span><span class="w">La macro root primary fixe 24576, ou moins si un root plus bas existe.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">43</span><span class="a">B</span><span class="w">PortFast supprime l’attente ; vers un switch, il risque une boucle.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">44</span><span class="a">A</span><span class="w">Le port revient après l’intervalle de recovery (300 s par défaut).</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">45</span><span class="a">D</span><span class="w">Le mode sniffer renvoie les trames capturées vers un poste d’analyse.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">46</span><span class="a">A</span><span class="w">Le LAG AireOS ne négocie ni LACP ni PAgP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">47</span><span class="a">B</span><span class="w">SSH (TCP 22) chiffre identifiants et commandes ; Telnet non.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">48</span><span class="a">A, E</span><span class="w">TACACS+ et RADIUS sont les protocoles AAA ; les autres servent à la supervision.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">49</span><span class="a">B</span><span class="w">Le crochet se lit [AD/métrique].</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">50</span><span class="a">A</span><span class="w">IA : apprise d’une autre aire OSPF.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">51</span><span class="a">A</span><span class="w">Sans route par défaut, aucune correspondance = rejet et ICMP unreachable.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">52</span><span class="a">C</span><span class="w">10.1.2.5 n’est pas dans 10.1.1.0/24 ; la plus longue correspondance est le /16.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">53</span><span class="a">A</span><span class="w">Même préfixe : AD 1 contre 110.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">54</span><span class="a">B</span><span class="w">Il faut une AD supérieure à 110 pour rester inactive tant qu’OSPF fournit la route.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">55</span><span class="a">D</span><span class="w">Réseau et masque 0.0.0.0. ip default-gateway ne sert que sans routage.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">56</span><span class="a">C</span><span class="w">Route d’hôte = masque /32.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">57</span><span class="a">C</span><span class="w">::/0 couvre toutes les destinations ; ::/128 est l’adresse non spécifiée.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">58</span><span class="a">A</span><span class="w">Sans elle, le routeur se comporte en hôte IPv6.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">59</span><span class="a">D</span><span class="w">Sans next hop, chaque destination est traitée comme directement connectée.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">60</span><span class="a">D</span><span class="w">EIGRP interne 90, externe 170 ; OSPF 110 ; RIP 120.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">61</span><span class="a">C</span><span class="w">Le process ID n’est pas transmis ; seule l’aire doit correspondre.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">62</span><span class="a">B</span><span class="w">Wildcard 0.0.0.0 : correspondance exacte sur une adresse.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">63</span><span class="a">A</span><span class="w">/14 = 255.252.0.0 ; 255 − 252 = 3 sur le 2<sup>e</sup> octet.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">64</span><span class="a">A</span><span class="w">Plus haute loopback active, avant toute interface physique.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">65</span><span class="a">C, D</span><span class="w">Aire, timers, masque, authentification et MTU doivent concorder ; le RID doit différer.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">66</span><span class="a">C</span><span class="w">Full : LSDB synchronisées.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">67</span><span class="a">C</span><span class="w">.5 : tous les routeurs OSPF ; .6 : DR et BDR ; .9 RIP ; .10 EIGRP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">68</span><span class="a">C</span><span class="w">R1 est exclu ; à priorité égale, le plus haut RID gagne.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">69</span><span class="a">D</span><span class="w">En point-to-point, pas d’élection : passage direct en Full.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">70</span><span class="a">A</span><span class="w">100 Mbit/s ÷ 100 Mbit/s = 1.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">71</span><span class="a">B</span><span class="w">Avec 100 Mbit/s de référence, FastEthernet, 1 G et 10 G coûtent tous 1.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">72</span><span class="a">C</span><span class="w">show ip protocols résume RID, réseaux, interfaces passives et voisins sources.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">73</span><span class="a">B</span><span class="w">INIT : Hello reçu sans y lire son propre RID ; souvent une ACL dans un sens.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">74</span><span class="a">B</span><span class="w">Le FHRP présente une passerelle virtuelle portée par plusieurs routeurs.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">75</span><span class="a">A</span><span class="w">100 par défaut ; la plus haute devient active.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">76</span><span class="a">D</span><span class="w">VRRP : 0000.5E00.01xx ; HSRPv1 : 0000.0C07.ACxx.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">77</span><span class="a">D</span><span class="w">Sans préemption, il reste standby même avec la meilleure priorité.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">78</span><span class="a">A, E</span><span class="w">VRRP : RFC 5798, master/backup, 224.0.0.18, préemption par défaut.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">79</span><span class="a">B</span><span class="w">Inside local : adresse privée ; inside global : sa traduction publique.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">80</span><span class="a">C</span><span class="w">overload multiplexe les hôtes par port derrière l’adresse de l’interface.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">81</span><span class="a">C</span><span class="w">statistics donne des compteurs, pas la liste des traductions.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">82</span><span class="a">A</span><span class="w">Stratum 1 : relié directement à une horloge de référence.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">83</span><span class="a">B</span><span class="w">DORA : Discover, Offer, Request, Ack.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">84</span><span class="a">C</span><span class="w">L’interface qui reçoit le broadcast le relaie en unicast.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">85</span><span class="a">B</span><span class="w">A : IPv4 ; MX : messagerie ; PTR : résolution inverse.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">86</span><span class="a">B</span><span class="w">Inform est aussi spontané mais acquitté par le manager.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">87</span><span class="a">D</span><span class="w">2 critical, 3 error, 4 warning, 5 notification.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">88</span><span class="a">A</span><span class="w">Les 3 bits PCP portent la CoS, en couche 2.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">89</span><span class="a">C</span><span class="w">Le marquage doit être fiable dès l’entrée dans le réseau.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">90</span><span class="a">D, E</span><span class="w">FTP authentifie en clair ; UDP 69 et l’absence de compte décrivent TFTP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">91</span><span class="a">B</span><span class="w">L’exploit utilise la vulnérabilité ; la menace est le danger potentiel.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">92</span><span class="a">D</span><span class="w">Whaling : spear phishing contre un dirigeant. Smishing : SMS ; vishing : voix.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">93</span><span class="a">C</span><span class="w">Déni de service distribué, souvent par un botnet.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">94</span><span class="a">D</span><span class="w">Possession : ce que l’on a. PIN et mot de passe : ce que l’on sait.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">95</span><span class="a">C</span><span class="w">service password-encryption produit un type 7 réversible.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">96</span><span class="a">D</span><span class="w">block-for = durée du blocage ; within = fenêtre d’observation.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">97</span><span class="a">C</span><span class="w">IKE : UDP 500, 4500 avec NAT-T. 50 est le numéro de protocole d’ESP.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">98</span><span class="a">B</span><span class="w">Les passerelles chiffrent ; les hôtes ne voient rien.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">99</span><span class="a">A</span><span class="w">Étendues : 100–199 et 2000–2699.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">100</span><span class="a">D</span><span class="w">Toute ACL se termine par un deny any implicite.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">101</span><span class="a">D</span><span class="w">Sur les lignes, c’est access-class ; ip access-group s’applique aux interfaces.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">102</span><span class="a">A</span><span class="w">SSH = TCP 22 ; source puis destination ; wildcard et non masque.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">103</span><span class="a">C</span><span class="w">Elles ne survivent au redémarrage qu’après copy running-config startup-config.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">104</span><span class="a">A</span><span class="w">protect ne journalise pas ; shutdown met en err-disabled.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">105</span><span class="a">C</span><span class="w">Offer et Ack sont rejetés sur les ports untrusted.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">106</span><span class="a">A</span><span class="w">Accounting : traçabilité de ce qui a été fait.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">107</span><span class="a">D</span><span class="w">General : statut, SSID, interface ; QoS : profil ; Advanced : options.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">108</span><span class="a">C, D</span><span class="w">RADIUS et certificats relèvent du mode Enterprise.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">109</span><span class="a">B</span><span class="w">Mêmes modèles, mêmes résultats, sans erreur de saisie.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">110</span><span class="a">A</span><span class="w">Northbound : vers les applications ; southbound : vers les équipements.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">111</span><span class="a">D</span><span class="w">Le plan de contrôle construit les tables que le plan de données applique.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">112</span><span class="a">B</span><span class="w">Underlay : liens physiques et routage IP qui portent l’overlay.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">113</span><span class="a">B</span><span class="w">Prévoir un état futur à partir de données passées : IA prédictive.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">114</span><span class="a">D</span><span class="w">Le résultat peut être plausible et faux.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">115</span><span class="a">A</span><span class="w">PUT remplace la ressource entière ; POST crée.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">116</span><span class="a">D</span><span class="w">200 OK, 201 Created, 204 No Content, 401 Unauthorized.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">117</span><span class="a">D</span><span class="w">Le serveur ne mémorise rien entre deux requêtes.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">118</span><span class="a">C</span><span class="w">Crochets : tableau ; accolades : objet.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">119</span><span class="a">D</span><span class="w">Ansible pousse ses tâches depuis un nœud de contrôle.</span></div></div><div data-left="Bonus · QCM" data-mid="Corrigé"><div class="an"><span class="k">120</span><span class="a">C, E</span><span class="w">Les playbooks YAML sont propres à Ansible.</span></div></div></div>
+</body>
+</html>

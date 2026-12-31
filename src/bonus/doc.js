@@ -28,6 +28,39 @@ function foot(label, page) {
   return `<footer class="foot"><span class="t">${label}</span><span class="brand" data-brand>${AUTHOR}</span><span class="pg">${page}</span></footer>`;
 }
 
+// Pagination automatique : les blocs de #flow remplissent des pages successives.
+// Chaque bloc porte data-left / data-mid (bandeau) ; data-break="page" force une nouvelle page.
+const PAGINATE_JS = `
+window.paginate = function (opts) {
+  const flow = document.getElementById('flow');
+  const blocks = [...flow.children];
+  flow.remove();
+  const pages = [];
+  let cur = null;
+  const make = (b) => {
+    const p = document.createElement('section');
+    p.className = 'page';
+    p.innerHTML = '<header class="band"><span class="dom">' + (b.dataset.left || '') + '</span><span class="obj">' + (b.dataset.mid || '') + '</span><span class="num"></span></header><div class="flowbox"></div>';
+    document.body.appendChild(p);
+    pages.push(p);
+    return p.querySelector('.flowbox');
+  };
+  for (const b of blocks) {
+    if (!cur || b.dataset.break === 'page') cur = make(b);
+    cur.appendChild(b);
+    if (cur.scrollHeight > cur.clientHeight + 1 && cur.children.length > 1) {
+      cur.removeChild(b);
+      cur = make(b);
+      cur.appendChild(b);
+    }
+  }
+  pages.forEach((p, i) => {
+    p.querySelector('.num').innerHTML = (opts.prefix || '') + (i + 1) + '<small>/' + pages.length + '</small>';
+    p.insertAdjacentHTML('beforeend', '<footer class="foot"><span class="t">' + opts.label + '</span><span class="brand">' + opts.author + '</span><span class="pg">' + (i + 1) + '</span></footer>');
+  });
+  return pages.length;
+};`;
+
 // size : 'A5' (défaut) ou 'A4'
 function shell(title, body, extraCss = '', size = 'A5') {
   const pageCss = size === 'A4'
@@ -46,9 +79,11 @@ function shell(title, body, extraCss = '', size = 'A5') {
 <style>
 ${CSS}
 ${BONUS_CSS}
+.flowbox { flex: 1; overflow: hidden; min-height: 0; padding-top: 2.2mm; }
 ${pageCss}
 ${extraCss}
 </style>
+<script>${PAGINATE_JS}</script>
 </head>
 <body>
 ${typo(body)}
@@ -70,6 +105,7 @@ async function renderPdf(html, name, opts = {}) {
   const page = await browser.newPage({ viewport: { width, height: 1123 } });
   await page.goto('file://' + htmlPath, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  if (opts.paginate) await page.evaluate((o) => window.paginate(o), opts.paginate);
   const report = await page.evaluate(() =>
     [...document.querySelectorAll('.page')].map((p, i) => {
       const mm = 3.7795;
