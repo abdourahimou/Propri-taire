@@ -1,0 +1,13 @@
+! Lab 05 : EtherChannel LACP
+! S1 - à coller en mode configuration globale (configure terminal)
+!
+hostname S1
+vlan 10
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface range fa0/23 - 24
+ channel-group 1 mode active
+interface port-channel 1
+ switchport mode trunk
+end

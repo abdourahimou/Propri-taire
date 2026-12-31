@@ -1,0 +1,18 @@
+! Lab 12 : Sécurité L2 : port security, DHCP snooping
+! S1 - à coller en mode configuration globale (configure terminal)
+!
+hostname S1
+ip dhcp snooping
+ip dhcp snooping vlan 1
+no ip dhcp snooping information option
+interface gi0/1
+ ip dhcp snooping trust
+interface range fa0/1 - 2
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+interface fa0/3
+ switchport mode access
+end

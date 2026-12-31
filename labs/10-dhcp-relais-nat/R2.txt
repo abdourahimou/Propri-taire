@@ -1,0 +1,13 @@
+! Lab 10 : DHCP, relais et NAT/PAT
+! R2 - à coller en mode configuration globale (configure terminal)
+!
+hostname R2
+interface g0/0/0
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 10.0.12.1
+ no shutdown
+interface g0/0/1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 10.0.12.1
+end

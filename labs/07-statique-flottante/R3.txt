@@ -1,0 +1,13 @@
+! Lab 07 : Routes statiques et route flottante
+! R3 - à coller en mode configuration globale (configure terminal)
+!
+hostname R3
+interface g0/0/1
+ ip address 10.0.13.2 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 10.0.23.1 255.255.255.252
+ no shutdown
+ip route 192.168.1.0 255.255.255.0 10.0.13.1
+ip route 192.168.2.0 255.255.255.0 10.0.23.2
+end

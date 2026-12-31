@@ -1,0 +1,7 @@
+! Lab 06 : Rapid PVST+ et protections
+! S1 - à coller en mode configuration globale (configure terminal)
+!
+hostname S1
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1 root primary
+end

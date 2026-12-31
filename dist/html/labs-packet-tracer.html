@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Labs Packet Tracer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: "VÉRIF. ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+
+code.p { background: none; padding: 0; white-space: nowrap; }
+table.ex { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1.6mm; }
+table.ex th { font-family: var(--f-title); font-weight: 600; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); text-align: left; border-bottom: var(--hair) solid var(--ink); padding: 0 1mm .6mm; }
+table.ex td { border-bottom: var(--hair) solid var(--rule); padding: .9mm 1mm; font-size: 9pt; vertical-align: top; }
+table.ex td.n { font-family: var(--f-title); font-weight: 700; color: var(--ink-2); width: 5mm; }
+table.ex td.m, table.ex td.m code { font-family: var(--f-mono); font-size: 8.5pt; }
+table.ex td.blank { height: 6.2mm; border-left: var(--hair) solid var(--rule); }
+table.ex td.ans { color: var(--ok); }
+.lead { font-size: 9.5pt; margin-bottom: 2mm; }
+.sec-title { font-family: var(--f-title); font-weight: 700; font-size: 13pt; margin: 2.4mm 0 1.6mm; }
+.note { font-size: 8pt; color: var(--ink-2); }
+
+.flowbox { flex: 1; overflow: hidden; min-height: 0; padding-top: 2.2mm; }
+
+
+.lab h1 { font-size: 16pt; margin: 0 0 1.4mm; }
+.lab .ref { font-size: 8pt; color: var(--ink-2); margin-bottom: 2mm; }
+.cfg { font-family: var(--f-mono); font-size: 8.5pt; line-height: 1.28; background: var(--code-bg); padding: 1.6mm 2mm; white-space: pre-wrap; margin-bottom: 2.4mm; }
+.cfg-h { font-family: var(--f-title); font-weight: 700; font-size: 9.5pt; margin-bottom: .6mm; }
+ol.steps { padding-left: 5mm; font-size: 9.5pt; margin-bottom: 2mm; }
+ol.steps li { margin-bottom: .8mm; }
+ul.obj { padding-left: 4mm; font-size: 9.5pt; margin-bottom: 2mm; }
+
+</style>
+<script>
+window.paginate = function (opts) {
+  const flow = document.getElementById('flow');
+  const blocks = [...flow.children];
+  flow.remove();
+  const pages = [];
+  let cur = null;
+  const make = (b) => {
+    const p = document.createElement('section');
+    p.className = 'page';
+    p.innerHTML = '<header class="band"><span class="dom">' + (b.dataset.left || '') + '</span><span class="obj">' + (b.dataset.mid || '') + '</span><span class="num"></span></header><div class="flowbox"></div>';
+    document.body.appendChild(p);
+    pages.push(p);
+    return p.querySelector('.flowbox');
+  };
+  for (const b of blocks) {
+    if (!cur || b.dataset.break === 'page') cur = make(b);
+    cur.appendChild(b);
+    if (cur.scrollHeight > cur.clientHeight + 1 && cur.children.length > 1) {
+      cur.removeChild(b);
+      cur = make(b);
+      cur.appendChild(b);
+    }
+  }
+  pages.forEach((p, i) => {
+    p.querySelector('.num').innerHTML = (opts.prefix || '') + (i + 1) + '<small>/' + pages.length + '</small>';
+    p.insertAdjacentHTML('beforeend', '<footer class="foot"><span class="t">' + opts.label + '</span><span class="brand">' + opts.author + '</span><span class="pg">' + (i + 1) + '</span></footer>');
+  });
+  return pages.length;
+};</script>
+</head>
+<body>
+<div id="flow"><div data-left="Bonus · Labs" data-mid="Présentation"><h1>Labs Packet Tracer</h1>
+<p class="lead">Douze labs qui mettent en pratique les fiches. Pour chacun : câbler, adresser, configurer en suivant les étapes, puis valider avec les commandes de vérification. Les configurations complètes sont en fin de livret et dans le dossier <code>labs/</code>.</p>
+<table class="ex"><thead><tr><th>Lab</th><th>Sujet</th><th>Fiches</th></tr></thead><tbody><tr><td>01</td><td>Configuration de base et SSH</td><td>32</td></tr><tr><td>02</td><td>VLAN et trunk 802.1Q</td><td>09, 10</td></tr><tr><td>03</td><td>Router-on-a-stick</td><td>11</td></tr><tr><td>04</td><td>Routage inter-VLAN par SVI</td><td>11, 19</td></tr><tr><td>05</td><td>EtherChannel LACP</td><td>13</td></tr><tr><td>06</td><td>Rapid PVST+ et protections</td><td>14, 15</td></tr><tr><td>07</td><td>Routes statiques et route flottante</td><td>19, 21</td></tr><tr><td>08</td><td>Adressage et routage statique IPv6</td><td>06, 20</td></tr><tr><td>09</td><td>OSPFv2 zone unique</td><td>22 à 25</td></tr><tr><td>10</td><td>DHCP, relais et NAT/PAT</td><td>27, 28</td></tr><tr><td>11</td><td>ACL standard et étendue</td><td>34</td></tr><tr><td>12</td><td>Sécurité L2 : port security, DHCP snooping</td><td>35</td></tr></tbody></table>
+<p class="note">Matériel : routeurs ISR4331, switchs 2960-24TT, switch L3 3560-24PS. Mots de passe de laboratoire : Lab-Secret1 (enable), admin / Lab-Admin1 (SSH), Lab-Con1 (console).</p></div><div data-left="Bonus · Labs" data-mid="Lab 01" data-break="page"><div class="lab"><h1>01 · Configuration de base et SSH</h1><p class="ref">Fiches associées : 32</p>
+<h2>Objectifs</h2><ul class="obj"><li>Sécuriser l’accès console et le mode privilégié</li><li>Activer SSHv2 avec un compte local</li><li>Donner une adresse de gestion à un switch L2</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 01"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>S1 Fa0/1</td></tr><tr><td>S1 Gi0/1</td><td>R1 G0/0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 01"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">192.168.1.1/24</code></td><td>—</td></tr><tr><td>S1</td><td>VLAN 1</td><td class="m"><code class="p">192.168.1.2/24</code></td><td>192.168.1.1</td></tr><tr><td>PC1</td><td>NIC</td><td class="m"><code class="p">192.168.1.10/24</code></td><td>192.168.1.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 01"><h2>Étapes</h2><ol class="steps"><li>Câbler la topologie et adresser PC1.</li><li>Sur R1 et S1 : nom d’hôte, enable secret, mot de passe console, bannière, chiffrement des mots de passe.</li><li>Sur S1 : adresse de la SVI VLAN 1 et passerelle par défaut.</li><li>Sur R1 et S1 : nom de domaine, compte admin, clés RSA 2048 bits, SSHv2, lignes VTY en SSH seul.</li><li>Enregistrer : copy running-config startup-config.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 01"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">PC1&gt; ssh -l admin 192.168.1.1</code></td><td>Connexion SSH ouverte sur R1</td></tr><tr><td class="m"><code class="p">R1# show ip ssh</code></td><td>SSH Enabled - version 2.0</td></tr><tr><td class="m"><code class="p">R1# show running-config | include secret</code></td><td>Mots de passe sous forme hachée</td></tr><tr><td class="m"><code class="p">S1# show ip interface brief</code></td><td>Vlan1 up/up, 192.168.1.2</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 02" data-break="page"><div class="lab"><h1>02 · VLAN et trunk 802.1Q</h1><p class="ref">Fiches associées : 09, 10</p>
+<h2>Objectifs</h2><ul class="obj"><li>Créer des VLAN et affecter des ports d’accès</li><li>Configurer un trunk 802.1Q avec un native VLAN dédié</li><li>Vérifier l’isolement entre VLAN</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 02"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>S1 Fa0/2</td></tr><tr><td>PC3 Fa0</td><td>S2 Fa0/1</td></tr><tr><td>PC4 Fa0</td><td>S2 Fa0/2</td></tr><tr><td>S1 Gi0/1</td><td>S2 Gi0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 02"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>PC1</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.11/24</code></td><td>—</td></tr><tr><td>PC2</td><td>VLAN 20</td><td class="m"><code class="p">192.168.20.12/24</code></td><td>—</td></tr><tr><td>PC3</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.13/24</code></td><td>—</td></tr><tr><td>PC4</td><td>VLAN 20</td><td class="m"><code class="p">192.168.20.14/24</code></td><td>—</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 02"><h2>Étapes</h2><ol class="steps"><li>Créer les VLAN 10 (DONNEES), 20 (COMPTA) et 99 (NATIVE) sur S1 et S2.</li><li>Placer Fa0/1 en accès VLAN 10 et Fa0/2 en accès VLAN 20 sur chaque switch.</li><li>Configurer Gi0/1 en trunk : native VLAN 99, VLAN autorisés 10, 20, 99, sans DTP.</li><li>Tester les pings PC1–PC3, PC2–PC4, puis PC1–PC2.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 02"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">S1# show vlan brief</code></td><td>Fa0/1 dans VLAN 10, Fa0/2 dans VLAN 20</td></tr><tr><td class="m"><code class="p">S1# show interfaces trunk</code></td><td>Gi0/1 trunking, native 99, VLAN 10,20,99</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 192.168.10.13</code></td><td>Réussi (même VLAN)</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 192.168.20.12</code></td><td>Échec : pas de routeur entre VLAN</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 03" data-break="page"><div class="lab"><h1>03 · Router-on-a-stick</h1><p class="ref">Fiches associées : 11</p>
+<h2>Objectifs</h2><ul class="obj"><li>Router entre VLAN avec des sous-interfaces 802.1Q</li><li>Gérer le native VLAN côté routeur</li><li>Donner une adresse de gestion au switch dans un VLAN dédié</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 03"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>S1 Fa0/2</td></tr><tr><td>S1 Gi0/1</td><td>R1 G0/0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 03"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/1.10</td><td class="m"><code class="p">192.168.10.1/24</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1.20</td><td class="m"><code class="p">192.168.20.1/24</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1.99</td><td class="m"><code class="p">192.168.99.1/24</code></td><td>—</td></tr><tr><td>S1</td><td>VLAN 99</td><td class="m"><code class="p">192.168.99.2/24</code></td><td>192.168.99.1</td></tr><tr><td>PC1</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.11/24</code></td><td>192.168.10.1</td></tr><tr><td>PC2</td><td>VLAN 20</td><td class="m"><code class="p">192.168.20.12/24</code></td><td>192.168.20.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 03"><h2>Étapes</h2><ol class="steps"><li>Sur S1 : VLAN 10, 20, 99 ; ports d’accès ; Gi0/1 en trunk avec native VLAN 99.</li><li>Sur S1 : SVI VLAN 99 et passerelle par défaut.</li><li>Sur R1 : activer G0/0/1 puis créer les sous-interfaces .10, .20 et .99 (native).</li><li>Tester PC1 → PC2 et tracer le chemin.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 03"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">R1# show ip interface brief</code></td><td>Sous-interfaces up/up</td></tr><tr><td class="m"><code class="p">PC1&gt; tracert 192.168.20.12</code></td><td>Premier saut : 192.168.10.1</td></tr><tr><td class="m"><code class="p">S1# show interfaces trunk</code></td><td>Native VLAN 99</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 192.168.99.2</code></td><td>Réussi : la gestion de S1 est joignable</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 04" data-break="page"><div class="lab"><h1>04 · Routage inter-VLAN par SVI</h1><p class="ref">Fiches associées : 11, 19</p>
+<h2>Objectifs</h2><ul class="obj"><li>Activer le routage sur un switch L3</li><li>Créer des SVI et un port routé</li><li>Ajouter une route par défaut et les routes de retour</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 04"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>MLS1 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>MLS1 Fa0/2</td></tr><tr><td>MLS1 Gi0/1</td><td>R1 G0/0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 04"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>MLS1</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.1/24</code></td><td>—</td></tr><tr><td>MLS1</td><td>VLAN 20</td><td class="m"><code class="p">192.168.20.1/24</code></td><td>—</td></tr><tr><td>MLS1</td><td>Gi0/1 (routé)</td><td class="m"><code class="p">10.0.0.1/30</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">10.0.0.2/30</code></td><td>—</td></tr><tr><td>R1</td><td>Loopback 0</td><td class="m"><code class="p">198.51.100.1/32</code></td><td>« Internet »</td></tr><tr><td>PC1</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.11/24</code></td><td>192.168.10.1</td></tr><tr><td>PC2</td><td>VLAN 20</td><td class="m"><code class="p">192.168.20.12/24</code></td><td>192.168.20.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 04"><h2>Étapes</h2><ol class="steps"><li>Utiliser un switch 3560-24PS nommé MLS1.</li><li>Activer ip routing, créer les VLAN 10 et 20, affecter Fa0/1 et Fa0/2.</li><li>Créer les SVI VLAN 10 et 20 ; passer Gi0/1 en port routé.</li><li>Route par défaut sur MLS1 vers R1 ; routes de retour sur R1.</li><li>Tester PC1 → PC2 puis PC1 → 198.51.100.1.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 04"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">MLS1# show ip route</code></td><td>C pour VLAN 10, 20 et 10.0.0.0/30 ; S* vers 10.0.0.2</td></tr><tr><td class="m"><code class="p">MLS1# show ip interface brief</code></td><td>Vlan10, Vlan20, Gi0/1 up/up</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 192.168.20.12</code></td><td>Réussi</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 198.51.100.1</code></td><td>Réussi</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 05" data-break="page"><div class="lab"><h1>05 · EtherChannel LACP</h1><p class="ref">Fiches associées : 13</p>
+<h2>Objectifs</h2><ul class="obj"><li>Agréger deux liens en un Port-channel LACP</li><li>Configurer le trunk sur le Port-channel</li><li>Vérifier la tolérance à la perte d’un lien</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 05"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>S1 Fa0/23</td><td>S2 Fa0/23</td></tr><tr><td>S1 Fa0/24</td><td>S2 Fa0/24</td></tr><tr><td>PC1 Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>S2 Fa0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 05"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>PC1</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.11/24</code></td><td>—</td></tr><tr><td>PC2</td><td>VLAN 10</td><td class="m"><code class="p">192.168.10.12/24</code></td><td>—</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 05"><h2>Étapes</h2><ol class="steps"><li>Créer le VLAN 10 et placer Fa0/1 en accès VLAN 10 sur S1 et S2.</li><li>Sur S1 : Fa0/23-24 en channel-group 1 mode active. Sur S2 : mode passive.</li><li>Configurer interface port-channel 1 en trunk sur les deux switchs.</li><li>Lancer un ping continu (ping -t) de PC1 vers PC2, puis couper S1 Fa0/23.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 05"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">S1# show etherchannel summary</code></td><td>Po1(SU), membres Fa0/23(P) et Fa0/24(P)</td></tr><tr><td class="m"><code class="p">S1# show interfaces trunk</code></td><td>Po1 en trunk</td></tr><tr><td class="m"><code class="p">S1# show lacp neighbor</code></td><td>Partenaire S2 visible</td></tr><tr><td class="m"><code class="p">PC1&gt; ping -t 192.168.10.12</code></td><td>Le ping continue après la coupure d’un lien</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 06" data-break="page"><div class="lab"><h1>06 · Rapid PVST+ et protections</h1><p class="ref">Fiches associées : 14, 15</p>
+<h2>Objectifs</h2><ul class="obj"><li>Choisir le root bridge et son secours</li><li>Identifier root ports, designated ports et port alternate</li><li>Protéger les ports d’accès avec PortFast et BPDU Guard</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 06"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>S1 Gi0/1</td><td>S2 Gi0/1</td></tr><tr><td>S1 Gi0/2</td><td>S3 Gi0/1</td></tr><tr><td>S2 Gi0/2</td><td>S3 Gi0/2</td></tr><tr><td>PC1 Fa0</td><td>S2 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>S3 Fa0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 06"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>PC1</td><td>VLAN 1</td><td class="m"><code class="p">192.168.1.11/24</code></td><td>—</td></tr><tr><td>PC2</td><td>VLAN 1</td><td class="m"><code class="p">192.168.1.12/24</code></td><td>—</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 06"><h2>Étapes</h2><ol class="steps"><li>Passer les trois switchs en Rapid PVST+.</li><li>Faire de S1 le root primaire et de S2 le root secondaire du VLAN 1.</li><li>Sur S2 et S3, Fa0/1 : PortFast et BPDU Guard.</li><li>Relever le rôle de chaque port, puis brancher un switch sur S3 Fa0/1 à la place de PC2.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 06"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">S1# show spanning-tree</code></td><td>This bridge is the root ; ports Desg</td></tr><tr><td class="m"><code class="p">S3# show spanning-tree</code></td><td>Gi0/1 Root FWD ; Gi0/2 Altn BLK</td></tr><tr><td class="m"><code class="p">S2# show spanning-tree interface fa0/1 detail</code></td><td>PortFast et BPDU Guard actifs</td></tr><tr><td class="m"><code class="p">S3# show interfaces status err-disabled</code></td><td>Fa0/1 err-disabled après branchement d’un switch</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 07" data-break="page"><div class="lab"><h1>07 · Routes statiques et route flottante</h1><p class="ref">Fiches associées : 19, 21</p>
+<h2>Objectifs</h2><ul class="obj"><li>Configurer des routes statiques réseau</li><li>Ajouter une route flottante de secours</li><li>Observer la bascule en cas de panne</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 07"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>R1 G0/0/0</td></tr><tr><td>PC2 Fa0</td><td>R2 G0/0/0</td></tr><tr><td>R1 G0/0/1</td><td>R2 G0/0/1</td></tr><tr><td>R1 G0/0/2</td><td>R3 G0/0/1</td></tr><tr><td>R3 G0/0/2</td><td>R2 G0/0/2</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 07"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/0</td><td class="m"><code class="p">192.168.1.1/24</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">10.0.12.1/30</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/2</td><td class="m"><code class="p">10.0.13.1/30</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/0</td><td class="m"><code class="p">192.168.2.1/24</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/1</td><td class="m"><code class="p">10.0.12.2/30</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/2</td><td class="m"><code class="p">10.0.23.2/30</code></td><td>—</td></tr><tr><td>R3</td><td>G0/0/1</td><td class="m"><code class="p">10.0.13.2/30</code></td><td>—</td></tr><tr><td>R3</td><td>G0/0/2</td><td class="m"><code class="p">10.0.23.1/30</code></td><td>—</td></tr><tr><td>PC1</td><td>NIC</td><td class="m"><code class="p">192.168.1.10/24</code></td><td>192.168.1.1</td></tr><tr><td>PC2</td><td>NIC</td><td class="m"><code class="p">192.168.2.10/24</code></td><td>192.168.2.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 07"><h2>Étapes</h2><ol class="steps"><li>Adresser toutes les interfaces (câbles croisés entre routeurs si le câblage automatique n’est pas utilisé).</li><li>Routes principales par le lien direct R1–R2.</li><li>Routes flottantes (AD 5) par R3 ; routes de R3 vers les deux LAN.</li><li>Vérifier la table, puis couper R1 G0/0/1 et vérifier à nouveau.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 07"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">R1# show ip route static</code></td><td>S 192.168.2.0/24 [1/0] via 10.0.12.2</td></tr><tr><td class="m"><code class="p">R1(config-if)# shutdown (sur G0/0/1)</code></td><td>Panne du lien principal</td></tr><tr><td class="m"><code class="p">R1# show ip route static</code></td><td>S 192.168.2.0/24 [5/0] via 10.0.13.2</td></tr><tr><td class="m"><code class="p">PC1&gt; tracert 192.168.2.10</code></td><td>Passage par 10.0.13.2 (R3)</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 08" data-break="page"><div class="lab"><h1>08 · Adressage et routage statique IPv6</h1><p class="ref">Fiches associées : 06, 20</p>
+<h2>Objectifs</h2><ul class="obj"><li>Adresser des interfaces en IPv6 (GUA et link-local)</li><li>Configurer une route avec next hop link-local et une avec next hop global</li><li>Vérifier la résolution NDP</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 08"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC1 Fa0</td><td>R1 G0/0/0</td></tr><tr><td>PC2 Fa0</td><td>R2 G0/0/0</td></tr><tr><td>R1 G0/0/1</td><td>R2 G0/0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 08"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/0</td><td class="m"><code class="p">2001:db8:1:1::1/64 · fe80::1</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">2001:db8:1:12::1/64 · fe80::1</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/0</td><td class="m"><code class="p">2001:db8:1:2::1/64 · fe80::2</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/1</td><td class="m"><code class="p">2001:db8:1:12::2/64 · fe80::2</code></td><td>—</td></tr><tr><td>PC1</td><td>NIC</td><td class="m"><code class="p">2001:db8:1:1::10/64</code></td><td>fe80::1</td></tr><tr><td>PC2</td><td>NIC</td><td class="m"><code class="p">2001:db8:1:2::10/64</code></td><td>fe80::2</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 08"><h2>Étapes</h2><ol class="steps"><li>Activer ipv6 unicast-routing sur R1 et R2.</li><li>Adresser les interfaces : GUA et link-local fixe.</li><li>R1 : route vers 2001:db8:1:2::/64 par G0/0/1 et fe80::2. R2 : route vers 2001:db8:1:1::/64 par next hop global.</li><li>Adresser les PC avec leur passerelle link-local, puis tester.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 08"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">R1# show ipv6 interface brief</code></td><td>GUA et FE80::1 sur chaque interface</td></tr><tr><td class="m"><code class="p">R1# show ipv6 route static</code></td><td>S 2001:DB8:1:2::/64 via FE80::2, G0/0/1</td></tr><tr><td class="m"><code class="p">R1# show ipv6 neighbors</code></td><td>FE80::2 résolu</td></tr><tr><td class="m"><code class="p">PC1&gt; ping 2001:db8:1:2::10</code></td><td>Réussi</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 09" data-break="page"><div class="lab"><h1>09 · OSPFv2 zone unique</h1><p class="ref">Fiches associées : 22 à 25</p>
+<h2>Objectifs</h2><ul class="obj"><li>Activer OSPF avec network et router-id</li><li>Rendre les LAN passifs</li><li>Propager une route par défaut</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 09"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>R1 G0/0/0</td><td>FAI G0/0/0</td></tr><tr><td>R1 G0/0/1</td><td>R2 G0/0/1</td></tr><tr><td>R2 G0/0/2</td><td>R3 G0/0/2</td></tr><tr><td>PC1 Fa0</td><td>R1 G0/0/2</td></tr><tr><td>PC3 Fa0</td><td>R3 G0/0/0</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 09"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>FAI</td><td>G0/0/0</td><td class="m"><code class="p">203.0.113.1/30</code></td><td>—</td></tr><tr><td>FAI</td><td>Loopback 0</td><td class="m"><code class="p">198.51.100.1/32</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/0</td><td class="m"><code class="p">203.0.113.2/30</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">10.0.12.1/30</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/2</td><td class="m"><code class="p">192.168.1.1/24</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/1</td><td class="m"><code class="p">10.0.12.2/30</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/2</td><td class="m"><code class="p">10.0.23.1/30</code></td><td>—</td></tr><tr><td>R3</td><td>G0/0/2</td><td class="m"><code class="p">10.0.23.2/30</code></td><td>—</td></tr><tr><td>R3</td><td>G0/0/0</td><td class="m"><code class="p">192.168.3.1/24</code></td><td>—</td></tr><tr><td>PC1</td><td>NIC</td><td class="m"><code class="p">192.168.1.10/24</code></td><td>192.168.1.1</td></tr><tr><td>PC3</td><td>NIC</td><td class="m"><code class="p">192.168.3.10/24</code></td><td>192.168.3.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 09"><h2>Étapes</h2><ol class="steps"><li>Adresser toutes les interfaces ; routes statiques du FAI vers les réseaux internes.</li><li>OSPF processus 1, aire 0, router-id 1.1.1.1 / 2.2.2.2 / 3.3.3.3.</li><li>Annoncer les liens et les LAN ; LAN en passive-interface.</li><li>Sur R1 : route par défaut vers le FAI et default-information originate.</li><li>Tester PC3 → PC1 et PC3 → 198.51.100.1.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 09"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">R2# show ip ospf neighbor</code></td><td>1.1.1.1 et 3.3.3.3 en FULL</td></tr><tr><td class="m"><code class="p">R3# show ip route ospf</code></td><td>O 192.168.1.0/24 et O*E2 0.0.0.0/0</td></tr><tr><td class="m"><code class="p">R1# show ip protocols</code></td><td>RID 1.1.1.1, G0/0/2 passive</td></tr><tr><td class="m"><code class="p">PC3&gt; ping 198.51.100.1</code></td><td>Réussi</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 10" data-break="page"><div class="lab"><h1>10 · DHCP, relais et NAT/PAT</h1><p class="ref">Fiches associées : 27, 28</p>
+<h2>Objectifs</h2><ul class="obj"><li>Faire de R1 un serveur DHCP pour deux LAN</li><li>Relayer le DHCP depuis un autre routeur</li><li>Traduire les adresses privées par PAT</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 10"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>R1 G0/0/0</td><td>FAI G0/0/0</td></tr><tr><td>R1 G0/0/1</td><td>S1 Gi0/1</td></tr><tr><td>R1 G0/0/2</td><td>R2 G0/0/1</td></tr><tr><td>R2 G0/0/0</td><td>S2 Gi0/1</td></tr><tr><td>PC-A Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC-B Fa0</td><td>S2 Fa0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 10"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>FAI</td><td>G0/0/0</td><td class="m"><code class="p">203.0.113.1/30</code></td><td>—</td></tr><tr><td>FAI</td><td>Loopback 0</td><td class="m"><code class="p">198.51.100.1/32</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/0</td><td class="m"><code class="p">203.0.113.2/30</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">192.168.10.1/24</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/2</td><td class="m"><code class="p">10.0.12.1/30</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/1</td><td class="m"><code class="p">10.0.12.2/30</code></td><td>—</td></tr><tr><td>R2</td><td>G0/0/0</td><td class="m"><code class="p">192.168.20.1/24</code></td><td>—</td></tr><tr><td>PC-A, PC-B</td><td>NIC</td><td class="m"><code class="p">DHCP</code></td><td>DHCP</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 10"><h2>Étapes</h2><ol class="steps"><li>Adresser les routeurs. Le FAI n’a aucune route vers les réseaux privés.</li><li>Sur R1 : exclure .1 à .9 de chaque LAN, créer les pools LAN-A et LAN-B.</li><li>Sur R2 : ip helper-address 10.0.12.1 sur G0/0/0 ; route par défaut vers R1.</li><li>Sur R1 : ip nat inside / outside, ACL 1 pour les deux LAN, PAT sur G0/0/0.</li><li>Passer les PC en DHCP, puis tester vers 198.51.100.1.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 10"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">R1# show ip dhcp binding</code></td><td>Un bail par PC, dans le bon pool</td></tr><tr><td class="m"><code class="p">PC-B&gt; ipconfig</code></td><td>Adresse 192.168.20.x, passerelle .1</td></tr><tr><td class="m"><code class="p">PC-A&gt; ping 198.51.100.1</code></td><td>Réussi grâce au PAT</td></tr><tr><td class="m"><code class="p">R1# show ip nat translations</code></td><td>Inside global 203.0.113.2 avec ports</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 11" data-break="page"><div class="lab"><h1>11 · ACL standard et étendue</h1><p class="ref">Fiches associées : 34</p>
+<h2>Objectifs</h2><ul class="obj"><li>Limiter l’accès SSH de R1 au seul poste d’administration</li><li>Autoriser seulement HTTP et HTTPS vers le serveur web</li><li>Lire les compteurs d’une ACL</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 11"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>PC-ADMIN Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC-A Fa0</td><td>S1 Fa0/2</td></tr><tr><td>S1 Gi0/1</td><td>R1 G0/0/1</td></tr><tr><td>R1 G0/0/2</td><td>S2 Gi0/1</td></tr><tr><td>SRV-WEB Fa0</td><td>S2 Fa0/1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 11"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">192.168.10.1/24</code></td><td>—</td></tr><tr><td>R1</td><td>G0/0/2</td><td class="m"><code class="p">10.1.1.1/24</code></td><td>—</td></tr><tr><td>PC-ADMIN</td><td>NIC</td><td class="m"><code class="p">192.168.10.5/24</code></td><td>192.168.10.1</td></tr><tr><td>PC-A</td><td>NIC</td><td class="m"><code class="p">192.168.10.20/24</code></td><td>192.168.10.1</td></tr><tr><td>SRV-WEB</td><td>NIC</td><td class="m"><code class="p">10.1.1.10/24</code></td><td>10.1.1.1</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 11"><h2>Étapes</h2><ol class="steps"><li>Adresser, activer les services HTTP et HTTPS sur SRV-WEB.</li><li>Configurer SSH sur R1 (voir lab 01).</li><li>ACL standard 10 : seul 192.168.10.5 ; l’appliquer en access-class sur les lignes VTY.</li><li>ACL étendue FILTRE-WEB : HTTP et HTTPS vers 10.1.1.10, refus du reste vers ce serveur, tout le reste permis ; en entrée de G0/0/1.</li><li>Tester depuis PC-A et PC-ADMIN.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 11"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">PC-A&gt; navigateur http://10.1.1.10</code></td><td>Page affichée</td></tr><tr><td class="m"><code class="p">PC-A&gt; ping 10.1.1.10</code></td><td>Échec : ICMP refusé</td></tr><tr><td class="m"><code class="p">PC-A&gt; ssh -l admin 192.168.10.1</code></td><td>Connexion refusée</td></tr><tr><td class="m"><code class="p">R1# show access-lists</code></td><td>Compteurs « matches » sur les lignes testées</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 12" data-break="page"><div class="lab"><h1>12 · Sécurité L2 : port security, DHCP snooping</h1><p class="ref">Fiches associées : 35</p>
+<h2>Objectifs</h2><ul class="obj"><li>Limiter chaque port d’accès à une adresse MAC apprise</li><li>Neutraliser un serveur DHCP pirate</li><li>Remettre en service un port err-disabled</li></ul></div></div><div data-left="Bonus · Labs" data-mid="Lab 12"><h2>Câblage</h2><table class="ex"><thead><tr><th>Extrémité A</th><th>Extrémité B</th></tr></thead><tbody><tr><td>R1 G0/0/1</td><td>S1 Gi0/1</td></tr><tr><td>PC1 Fa0</td><td>S1 Fa0/1</td></tr><tr><td>PC2 Fa0</td><td>S1 Fa0/2</td></tr><tr><td>PIRATE Fa0</td><td>S1 Fa0/3</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 12"><h2>Adressage</h2><table class="ex"><thead><tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Passerelle</th></tr></thead><tbody><tr><td>R1</td><td>G0/0/1</td><td class="m"><code class="p">192.168.1.1/24 (serveur DHCP)</code></td><td>—</td></tr><tr><td>PIRATE</td><td>NIC</td><td class="m"><code class="p">192.168.1.250/24 (service DHCP activé, autre pool)</code></td><td>—</td></tr><tr><td>PC1, PC2</td><td>NIC</td><td class="m"><code class="p">DHCP</code></td><td>DHCP</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Lab 12"><h2>Étapes</h2><ol class="steps"><li>Sur R1 : pool DHCP pour 192.168.1.0/24. Sur PIRATE (serveur) : service DHCP actif avec une autre passerelle.</li><li>Sur S1 : DHCP snooping sur le VLAN 1, Gi0/1 en trusted, option 82 désactivée.</li><li>Sur Fa0/1-2 : port security, une MAC, sticky, violation shutdown.</li><li>Renouveler le DHCP des PC : seule l’offre de R1 doit arriver.</li><li>Remplacer PC1 par un autre PC, observer, puis réactiver le port.</li></ol></div><div data-left="Bonus · Labs" data-mid="Lab 12"><h2>Vérifications</h2><table class="ex"><thead><tr><th>Commande</th><th>Résultat attendu</th></tr></thead><tbody><tr><td class="m"><code class="p">S1# show ip dhcp snooping binding</code></td><td>Liaisons de PC1 et PC2 sur Fa0/1-2</td></tr><tr><td class="m"><code class="p">PC1&gt; ipconfig</code></td><td>Passerelle 192.168.1.1 (pas celle du pirate)</td></tr><tr><td class="m"><code class="p">S1# show port-security interface fa0/1</code></td><td>Secure-shutdown après changement de PC</td></tr><tr><td class="m"><code class="p">S1(config-if)# shutdown puis no shutdown</code></td><td>Port rétabli</td></tr></tbody></table></div><div data-left="Bonus · Labs" data-mid="Solutions" data-break="page"><h1>Solutions</h1><p class="lead">Configurations complètes, à coller en mode <code>configure terminal</code>. Identiques aux fichiers du dossier <code>labs/</code>.</p></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 01"><div class="cfg-h">Lab 01 · R1</div><div class="cfg">hostname R1
+no ip domain-lookup
+enable secret Lab-Secret1
+service password-encryption
+banner motd # Acces reserve au personnel autorise #
+line con 0
+ password Lab-Con1
+ login
+ logging synchronous
+ exec-timeout 10 0
+ip domain-name lab.local
+username admin privilege 15 secret Lab-Admin1
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 10 0
+interface g0/0/1
+ description Vers S1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 01"><div class="cfg-h">Lab 01 · S1</div><div class="cfg">hostname S1
+no ip domain-lookup
+enable secret Lab-Secret1
+service password-encryption
+banner motd # Acces reserve au personnel autorise #
+line con 0
+ password Lab-Con1
+ login
+ logging synchronous
+ exec-timeout 10 0
+ip domain-name lab.local
+username admin privilege 15 secret Lab-Admin1
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.1.1
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 02"><div class="cfg-h">Lab 02 · S1</div><div class="cfg">hostname S1
+vlan 10
+ name DONNEES
+vlan 20
+ name COMPTA
+vlan 99
+ name NATIVE
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport nonegotiate
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 02"><div class="cfg-h">Lab 02 · S2</div><div class="cfg">hostname S2
+vlan 10
+ name DONNEES
+vlan 20
+ name COMPTA
+vlan 99
+ name NATIVE
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport nonegotiate
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 03"><div class="cfg-h">Lab 03 · R1</div><div class="cfg">hostname R1
+interface g0/0/1
+ no shutdown
+interface g0/0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface g0/0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+interface g0/0/1.99
+ encapsulation dot1Q 99 native
+ ip address 192.168.99.1 255.255.255.0
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 03"><div class="cfg-h">Lab 03 · S1</div><div class="cfg">hostname S1
+vlan 10
+vlan 20
+vlan 99
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 04"><div class="cfg-h">Lab 04 · MLS1</div><div class="cfg">hostname MLS1
+ip routing
+vlan 10
+vlan 20
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface vlan 10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+interface gi0/1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ip route 0.0.0.0 0.0.0.0 10.0.0.2
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 04"><div class="cfg-h">Lab 04 · R1</div><div class="cfg">hostname R1
+interface g0/0/1
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+interface loopback 0
+ ip address 198.51.100.1 255.255.255.255
+ip route 192.168.10.0 255.255.255.0 10.0.0.1
+ip route 192.168.20.0 255.255.255.0 10.0.0.1
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 05"><div class="cfg-h">Lab 05 · S1</div><div class="cfg">hostname S1
+vlan 10
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface range fa0/23 - 24
+ channel-group 1 mode active
+interface port-channel 1
+ switchport mode trunk
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 05"><div class="cfg-h">Lab 05 · S2</div><div class="cfg">hostname S2
+vlan 10
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface range fa0/23 - 24
+ channel-group 1 mode passive
+interface port-channel 1
+ switchport mode trunk
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 06"><div class="cfg-h">Lab 06 · S1</div><div class="cfg">hostname S1
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1 root primary
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 06"><div class="cfg-h">Lab 06 · S2</div><div class="cfg">hostname S2
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1 root secondary
+interface fa0/1
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 06"><div class="cfg-h">Lab 06 · S3</div><div class="cfg">hostname S3
+spanning-tree mode rapid-pvst
+interface fa0/1
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 07"><div class="cfg-h">Lab 07 · R1</div><div class="cfg">hostname R1
+interface g0/0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface g0/0/1
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 10.0.13.1 255.255.255.252
+ no shutdown
+ip route 192.168.2.0 255.255.255.0 10.0.12.2
+ip route 192.168.2.0 255.255.255.0 10.0.13.2 5
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 07"><div class="cfg-h">Lab 07 · R2</div><div class="cfg">hostname R2
+interface g0/0/0
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+interface g0/0/1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+ip route 192.168.1.0 255.255.255.0 10.0.12.1
+ip route 192.168.1.0 255.255.255.0 10.0.23.1 5
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 07"><div class="cfg-h">Lab 07 · R3</div><div class="cfg">hostname R3
+interface g0/0/1
+ ip address 10.0.13.2 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 10.0.23.1 255.255.255.252
+ no shutdown
+ip route 192.168.1.0 255.255.255.0 10.0.13.1
+ip route 192.168.2.0 255.255.255.0 10.0.23.2
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 08"><div class="cfg-h">Lab 08 · R1</div><div class="cfg">hostname R1
+ipv6 unicast-routing
+interface g0/0/0
+ ipv6 address 2001:db8:1:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+interface g0/0/1
+ ipv6 address 2001:db8:1:12::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ipv6 route 2001:db8:1:2::/64 g0/0/1 fe80::2
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 08"><div class="cfg-h">Lab 08 · R2</div><div class="cfg">hostname R2
+ipv6 unicast-routing
+interface g0/0/0
+ ipv6 address 2001:db8:1:2::1/64
+ ipv6 address fe80::2 link-local
+ no shutdown
+interface g0/0/1
+ ipv6 address 2001:db8:1:12::2/64
+ ipv6 address fe80::2 link-local
+ no shutdown
+ipv6 route 2001:db8:1:1::/64 2001:db8:1:12::1
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 09"><div class="cfg-h">Lab 09 · FAI</div><div class="cfg">hostname FAI
+interface g0/0/0
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+interface loopback 0
+ ip address 198.51.100.1 255.255.255.255
+ip route 10.0.0.0 255.0.0.0 203.0.113.2
+ip route 192.168.0.0 255.255.0.0 203.0.113.2
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 09"><div class="cfg-h">Lab 09 · R1</div><div class="cfg">hostname R1
+interface g0/0/0
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+interface g0/0/1
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.12.0 0.0.0.3 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+ passive-interface g0/0/2
+ default-information originate
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 09"><div class="cfg-h">Lab 09 · R2</div><div class="cfg">hostname R2
+interface g0/0/1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+interface g0/0/2
+ ip address 10.0.23.1 255.255.255.252
+ no shutdown
+router ospf 1
+ router-id 2.2.2.2
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 09"><div class="cfg-h">Lab 09 · R3</div><div class="cfg">hostname R3
+interface g0/0/2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+interface g0/0/0
+ ip address 192.168.3.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 3.3.3.3
+ network 10.0.23.0 0.0.0.3 area 0
+ network 192.168.3.0 0.0.0.255 area 0
+ passive-interface g0/0/0
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 10"><div class="cfg-h">Lab 10 · FAI</div><div class="cfg">hostname FAI
+interface g0/0/0
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+interface loopback 0
+ ip address 198.51.100.1 255.255.255.255
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 10"><div class="cfg-h">Lab 10 · R1</div><div class="cfg">hostname R1
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp pool LAN-A
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 198.51.100.53
+ip dhcp pool LAN-B
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 198.51.100.53
+interface g0/0/0
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+interface g0/0/1
+ ip address 192.168.10.1 255.255.255.0
+ ip nat inside
+ no shutdown
+interface g0/0/2
+ ip address 10.0.12.1 255.255.255.252
+ ip nat inside
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+ip nat inside source list 1 interface g0/0/0 overload
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 10"><div class="cfg-h">Lab 10 · R2</div><div class="cfg">hostname R2
+interface g0/0/0
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 10.0.12.1
+ no shutdown
+interface g0/0/1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 10.0.12.1
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 11"><div class="cfg-h">Lab 11 · R1</div><div class="cfg">hostname R1
+no ip domain-lookup
+enable secret Lab-Secret1
+service password-encryption
+banner motd # Acces reserve au personnel autorise #
+line con 0
+ password Lab-Con1
+ login
+ logging synchronous
+ exec-timeout 10 0
+ip domain-name lab.local
+username admin privilege 15 secret Lab-Admin1
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 10 0
+access-list 10 permit host 192.168.10.5
+line vty 0 4
+ access-class 10 in
+ip access-list extended FILTRE-WEB
+ permit tcp 192.168.10.0 0.0.0.255 host 10.1.1.10 eq 80
+ permit tcp 192.168.10.0 0.0.0.255 host 10.1.1.10 eq 443
+ deny ip 192.168.10.0 0.0.0.255 host 10.1.1.10
+ permit ip any any
+interface g0/0/1
+ ip address 192.168.10.1 255.255.255.0
+ ip access-group FILTRE-WEB in
+ no shutdown
+interface g0/0/2
+ ip address 10.1.1.1 255.255.255.0
+ no shutdown
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 12"><div class="cfg-h">Lab 12 · R1</div><div class="cfg">hostname R1
+ip dhcp excluded-address 192.168.1.1 192.168.1.9
+ip dhcp pool LAN
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+interface g0/0/1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end</div></div><div data-left="Bonus · Labs" data-mid="Solutions · lab 12"><div class="cfg-h">Lab 12 · S1</div><div class="cfg">hostname S1
+ip dhcp snooping
+ip dhcp snooping vlan 1
+no ip dhcp snooping information option
+interface gi0/1
+ ip dhcp snooping trust
+interface range fa0/1 - 2
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+interface fa0/3
+ switchport mode access
+end</div></div></div>
+</body>
+</html>

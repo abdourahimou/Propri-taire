@@ -1,0 +1,21 @@
+! Lab 03 : Router-on-a-stick
+! S1 - à coller en mode configuration globale (configure terminal)
+!
+hostname S1
+vlan 10
+vlan 20
+vlan 99
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+end

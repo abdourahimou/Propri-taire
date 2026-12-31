@@ -1,0 +1,22 @@
+! Lab 02 : VLAN et trunk 802.1Q
+! S2 - à coller en mode configuration globale (configure terminal)
+!
+hostname S2
+vlan 10
+ name DONNEES
+vlan 20
+ name COMPTA
+vlan 99
+ name NATIVE
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport nonegotiate
+end

@@ -1,0 +1,32 @@
+! Lab 10 : DHCP, relais et NAT/PAT
+! R1 - à coller en mode configuration globale (configure terminal)
+!
+hostname R1
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp pool LAN-A
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 198.51.100.53
+ip dhcp pool LAN-B
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 198.51.100.53
+interface g0/0/0
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+interface g0/0/1
+ ip address 192.168.10.1 255.255.255.0
+ ip nat inside
+ no shutdown
+interface g0/0/2
+ ip address 10.0.12.1 255.255.255.252
+ ip nat inside
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+ip nat inside source list 1 interface g0/0/0 overload
+end

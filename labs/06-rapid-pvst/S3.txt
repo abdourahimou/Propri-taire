@@ -1,0 +1,10 @@
+! Lab 06 : Rapid PVST+ et protections
+! S3 - à coller en mode configuration globale (configure terminal)
+!
+hostname S3
+spanning-tree mode rapid-pvst
+interface fa0/1
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end

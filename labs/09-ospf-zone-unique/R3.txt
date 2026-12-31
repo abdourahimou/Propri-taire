@@ -1,0 +1,16 @@
+! Lab 09 : OSPFv2 zone unique
+! R3 - à coller en mode configuration globale (configure terminal)
+!
+hostname R3
+interface g0/0/2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+interface g0/0/0
+ ip address 192.168.3.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 3.3.3.3
+ network 10.0.23.0 0.0.0.3 area 0
+ network 192.168.3.0 0.0.0.255 area 0
+ passive-interface g0/0/0
+end

@@ -1,0 +1,12 @@
+! Lab 12 : Sécurité L2 : port security, DHCP snooping
+! R1 - à coller en mode configuration globale (configure terminal)
+!
+hostname R1
+ip dhcp excluded-address 192.168.1.1 192.168.1.9
+ip dhcp pool LAN
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+interface g0/0/1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end
