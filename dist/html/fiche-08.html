@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -392,10 +392,10 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <span class="num">08<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role">Table MAC complète</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table dynamic</td><td class="role">Entrées apprises seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table interface g0/1</td><td class="role">Entrées d’un port</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table aging-time</td><td class="role">Délai de vieillissement</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role" data-v="VÉRIF.">Table MAC complète</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table dynamic</td><td class="role" data-v="VÉRIF.">Entrées apprises seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table interface g0/1</td><td class="role" data-v="VÉRIF.">Entrées d’un port</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table aging-time</td><td class="role" data-v="VÉRIF.">Délai de vieillissement</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> mac address-table aging-time 600</td><td class="role">Délai porté à 600 s</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> mac address-table static 0011.1111.1111 vlan 1 interface g0/1</td><td class="role">Entrée statique</td></tr>
 <tr><td class="c"><span class="p">SW1#</span> clear mac address-table dynamic</td><td class="role">Vide les entrées dynamiques</td></tr></tbody></table>

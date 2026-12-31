@@ -2,6 +2,7 @@
 //   node src/pack.js                      pack complet
 //   node src/pack.js --extrait            extrait gratuit : couverture + 3 fiches + page de présentation
 //   node src/pack.js --acheteur "Nom"     exemplaire nominatif (dist/acheteurs/, non versionné)
+//   ajouter --lang en : version anglaise (src/fiches-en, dist/en/)
 //   ajouter --a4 : deux pages A5 côte à côte sur A4 paysage (recto et verso d'une fiche sur la même feuille)
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +12,7 @@ const { render: renderFiche, AUTHOR, typo } = require('./template');
 
 const ROOT = path.join(__dirname, '..');
 const HTML_DIR = path.join(ROOT, 'dist', 'html');
-const LABEL = 'CCNA 200-301 — Fiches de révision';
+const LABELS = { fr: 'CCNA 200-301 — Fiches de révision', en: 'CCNA 200-301 — Revision sheets' };
 const VENTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'vente.json'), 'utf8'));
 
 const args = process.argv.slice(2);
@@ -21,6 +22,7 @@ const buyer = ai >= 0 ? (args[ai + 1] || '').trim() : '';
 if (ai >= 0 && !buyer) throw new Error('Nom de l\'acheteur manquant : --acheteur "Nom Prénom"');
 const EXTRAIT_FICHES = [5, 23, 34];
 const a4 = args.includes('--a4');
+const LANG = args.includes('--lang') ? args[args.indexOf('--lang') + 1] : 'fr';
 
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -47,13 +49,15 @@ function promoPage(fiches) {
 }
 
 (async () => {
-  const dir = path.join(__dirname, 'fiches');
-  const all = fs.readdirSync(dir).sort().map((f) => require(path.join(dir, f)));
+  const LABEL = LABELS[LANG];
+  if (LANG === 'en' && (extrait || buyer)) throw new Error('--extrait et --acheteur : version française seulement');
+  const dir = path.join(__dirname, LANG === 'en' ? 'fiches-en' : 'fiches');
+  const all = fs.readdirSync(dir).filter((f) => !f.startsWith('_')).sort().map((f) => require(path.join(dir, f)));
   for (let n = 1; n <= 40; n++) if (!all.some((f) => f.num === n)) throw new Error(`fiche ${n} manquante`);
 
   const bodyOf = (h) => h.slice(h.indexOf('<body>') + 6, h.lastIndexOf('</body>'));
-  let html = render(all);
-  let out = path.join(ROOT, 'dist', 'CCNA-200-301-Fiches-de-revision.pdf');
+  let html = render(all, LANG);
+  let out = LANG === 'en' ? path.join(ROOT, 'dist', 'en', 'CCNA-200-301-Revision-sheets.pdf') : path.join(ROOT, 'dist', 'CCNA-200-301-Fiches-de-revision.pdf');
   let name = 'pack';
 
   if (extrait) {
@@ -67,7 +71,7 @@ function promoPage(fiches) {
     out = path.join(ROOT, 'dist', 'CCNA-200-301-Extrait-gratuit.pdf');
     name = 'extrait';
   } else {
-    html = html.replace('</body>', all.map((f) => bodyOf(renderFiche(f))).join('\n') + '\n</body>');
+    html = html.replace('</body>', all.map((f) => bodyOf(renderFiche(f, LANG))).join('\n') + '\n</body>');
   }
 
   if (buyer) {
@@ -90,6 +94,8 @@ function promoPage(fiches) {
 .sheet .page + .page { border-left: 0.3pt dashed var(--rule); }
 </style>`);
   }
+  if (LANG === 'en') name = 'en-' + name;
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   const htmlPath = path.join(HTML_DIR, `${name}.html`);
   fs.mkdirSync(HTML_DIR, { recursive: true });
   fs.writeFileSync(htmlPath, html);

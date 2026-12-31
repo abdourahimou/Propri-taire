@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -380,12 +380,12 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <span class="num">22<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">État, Dead time, rôle DR/BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/1</td><td class="role">Aire, timers, type de réseau</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf database</td><td class="role">Contenu de la LSDB</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">État, Dead time, rôle DR/BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/1</td><td class="role" data-v="VÉRIF.">Aire, timers, type de réseau</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf database</td><td class="role" data-v="VÉRIF.">Contenu de la LSDB</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf hello-interval 5</td><td class="role">Hello à 5 s (Dead suit à 20 s)</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf dead-interval 20</td><td class="role">Dead interval explicite</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf adj</td><td class="role">Suivi des transitions d’état</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf adj</td><td class="role" data-v="VÉRIF.">Suivi des transitions d’état</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Voisin bloqué en ExStart ou Exchange : MTU différente aux deux extrémités.</li>
 <li>2-Way entre deux DROther : situation normale, pas une panne.</li>

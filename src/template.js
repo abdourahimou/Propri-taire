@@ -18,13 +18,21 @@ const TOTAL = 40;
 const AUTHOR = 'Seidou Hama Abdou Rahimou';
 const FRONT_PAGES = 4; // couverture, mode d'emploi, sommaire (2 pages)
 
+// Libellés par langue.
+const STR = {
+  fr: { attend: "Ce que l'examen attend", ess: "L'essentiel", cmd: 'Commandes clés', cmdH: ['Commande', 'Rôle'], traps: "Pièges d'examen",
+    quiz: 'Auto-test', mnemo: 'Repère', answers: 'Réponses', verif: 'VÉRIF.', cont: 'suite', label: 'CCNA 200-301 — Fiches de révision', sheet: 'Fiche' },
+  en: { attend: 'What the exam expects', ess: 'Key points', cmd: 'Key commands', cmdH: ['Command', 'Purpose'], traps: 'Exam traps',
+    quiz: 'Self-test', mnemo: 'Memory hook', answers: 'Answers', verif: 'CHECK', cont: 'cont.', label: 'CCNA 200-301 — Revision sheets', sheet: 'Sheet' },
+};
+
 const NNBSP = ' '; // espace fine insécable
 const NBSP = ' ';
 
 // Typographie française sur le texte courant, jamais dans <code>, balises ou SVG.
 function typo(html) {
   return html
-    .split(/(<code[\s\S]*?<\/code>|<td class="c">[\s\S]*?<\/td>|<svg[\s\S]*?<\/svg>|<[^>]+>)/)
+    .split(/(<code[\s\S]*?<\/code>|<td class="c"[^>]*>[\s\S]*?<\/td>|<svg[\s\S]*?<\/svg>|<[^>]+>)/)
     .map((part, i) => {
       if (i % 2 === 1) return part;
       return part
@@ -39,6 +47,16 @@ function typo(html) {
     .join('');
 }
 
+// Typographie anglaise : apostrophes et exposants seulement.
+function typoEn(html) {
+  return html
+    .split(/(<code[\s\S]*?<\/code>|<td class="c"[^>]*>[\s\S]*?<\/td>|<svg[\s\S]*?<\/svg>|<[^>]+>)/)
+    .map((part, i) => (i % 2 === 1 ? part : part
+      .replace(/'/g, '’')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '<sup>' + [...m].map((ch) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch)).join('') + '</sup>')))
+    .join('');
+}
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Commande IOS : « prompt » en encre secondaire, commande en encre principale.
@@ -50,27 +68,28 @@ function cmdCell(c) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
-function band(f, cont) {
+function band(f, cont, T = STR.fr) {
   return `<header class="band${cont ? ' cont' : ''}">
     <span class="dom">${f.domain}</span>
-    <span class="obj">${f.objectives}${cont ? ' — suite' : ''}</span>
+    <span class="obj">${f.objectives}${cont ? ' — ' + T.cont : ''}</span>
     <span class="num">${pad(f.num)}<small>/${TOTAL}</small></span>
   </header>`;
 }
 
-function foot(page) {
+function foot(page, T = STR.fr) {
   return `<footer class="foot">
-    <span class="t">CCNA 200-301 — Fiches de révision</span>
+    <span class="t">${T.label}</span>
     <span class="brand" data-brand>${AUTHOR}</span>
     <span class="pg">${page}</span>
   </footer>`;
 }
 
-function render(f) {
+function render(f, lang = 'fr') {
+  const T = STR[lang];
   const p1 = FRONT_PAGES + 2 * f.num - 1;
   const ess = f.essentiel.map((e) => `<li>${e}</li>`).join('\n');
   const cmds = f.commandes
-    .map(([c, r, show]) => `<tr${show ? ' class="show"' : ''}><td class="c">${cmdCell(c)}</td><td class="role">${r}</td></tr>`)
+    .map(([c, r, show]) => `<tr${show ? ' class="show"' : ''}><td class="c">${cmdCell(c)}</td><td class="role"${show ? ` data-v="${T.verif}"` : ''}>${r}</td></tr>`)
     .join('\n');
   const pieges = f.pieges.map((p) => `<li>${p}</li>`).join('\n');
   const L = ['A', 'B', 'C', 'D'];
@@ -84,31 +103,31 @@ function render(f) {
 
   const body = `
 <section class="page recto">
-  ${band(f)}
+  ${band(f, false, T)}
   <h1>${f.title}</h1>
-  <div class="attend"><span class="lbl">Ce que l'examen attend</span><p>${f.attend}</p></div>
-  <section><h2><span class="n">01</span>L'essentiel</h2><ol class="ess">${ess}</ol></section>
+  <div class="attend"><span class="lbl">${T.attend}</span><p>${f.attend}</p></div>
+  <section><h2><span class="n">01</span>${T.ess}</h2><ol class="ess">${ess}</ol></section>
   <figure class="schema">${f.schema}<figcaption><b>Fig. ${pad(f.num)}</b>${f.caption}</figcaption></figure>
-  ${foot(p1)}
+  ${foot(p1, T)}
 </section>
 <section class="page verso">
-  ${band(f, true)}
-  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody>${cmds}</tbody></table>
+  ${band(f, true, T)}
+  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>${T.cmd}</h2>
+    <table class="cmd"><thead><tr><th>${T.cmdH[0]}</th><th>${T.cmdH[1]}</th></tr></thead><tbody>${cmds}</tbody></table>
   </section>
-  <section class="pieges"><h2><span class="n">03</span>Pièges d'examen</h2><ol>${pieges}</ol></section>
-  <section class="qcm"><h2><span class="n">04</span>Auto-test</h2><ol class="q">${qcm}</ol></section>
-  ${f.mnemo ? `<p class="mnemo"><span class="lbl">Repère</span>${f.mnemo}</p>` : ''}
-  <div class="reponses">${rep.replace('<p>', '<p><span class="lbl">Réponses</span>')}</div>
-  ${foot(p1 + 1)}
+  <section class="pieges"><h2><span class="n">03</span>${T.traps}</h2><ol>${pieges}</ol></section>
+  <section class="qcm"><h2><span class="n">04</span>${T.quiz}</h2><ol class="q">${qcm}</ol></section>
+  ${f.mnemo ? `<p class="mnemo"><span class="lbl">${T.mnemo}</span>${f.mnemo}</p>` : ''}
+  <div class="reponses">${rep.replace('<p>', '<p><span class="lbl">' + T.answers + '</span>')}</div>
+  ${foot(p1 + 1, T)}
 </section>`;
 
   return `<!doctype html>
-<html lang="fr">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche ${pad(f.num)}/${TOTAL} — ${f.titlePlain || f.title}</title>
+<title>${T.sheet} ${pad(f.num)}/${TOTAL} — ${f.titlePlain || f.title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -118,9 +137,9 @@ ${CSS}
 </style>
 </head>
 <body>
-${typo(body)}
+${lang === 'en' ? typoEn(body) : typo(body)}
 </body>
 </html>`;
 }
 
-module.exports = { render, typo, AUTHOR, TOTAL, FRONT_PAGES, FONTS, FONTS_SYMBOLS, CSS };
+module.exports = { render, typo, typoEn, STR, AUTHOR, TOTAL, FRONT_PAGES, FONTS, FONTS_SYMBOLS, CSS };

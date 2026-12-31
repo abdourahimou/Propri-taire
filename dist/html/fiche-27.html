@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -402,8 +402,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat pool PUB 203.0.113.17 203.0.113.30 netmask 255.255.255.240</td><td class="role">Pool d’adresses publiques</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat inside source list 1 pool PUB</td><td class="role">NAT dynamique</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat inside source list 1 interface g0/0/0 overload</td><td class="role">PAT sur l’interface</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat translations</td><td class="role">Table des traductions</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat statistics</td><td class="role">Compteurs, interfaces in/out</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat translations</td><td class="role" data-v="VÉRIF.">Table des traductions</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat statistics</td><td class="role" data-v="VÉRIF.">Compteurs, interfaces in/out</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ip nat inside</code> et <code>ip nat outside</code> inversés : aucune traduction.</li>
 <li>ACL qui ne couvre pas le LAN : le trafic sort sans traduction et les réponses ne reviennent pas.</li>

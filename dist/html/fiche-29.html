@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -397,8 +397,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> logging trap warnings</td><td class="role">Niveaux 0 à 4 vers le serveur</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> service timestamps log datetime msec</td><td class="role">Horodatage précis des logs</td></tr>
 <tr><td class="c"><span class="p">R1#</span> copy running-config tftp:</td><td class="role">Sauvegarde vers TFTP</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show logging</td><td class="role">Niveaux actifs et messages</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show snmp</td><td class="role">Compteurs SNMP</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show logging</td><td class="role" data-v="VÉRIF.">Niveaux actifs et messages</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show snmp</td><td class="role" data-v="VÉRIF.">Compteurs SNMP</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>logging trap warnings</code> (niveau 4) envoie les niveaux 0 à 4, pas le seul niveau 4.</li>
 <li>Le niveau le plus grave porte le plus petit numéro : 0 = emergency, 7 = debugging.</li>

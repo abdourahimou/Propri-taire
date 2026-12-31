@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -387,9 +387,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 0.0.0.0 0.0.0.0 198.51.100.1 5</td><td class="role">Flottante, AD 5</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:f1::1</td><td class="role">Défaut IPv6 principale</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:f2::1 5</td><td class="role">Flottante IPv6, AD 5</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role">Route active seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show running-config | include ip route</td><td class="role">Toutes les statiques configurées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 0.0.0.0</td><td class="role">Détail de la route par défaut</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role" data-v="VÉRIF.">Route active seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show running-config | include ip route</td><td class="role" data-v="VÉRIF.">Toutes les statiques configurées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 0.0.0.0</td><td class="role" data-v="VÉRIF.">Détail de la route par défaut</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>La flottante n’apparaît pas dans <code>show ip route</code> tant que la principale est active : la vérifier dans la running-config.</li>
 <li>Pour secourir une route OSPF (AD 110), une flottante en AD 5 ne convient pas : elle prendrait la place de la route OSPF.</li>

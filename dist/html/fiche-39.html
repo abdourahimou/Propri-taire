@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -387,7 +387,7 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">$</span> curl -X DELETE …</td><td class="role">Delete : supprime</td></tr>
 <tr><td class="c"><span class="p">$</span> curl -u admin:Lab-Pass …</td><td class="role">Authentification Basic</td></tr>
 <tr><td class="c"><span class="p">$</span> curl -H "Accept: application/yang-data+json" …</td><td class="role">Format de réponse attendu</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> python3 -m json.tool reponse.json</td><td class="role">Valide et indente un JSON</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">$</span> python3 -m json.tool reponse.json</td><td class="role" data-v="VÉRIF.">Valide et indente un JSON</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>PUT remplace toute la ressource ; PATCH ne modifie que les champs fournis.</li>
 <li>401 : authentification absente ou invalide. 403 : identité reconnue, accès refusé.</li>

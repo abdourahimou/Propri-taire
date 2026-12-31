@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -407,9 +407,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-radius-server)#</span> address ipv4 10.0.50.20 auth-port 1812 acct-port 1813</td><td class="role">Adresse et ports</td></tr>
 <tr><td class="c"><span class="p">R1(config-radius-server)#</span> key Rad1us-Lab</td><td class="role">Secret partagé</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> aaa authentication login default group radius local</td><td class="role">RADIUS, puis comptes locaux</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show aaa servers</td><td class="role">État et compteurs des serveurs</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show crypto isakmp sa</td><td class="role">Phase 1 IKE</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show crypto ipsec sa</td><td class="role">Tunnels, paquets chiffrés</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show aaa servers</td><td class="role" data-v="VÉRIF.">État et compteurs des serveurs</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show crypto isakmp sa</td><td class="role" data-v="VÉRIF.">Phase 1 IKE</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show crypto ipsec sa</td><td class="role" data-v="VÉRIF.">Tunnels, paquets chiffrés</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>RADIUS ne chiffre que le mot de passe ; TACACS+ chiffre tout le corps du paquet.</li>
 <li><code>local</code> en fin de liste ne sert que si le serveur ne répond pas, pas si l’utilisateur est refusé.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -398,8 +398,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-if)#</span> no shutdown</td><td class="role">Sur l’interface physique g0/0/1</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> ip routing</td><td class="role">Active le routage (switch L3)</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> interface vlan 20</td><td class="role">SVI du VLAN 20, puis ip address</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show vlans</td><td class="role">Sous-interfaces 802.1Q</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show ip interface brief</td><td class="role">État des SVI</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show vlans</td><td class="role" data-v="VÉRIF.">Sous-interfaces 802.1Q</td></tr>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show ip interface brief</td><td class="role" data-v="VÉRIF.">État des SVI</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Sans <code>no shutdown</code> sur l’interface physique, toutes ses sous-interfaces restent down.</li>
 <li>Le numéro <code>.10</code> n’est qu’un nom : seul <code>encapsulation dot1Q 10</code> lie la sous-interface au VLAN 10.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -402,8 +402,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> enable secret Ens3cret-Lab</td><td class="role">Mot de passe enable haché</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> login local</td><td class="role">VTY : comptes locaux</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> transport input ssh</td><td class="role">VTY : SSH seul</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ssh</td><td class="role">Version, délais, état</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ssh</td><td class="role">Sessions SSH ouvertes</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ssh</td><td class="role" data-v="VÉRIF.">Version, délais, état</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ssh</td><td class="role" data-v="VÉRIF.">Sessions SSH ouvertes</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>crypto key generate rsa</code> échoue tant que le nom d’hôte est Router ou que le nom de domaine manque.</li>
 <li><code>login</code> utilise le mot de passe de ligne ; <code>login local</code> utilise les comptes <code>username</code>.</li>

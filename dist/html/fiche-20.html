@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -394,9 +394,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route 2001:db8:2::/64 g0/0/1 fe80::2</td><td class="role">Next hop link-local</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route 2001:db8:2::10/128 2001:db8:12::2</td><td class="role">Route d’hôte</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:12::2</td><td class="role">Route par défaut</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route static</td><td class="role">Routes S installées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 neighbors</td><td class="role">Résolution NDP du next hop</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping 2001:db8:2::10</td><td class="role">Test de bout en bout</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route static</td><td class="role" data-v="VÉRIF.">Routes S installées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 neighbors</td><td class="role" data-v="VÉRIF.">Résolution NDP du next hop</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping 2001:db8:2::10</td><td class="role" data-v="VÉRIF.">Test de bout en bout</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ipv6 route 2001:db8:2::/64 fe80::2</code> sans interface est refusé.</li>
 <li>Sans <code>ipv6 unicast-routing</code>, le routeur ne relaie aucun paquet IPv6, routes statiques comprises.</li>

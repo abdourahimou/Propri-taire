@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -380,11 +380,11 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <span class="num">17<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role">Table IPv4 complète</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role">Routes O seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route connected</td><td class="role">Réseaux connectés</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.3.0</td><td class="role">Détail d’une entrée</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route</td><td class="role">Table IPv6</td></tr></tbody></table>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role" data-v="VÉRIF.">Table IPv4 complète</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role" data-v="VÉRIF.">Routes O seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route connected</td><td class="role" data-v="VÉRIF.">Réseaux connectés</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.3.0</td><td class="role" data-v="VÉRIF.">Détail d’une entrée</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route</td><td class="role" data-v="VÉRIF.">Table IPv6</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>L n’est pas un réseau : c’est l’adresse de l’interface du routeur, en /32 (/128 en IPv6).</li>
 <li>Dans [110/3], 110 est la distance administrative et 3 la métrique, jamais l’inverse.</li>

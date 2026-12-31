@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -394,8 +394,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW2(config)#</span> spanning-tree vlan 10 root secondary</td><td class="role">Priorité 28672</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> spanning-tree vlan 10 priority 4096</td><td class="role">Priorité fixée (multiple de 4096)</td></tr>
 <tr><td class="c"><span class="p">SW3(config-if)#</span> spanning-tree vlan 10 cost 10</td><td class="role">Coût du port</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree vlan 10</td><td class="role">Root, rôles, états, coûts</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree root</td><td class="role">Root de chaque VLAN</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree vlan 10</td><td class="role" data-v="VÉRIF.">Root, rôles, états, coûts</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree root</td><td class="role" data-v="VÉRIF.">Root de chaque VLAN</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Le root bridge est le plus petit BID, pas la plus haute priorité ni le switch le plus récent.</li>
 <li><code>spanning-tree vlan 10 priority 30000</code> est refusé : la priorité est un multiple de 4096.</li>

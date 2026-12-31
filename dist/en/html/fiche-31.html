@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 31/40 — Security concepts and policies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90%E2%89%A4%E2%89%A5&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: attr(data-v) " ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+</style>
+</head>
+<body>
+
+<section class="page recto">
+  <header class="band">
+    <span class="dom">5.0 Security Fundamentals</span>
+    <span class="obj">5.1 · 5.2 · 5.4</span>
+    <span class="num">31<small>/40</small></span>
+  </header>
+  <h1>Security concepts and policies</h1>
+  <div class="attend"><span class="lbl">What the exam expects</span><p>Define threats, vulnerabilities, exploits and mitigation; describe a security program and password policies, including MFA, certificates and biometrics.</p></div>
+  <section><h2><span class="n">01</span>Key points</h2><ol class="ess"><li>Vulnerability: a weakness in a system. Exploit: a method or code that uses it. Threat: the danger that an actor exploits that weakness. Mitigation: a measure that reduces likelihood or impact. Goals: confidentiality, integrity, availability (CIA).</li>
+<li>Common attacks: DoS and DDoS, spoofing, reflection and amplification, man-in-the-middle, reconnaissance, malware (virus, worm, Trojan, ransomware), social engineering (phishing, spear phishing, whaling, vishing, smishing), password attacks.</li>
+<li>Security program: user awareness for everyone, role-based training, physical access control (badges, locks, CCTV, locked equipment rooms).</li>
+<li>Password policy: minimum length, known or reused passwords refused, change after compromise, password manager, lockout after repeated failures.</li>
+<li>MFA (multi-factor authentication): factors from different categories. Digital certificate: a public key bound to an identity and signed by a certificate authority (CA). Biometrics: convenient, but cannot be revoked if leaked.</li></ol></section>
+  <figure class="schema"><svg viewBox="0 0 124 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Risk and factors">
+<defs>
+  <marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#1C1F26"/></marker>
+  <marker id="aha" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0.6 L5.4,3 L0,5.4 z" fill="#C8432B"/></marker>
+</defs>
+<g><rect x="2" y="3" width="22" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="13" y="6.8" font-size="2.3" text-anchor="middle" font-weight="600">Threat</text></g><g><rect x="30" y="3" width="22" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="41" y="6.8" font-size="2.3" text-anchor="middle" font-weight="600">Exploit</text></g><g><rect x="58" y="3" width="22" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="69" y="6.8" font-size="2.3" text-anchor="middle" font-weight="600">Vulnerability</text></g><g><rect x="88" y="3" width="22" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="99" y="6.8" font-size="2.3" text-anchor="middle" font-weight="600">Asset</text></g><line x1="24" y1="6" x2="29.6" y2="6" stroke="#1C1F26" stroke-width="0.25" marker-end="url(#ah)"/><line x1="52" y1="6" x2="57.6" y2="6" stroke="#1C1F26" stroke-width="0.25" marker-end="url(#ah)"/><line x1="80" y1="6" x2="87.6" y2="6" stroke="#1C1F26" stroke-width="0.25" marker-end="url(#ah)"/><text x="13" y="12" font-size="1.9" text-anchor="middle" class="t2">actor, intent</text><text x="41" y="12" font-size="1.9" text-anchor="middle" class="t2">code or method</text><text x="69" y="12" font-size="1.9" text-anchor="middle" class="t2">weakness</text><text x="99" y="12" font-size="1.9" text-anchor="middle" class="t2">data, service</text><g><rect x="25" y="16" width="60" height="5" fill="#E9E4D8" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="55" y="19.23" font-size="2.1" text-anchor="middle">Mitigation: patch, ACL, MFA, training…</text></g><line x1="55" y1="16" x2="55" y2="9.6" stroke="#C8432B" stroke-width="0.4" marker-end="url(#aha)"/><line x1="2" y1="25" x2="122" y2="25" stroke="#D6D0C4" stroke-width="0.25"/><text x="2" y="29" font-size="2.3" font-weight="600">MFA: at least two different categories</text><g><rect x="4" y="33" width="36" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="22" y="36.8" font-size="2.3" text-anchor="middle" font-weight="600">Something you know</text></g><text x="22" y="42.4" font-size="2" text-anchor="middle" class="t2">password, PIN</text><g><rect x="44" y="33" width="36" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="62" y="36.8" font-size="2.3" text-anchor="middle" font-weight="600">Something you have</text></g><text x="62" y="42.4" font-size="2" text-anchor="middle" class="t2">token, phone, card</text><g><rect x="84" y="33" width="36" height="6" fill="#F4F1EA" stroke="#1C1F26" stroke-width="0.25"/>
+<text x="102" y="36.8" font-size="2.3" text-anchor="middle" font-weight="600">Something you are</text></g><text x="102" y="42.4" font-size="2" text-anchor="middle" class="t2">fingerprint, face</text>
+</svg><figcaption><b>Fig. 31</b>Mitigation acts on the vulnerability or on the exploit. Two items from the same category are not MFA.</figcaption></figure>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Revision sheets</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">65</span>
+  </footer>
+</section>
+<section class="page verso">
+  <header class="band cont">
+    <span class="dom">5.0 Security Fundamentals</span>
+    <span class="obj">5.1 · 5.2 · 5.4 — cont.</span>
+    <span class="num">31<small>/40</small></span>
+  </header>
+  <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Key commands</h2>
+    <table class="cmd"><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> security passwords min-length 10</td><td class="role">Enforced minimum length</td></tr>
+<tr><td class="c"><span class="p">R1(config)#</span> login block-for 120 attempts 3 within 60</td><td class="role">Block 120 s after 3 failures in 60 s</td></tr>
+<tr><td class="c"><span class="p">R1(config)#</span> login on-failure log</td><td class="role">Logs failures</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show login</td><td class="role" data-v="CHECK">Lockout state</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show login failures</td><td class="role" data-v="CHECK">Failed attempts</td></tr></tbody></table>
+  </section>
+  <section class="pieges"><h2><span class="n">03</span>Exam traps</h2><ol><li>Password plus PIN: one factor only (two things you know).</li>
+<li>A vulnerability can exist with no known exploit; an exploit always needs a vulnerability.</li>
+<li>Phishing: mass mailing. Spear phishing: a specific target. Whaling: an executive.</li></ol></section>
+  <section class="qcm"><h2><span class="n">04</span>Self-test</h2><ol class="q"><li>Which combination is multi-factor authentication?<ul class="o"><li><span class="l">A.</span>Password + PIN</li><li><span class="l">B.</span>Password + security question</li><li><span class="l">C.</span>Smart card + fingerprint</li><li><span class="l">D.</span>Two passwords</li></ul></li>
+<li>What is code that takes advantage of a software weakness called?<ul class="o four"><li><span class="l">A.</span>Exploit</li><li><span class="l">B.</span>Threat</li><li><span class="l">C.</span>Vulnerability</li><li><span class="l">D.</span>Mitigation</li></ul></li>
+<li>Which security program element regularly reminds all employees of the risks?<ul class="o"><li><span class="l">A.</span>Physical access control</li><li><span class="l">B.</span>User awareness</li><li><span class="l">C.</span>Firewall</li><li><span class="l">D.</span>Encryption</li></ul></li></ol></section>
+  <p class="mnemo"><span class="lbl">Memory hook</span>Know, have, are: MFA draws from two categories.</p>
+  <div class="reponses"><p><span class="lbl">Answers</span><span class="a">1&nbsp;C</span> Card (possession) and fingerprint (biometrics): two different categories.</p><p><span class="a">2&nbsp;A</span> An exploit uses the vulnerability; the threat is the potential danger.</p><p><span class="a">3&nbsp;B</span> User awareness: messages and campaigns for everyone; training targets roles.</p></div>
+  <footer class="foot">
+    <span class="t">CCNA 200-301 — Revision sheets</span>
+    <span class="brand" data-brand>Seidou Hama Abdou Rahimou</span>
+    <span class="pg">66</span>
+  </footer>
+</section>
+</body>
+</html>

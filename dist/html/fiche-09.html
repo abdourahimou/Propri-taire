@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -396,8 +396,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport mode access</td><td class="role">Port d’accès fixe</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport access vlan 10</td><td class="role">VLAN de données</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport voice vlan 20</td><td class="role">VLAN voix</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show vlan brief</td><td class="role">VLAN et ports d’accès</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role">Mode, VLAN accès et voix</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show vlan brief</td><td class="role" data-v="VÉRIF.">VLAN et ports d’accès</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role" data-v="VÉRIF.">Mode, VLAN accès et voix</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>no vlan 10</code> rend inactifs les ports qui y étaient affectés ; ils ne reviennent pas dans le VLAN 1.</li>
 <li><code>show vlan brief</code> n’affiche pas les trunks : un port absent de la liste est souvent un trunk.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -396,8 +396,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 address 2001:db8:acad:1::/64 eui-64</td><td class="role">Identifiant en EUI-64</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 address fe80::1 link-local</td><td class="role">Link-local manuelle</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 enable</td><td class="role">Link-local seule, automatique</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface brief</td><td class="role">Adresses et état</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface g0/0/0</td><td class="role">Groupes multicast rejoints</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface brief</td><td class="role" data-v="VÉRIF.">Adresses et état</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface g0/0/0</td><td class="role" data-v="VÉRIF.">Groupes multicast rejoints</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>::</code> ne s’emploie qu’une fois : <code>2001:db8::1::5</code> est invalide.</li>
 <li>Sans <code>ipv6 unicast-routing</code>, les adresses se configurent, mais le routeur ne route pas et n’émet pas de RA.</li>

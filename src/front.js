@@ -1,7 +1,7 @@
 // Pages liminaires du pack : couverture, mode d'emploi, sommaire (2 pages).
 const fs = require('fs');
 const path = require('path');
-const { typo, AUTHOR, CSS, FONTS, FONTS_SYMBOLS, TOTAL, FRONT_PAGES } = require('./template');
+const { typo, typoEn, AUTHOR, CSS, FONTS, FONTS_SYMBOLS, TOTAL, FRONT_PAGES } = require('./template');
 
 const DOMAINS = [
   ['1.0', 'Network Fundamentals', 20],
@@ -51,71 +51,81 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 
 const pad = (n) => String(n).padStart(2, '0');
 
-function foot(page) {
-  return `<footer class="foot"><span class="t">CCNA 200-301 — Fiches de révision</span><span class="brand" data-brand>${AUTHOR}</span><span class="pg">${page || ''}</span></footer>`;
-}
+// Textes des pages liminaires, par langue.
+const FT = {
+  fr: {
+    label: 'CCNA 200-301 — Fiches de révision', kicker: ['Examen 200-301 · blueprint v1.1', 'Format A5'], sub: 'Fiches de révision',
+    count: "fiches recto-verso, alignées sur les six domaines de l'examen et leur pondération", domH: ['Domaine', 'Poids', 'Fiches'],
+    edition: 'Édition 2026 · en français', howto: "Mode d'emploi", structure: "Structure d'une fiche",
+    parts: [['R', 'Bandeau : domaine, objectifs du blueprint, numéro'], ['V', 'Commandes clés, avec le mode IOS requis'], ['R', "Ce que l'examen attend : le verbe du blueprint"], ['V', "Pièges d'examen, repérés en vermillon"], ['R', "L'essentiel : 4 à 6 points"], ['V', "Auto-test : 3 QCM au format de l'examen"], ['R', 'Schéma légendé'], ['V', 'Repère, puis réponses tête-bêche']],
+    rv: 'R : recto · V : verso. Chaque fiche commence sur une page impaire.', methodT: 'Méthode',
+    method: "Lire le recto, cacher la fiche, répondre aux trois QCM du verso, puis retourner la feuille pour lire les réponses et leur justification. Revenir sur les pièges la veille de l'examen.",
+    convT: 'Conventions', conv: ['mode utilisateur, mode privilégié', 'configuration globale', "configuration d'interface (de même : -router, -line, -vlan…)", 'commande de vérification <code>show</code> ou équivalent', 'adresses privées (RFC 1918)', "plages de documentation (RFC 5737), jouant le rôle d'adresses publiques", 'préfixe IPv6 de documentation'],
+    verif: 'VÉRIF.', printT: 'Impression', print: 'A5 recto-verso, retournement bord long ; ou deux pages par feuille A4 paysage. Le PDF est vectoriel : texte net à toute taille, lisible aussi sur téléphone.',
+    legal: "Contenu fondé sur le blueprint public de l'examen Cisco CCNA 200-301 v1.1. Cisco, CCNA, IOS, Catalyst et Meraki sont des marques de Cisco Systems, Inc. Document indépendant, ni produit ni approuvé par Cisco.",
+    toc: 'Sommaire', title: 'CCNA 200-301 — Fiches de révision',
+  },
+  en: {
+    label: 'CCNA 200-301 — Revision sheets', kicker: ['Exam 200-301 · blueprint v1.1', 'A5 format'], sub: 'Revision sheets',
+    count: 'two-sided sheets, aligned with the six exam domains and their weighting', domH: ['Domain', 'Weight', 'Sheets'],
+    edition: '2026 edition · English', howto: 'How to use this pack', structure: 'Structure of a sheet',
+    parts: [['F', 'Header: domain, blueprint objectives, number'], ['B', 'Key commands, with the required IOS mode'], ['F', 'What the exam expects: the blueprint verb'], ['B', 'Exam traps, marked in vermilion'], ['F', 'Key points: 4 to 6 items'], ['B', 'Self-test: 3 exam-style questions'], ['F', 'Captioned diagram'], ['B', 'Memory hook, then upside-down answers']],
+    rv: 'F: front · B: back. Every sheet starts on an odd page.', methodT: 'Method',
+    method: 'Read the front, hide the sheet, answer the three questions on the back, then turn the page to read the answers and their reasoning. Go over the traps again the day before the exam.',
+    convT: 'Conventions', conv: ['user mode, privileged mode', 'global configuration', 'interface configuration (likewise: -router, -line, -vlan…)', 'verification command, <code>show</code> or equivalent', 'private addresses (RFC 1918)', 'documentation ranges (RFC 5737), standing in for public addresses', 'IPv6 documentation prefix'],
+    verif: 'CHECK', printT: 'Printing', print: 'A5 double-sided, long-edge flip; or two pages per landscape A4 sheet. The PDF is vector-based: sharp text at any size, readable on a phone too.',
+    legal: 'Content based on the public Cisco CCNA 200-301 v1.1 exam blueprint. Cisco, CCNA, IOS, Catalyst and Meraki are trademarks of Cisco Systems, Inc. Independent work, not produced or endorsed by Cisco.',
+    toc: 'Contents', title: 'CCNA 200-301 — Revision sheets',
+  },
+};
 
-function render(fiches) {
+function render(fiches, lang = 'fr') {
+  const T = FT[lang];
+  const foot = (page) => `<footer class="foot"><span class="t">${T.label}</span><span class="brand" data-brand>${AUTHOR}</span><span class="pg">${page || ''}</span></footer>`;
   const byDom = DOMAINS.map(([code, name, w]) => ({ code, name, w, list: fiches.filter((f) => f.domain.startsWith(code)) }));
 
   const domRows = byDom
-    .map((d) => `<tr><td class="code">${d.code}</td><td>${d.name}</td><td class="bar"><i style="width:${d.w * 4}%"></i></td><td class="n">${d.w} %</td><td class="n">${d.list.length}</td></tr>`)
+    .map((d) => `<tr><td class="code">${d.code}</td><td>${d.name}</td><td class="bar"><i style="width:${d.w * 4}%"></i></td><td class="n">${d.w}${lang === 'en' ? '%' : ' %'}</td><td class="n">${d.list.length}</td></tr>`)
     .join('');
 
   const cover = `
 <section class="page cover">
-  <div class="kicker"><span>Examen 200-301 · blueprint v1.1</span><span>Format A5</span></div>
+  <div class="kicker"><span>${T.kicker[0]}</span><span>${T.kicker[1]}</span></div>
   <div class="big">CCNA</div>
   <div class="exam">200-301</div>
-  <div class="sub">Fiches de révision</div>
+  <div class="sub">${T.sub}</div>
   <div class="author">${AUTHOR}</div>
-  <div class="count"><b>${TOTAL}</b><span>fiches recto-verso, alignées sur les six domaines de l'examen et leur pondération</span></div>
-  <table class="dom"><thead><tr><th></th><th>Domaine</th><th></th><th class="n">Poids</th><th class="n">Fiches</th></tr></thead><tbody>${domRows}</tbody></table>
-  <p class="edition">Édition 2026 · en français</p>
+  <div class="count"><b>${TOTAL}</b><span>${T.count}</span></div>
+  <table class="dom"><thead><tr><th></th><th>${T.domH[0]}</th><th></th><th class="n">${T.domH[1]}</th><th class="n">${T.domH[2]}</th></tr></thead><tbody>${domRows}</tbody></table>
+  <p class="edition">${T.edition}</p>
   ${foot('')}
 </section>`;
 
+  const convKeys = ['R1&gt;  R1#', 'R1(config)#', 'R1(config-if)#', T.verif, '192.168.0.0/16, 10.0.0.0/8', '192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24', '2001:db8::/32'];
   const howto = `
 <section class="page howto">
-  <h1>Mode d'emploi</h1>
-  <h2>Structure d'une fiche</h2>
-  <ol class="parts">
-    <li><b class="k">R</b>Bandeau : domaine, objectifs du blueprint, numéro</li>
-    <li><b class="k">V</b>Commandes clés, avec le mode IOS requis</li>
-    <li><b class="k">R</b>Ce que l'examen attend : le verbe du blueprint</li>
-    <li><b class="k">V</b>Pièges d'examen, repérés en vermillon</li>
-    <li><b class="k">R</b>L'essentiel : 4 à 6 points</li>
-    <li><b class="k">V</b>Auto-test : 3 QCM au format de l'examen</li>
-    <li><b class="k">R</b>Schéma légendé</li>
-    <li><b class="k">V</b>Repère, puis réponses tête-bêche</li>
-  </ol>
-  <p style="font-size:8pt;color:var(--ink-2);margin-top:.6mm">R : recto · V : verso. Chaque fiche commence sur une page impaire.</p>
-  <h2>Méthode</h2>
-  <p>Lire le recto, cacher la fiche, répondre aux trois QCM du verso, puis retourner la feuille pour lire les réponses et leur justification. Revenir sur les pièges la veille de l'examen.</p>
-  <h2>Conventions</h2>
-  <table class="conv"><tbody>
-    <tr><td>R1&gt;  R1#</td><td>mode utilisateur, mode privilégié</td></tr>
-    <tr><td>R1(config)#</td><td>configuration globale</td></tr>
-    <tr><td>R1(config-if)#</td><td>configuration d'interface (de même : -router, -line, -vlan…)</td></tr>
-    <tr><td>VÉRIF.</td><td>commande de vérification <code>show</code> ou équivalent</td></tr>
-    <tr><td>192.168.0.0/16, 10.0.0.0/8</td><td>adresses privées (RFC 1918)</td></tr>
-    <tr><td>192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24</td><td>plages de documentation (RFC 5737), jouant le rôle d'adresses publiques</td></tr>
-    <tr><td>2001:db8::/32</td><td>préfixe IPv6 de documentation</td></tr>
-  </tbody></table>
-  <h2>Impression</h2>
-  <p>A5 recto-verso, retournement bord long ; ou deux pages par feuille A4 paysage. Le PDF est vectoriel : texte net à toute taille, lisible aussi sur téléphone.</p>
-  <p class="legal">Contenu fondé sur le blueprint public de l'examen Cisco CCNA 200-301 v1.1. Cisco, CCNA, IOS, Catalyst et Meraki sont des marques de Cisco Systems, Inc. Document indépendant, ni produit ni approuvé par Cisco.</p>
+  <h1>${T.howto}</h1>
+  <h2>${T.structure}</h2>
+  <ol class="parts">${T.parts.map(([k, t]) => `<li><b class="k">${k}</b>${t}</li>`).join('')}</ol>
+  <p style="font-size:8pt;color:var(--ink-2);margin-top:.6mm">${T.rv}</p>
+  <h2>${T.methodT}</h2>
+  <p>${T.method}</p>
+  <h2>${T.convT}</h2>
+  <table class="conv"><tbody>${convKeys.map((k, i) => `<tr><td>${k}</td><td>${T.conv[i]}</td></tr>`).join('')}</tbody></table>
+  <h2>${T.printT}</h2>
+  <p>${T.print}</p>
+  <p class="legal">${T.legal}</p>
   ${foot(2)}
 </section>`;
 
   const tocPage = (doms, page, title) => {
     const rows = doms
-      .map((d) => `<tr class="d"><td colspan="3">${d.code} ${d.name}</td><td class="w">${d.w} %</td></tr>` +
+      .map((d) => `<tr class="d"><td colspan="3">${d.code} ${d.name}</td><td class="w">${d.w}${lang === 'en' ? '%' : ' %'}</td></tr>` +
         d.list.map((f) => `<tr><td class="num">${pad(f.num)}</td><td>${f.title}</td><td class="obj">${f.objectives}</td><td class="pg">${FRONT_PAGES + 2 * f.num - 1}</td></tr>`).join(''))
       .join('');
     return `
 <section class="page toc">
-  ${title ? '<h1>Sommaire</h1>' : '<div style="height:2mm"></div>'}
+  ${title ? `<h1>${T.toc}</h1>` : '<div style="height:2mm"></div>'}
   <table class="toc"><tbody>${rows}</tbody></table>
   ${foot(page)}
 </section>`;
@@ -124,11 +134,11 @@ function render(fiches) {
   const body = cover + howto + tocPage(byDom.slice(0, 2), 3, true) + tocPage(byDom.slice(2), 4, false);
 
   return `<!doctype html>
-<html lang="fr">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCNA 200-301 — Fiches de révision</title>
+<title>${T.title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -139,7 +149,7 @@ ${FRONT_CSS}
 </style>
 </head>
 <body>
-${typo(body)}
+${lang === 'en' ? typoEn(body) : typo(body)}
 </body>
 </html>`;
 }

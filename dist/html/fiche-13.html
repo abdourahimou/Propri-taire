@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -391,9 +391,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW1(config)#</span> interface port-channel 1</td><td class="role">Interface logique Po1</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport mode trunk</td><td class="role">Appliqué à tous les membres</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> port-channel load-balance src-dst-ip</td><td class="role">Hachage sur les IP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role">Canaux, protocole, flags</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show lacp neighbor</td><td class="role">Partenaires LACP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel load-balance</td><td class="role">Méthode de hachage</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role" data-v="VÉRIF.">Canaux, protocole, flags</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show lacp neighbor</td><td class="role" data-v="VÉRIF.">Partenaires LACP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel load-balance</td><td class="role" data-v="VÉRIF.">Méthode de hachage</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>passive + passive : aucun canal. Au moins un côté doit être en active.</li>
 <li><code>on</code> ne négocie rien : face à active ou desirable, le canal ne se forme pas.</li>

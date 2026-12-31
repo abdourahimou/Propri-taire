@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -390,8 +390,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip address 1.1.1.1 255.255.255.255</td><td class="role">Adresse candidate au RID</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> router-id 1.1.1.1</td><td class="role">RID manuel, prioritaire</td></tr>
 <tr><td class="c"><span class="p">R1#</span> clear ip ospf process</td><td class="role">Applique un nouveau RID</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf</td><td class="role">RID et paramètres du processus</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf hello</td><td class="role">Paramètres Hello incompatibles</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf</td><td class="role" data-v="VÉRIF.">RID et paramètres du processus</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf hello</td><td class="role" data-v="VÉRIF.">Paramètres Hello incompatibles</td></tr>
 <tr><td class="c"><span class="p">R1#</span> undebug all</td><td class="role">Arrête tous les debug</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Le RID n’a pas besoin d’être joignable ni annoncé : c’est un identifiant.</li>

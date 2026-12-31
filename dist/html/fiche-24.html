@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -396,9 +396,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R4(config-if)#</span> ip ospf priority 0</td><td class="role">Exclut de l’élection</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf network point-to-point</td><td class="role">Supprime l’élection sur le lien</td></tr>
 <tr><td class="c"><span class="p">R1#</span> clear ip ospf process</td><td class="role">Relance l’élection</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">FULL/DR, FULL/BDR, 2WAY/DROTHER</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/0</td><td class="role">Type réseau, priorité, DR, BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface brief</td><td class="role">État par interface (DR, P2P…)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">FULL/DR, FULL/BDR, 2WAY/DROTHER</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/0</td><td class="role" data-v="VÉRIF.">Type réseau, priorité, DR, BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface brief</td><td class="role" data-v="VÉRIF.">État par interface (DR, P2P…)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Augmenter la priorité ne suffit pas : l’élection n’est pas préemptive.</li>
 <li>Priorité 0 n’empêche pas les adjacences : le routeur reste DROther, en Full avec DR et BDR.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -396,29 +396,12 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <section class="page howto">
   <h1>Mode d’emploi</h1>
   <h2>Structure d’une fiche</h2>
-  <ol class="parts">
-    <li><b class="k">R</b>Bandeau : domaine, objectifs du blueprint, numéro</li>
-    <li><b class="k">V</b>Commandes clés, avec le mode IOS requis</li>
-    <li><b class="k">R</b>Ce que l’examen attend : le verbe du blueprint</li>
-    <li><b class="k">V</b>Pièges d’examen, repérés en vermillon</li>
-    <li><b class="k">R</b>L’essentiel : 4 à 6 points</li>
-    <li><b class="k">V</b>Auto-test : 3 QCM au format de l’examen</li>
-    <li><b class="k">R</b>Schéma légendé</li>
-    <li><b class="k">V</b>Repère, puis réponses tête-bêche</li>
-  </ol>
+  <ol class="parts"><li><b class="k">R</b>Bandeau : domaine, objectifs du blueprint, numéro</li><li><b class="k">V</b>Commandes clés, avec le mode IOS requis</li><li><b class="k">R</b>Ce que l’examen attend : le verbe du blueprint</li><li><b class="k">V</b>Pièges d’examen, repérés en vermillon</li><li><b class="k">R</b>L’essentiel : 4 à 6 points</li><li><b class="k">V</b>Auto-test : 3 QCM au format de l’examen</li><li><b class="k">R</b>Schéma légendé</li><li><b class="k">V</b>Repère, puis réponses tête-bêche</li></ol>
   <p style="font-size:8pt;color:var(--ink-2);margin-top:.6mm">R : recto · V : verso. Chaque fiche commence sur une page impaire.</p>
   <h2>Méthode</h2>
   <p>Lire le recto, cacher la fiche, répondre aux trois QCM du verso, puis retourner la feuille pour lire les réponses et leur justification. Revenir sur les pièges la veille de l’examen.</p>
   <h2>Conventions</h2>
-  <table class="conv"><tbody>
-    <tr><td>R1&gt;  R1#</td><td>mode utilisateur, mode privilégié</td></tr>
-    <tr><td>R1(config)#</td><td>configuration globale</td></tr>
-    <tr><td>R1(config-if)#</td><td>configuration d’interface (de même : -router, -line, -vlan…)</td></tr>
-    <tr><td>VÉRIF.</td><td>commande de vérification <code>show</code> ou équivalent</td></tr>
-    <tr><td>192.168.0.0/16, 10.0.0.0/8</td><td>adresses privées (RFC 1918)</td></tr>
-    <tr><td>192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24</td><td>plages de documentation (RFC 5737), jouant le rôle d’adresses publiques</td></tr>
-    <tr><td>2001:db8::/32</td><td>préfixe IPv6 de documentation</td></tr>
-  </tbody></table>
+  <table class="conv"><tbody><tr><td>R1&gt;  R1#</td><td>mode utilisateur, mode privilégié</td></tr><tr><td>R1(config)#</td><td>configuration globale</td></tr><tr><td>R1(config-if)#</td><td>configuration d’interface (de même : -router, -line, -vlan…)</td></tr><tr><td>VÉRIF.</td><td>commande de vérification <code>show</code> ou équivalent</td></tr><tr><td>192.168.0.0/16, 10.0.0.0/8</td><td>adresses privées (RFC 1918)</td></tr><tr><td>192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24</td><td>plages de documentation (RFC 5737), jouant le rôle d’adresses publiques</td></tr><tr><td>2001:db8::/32</td><td>préfixe IPv6 de documentation</td></tr></tbody></table>
   <h2>Impression</h2>
   <p>A5 recto-verso, retournement bord long ; ou deux pages par feuille A4 paysage. Le PDF est vectoriel : texte net à toute taille, lisible aussi sur téléphone.</p>
   <p class="legal">Contenu fondé sur le blueprint public de l’examen Cisco CCNA 200-301 v1.1. Cisco, CCNA, IOS, Catalyst et Meraki sont des marques de Cisco Systems, Inc. Document indépendant, ni produit ni approuvé par Cisco.</p>
@@ -499,12 +482,12 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">01<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show version</td><td class="role">Modèle, version IOS, interfaces</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role">Type des voisins (R, S, I, P)</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show version</td><td class="role" data-v="VÉRIF.">Modèle, version IOS, interfaces</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role" data-v="VÉRIF.">Type des voisins (R, S, I, P)</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> power inline auto</td><td class="role">PoE négocié (valeur par défaut)</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> power inline never</td><td class="role">Coupe le PoE sur le port</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show power inline</td><td class="role">Watts alloués par port PoE</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role">Table MAC du switch L2</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show power inline</td><td class="role" data-v="VÉRIF.">Watts alloués par port PoE</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role" data-v="VÉRIF.">Table MAC du switch L2</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un switch L2 sépare les domaines de collision, pas les domaines de broadcast : il faut un routeur ou des VLAN.</li>
 <li>IDS et IPS ne sont pas équivalents : l’IDS reçoit une copie du trafic (SPAN) et ne bloque rien ; l’IPS est en coupure.</li>
@@ -612,9 +595,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-vrf)#</span> address-family ipv4</td><td class="role">Active IPv4 dans la VRF</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> vrf forwarding CLIENT-A</td><td class="role">Rattache l’interface à la VRF</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip address 10.0.0.1 255.255.255.0</td><td class="role">Adresse (à ressaisir)</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show vrf</td><td class="role">VRF et interfaces associées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route vrf CLIENT-A</td><td class="role">Table de routage de la VRF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping vrf CLIENT-A 10.0.0.2</td><td class="role">Test dans le contexte VRF</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show vrf</td><td class="role" data-v="VÉRIF.">VRF et interfaces associées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route vrf CLIENT-A</td><td class="role" data-v="VÉRIF.">Table de routage de la VRF</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping vrf CLIENT-A 10.0.0.2</td><td class="role" data-v="VÉRIF.">Test dans le contexte VRF</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>vrf forwarding</code> efface l’adresse IP déjà configurée sur l’interface : il faut la ressaisir.</li>
 <li>Spine-leaf : aucun lien leaf–leaf ni spine–spine. Un schéma qui en contient n’est pas un spine-leaf.</li>
@@ -676,9 +659,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">SW1(config-if)#</span> speed 100</td><td class="role">Force la vitesse</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> duplex full</td><td class="role">Force le duplex</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> speed auto</td><td class="role">Rétablit l’autonégociation (idem <code>duplex auto</code>)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1</td><td class="role">CRC, runts, collisions</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces status</td><td class="role">Vitesse et duplex (a- = négocié)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces counters errors</td><td class="role">Erreurs par port</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1</td><td class="role" data-v="VÉRIF.">CRC, runts, collisions</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces status</td><td class="role" data-v="VÉRIF.">Vitesse et duplex (a- = négocié)</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces counters errors</td><td class="role" data-v="VÉRIF.">Erreurs par port</td></tr>
 <tr><td class="c"><span class="p">SW1#</span> clear counters g0/1</td><td class="role">Remet les compteurs à zéro</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un duplex mismatch laisse l’interface up/up : seuls les compteurs (late collisions, CRC) le révèlent.</li>
@@ -732,13 +715,13 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">04<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show tcp brief</td><td class="role">Sessions TCP du routeur</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show control-plane host open-ports</td><td class="role">Ports TCP/UDP à l’écoute</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show tcp brief</td><td class="role" data-v="VÉRIF.">Sessions TCP du routeur</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show control-plane host open-ports</td><td class="role" data-v="VÉRIF.">Ports TCP/UDP à l’écoute</td></tr>
 <tr><td class="c"><span class="p">R1#</span> telnet 198.51.100.20 443</td><td class="role">Teste l’ouverture d’un port TCP</td></tr>
 <tr><td class="c"><span class="p">R1(config-ext-nacl)#</span> permit udp any any eq 53</td><td class="role">ACL : DNS en UDP</td></tr>
 <tr><td class="c"><span class="p">R1(config-ext-nacl)#</span> permit tcp any any eq 22</td><td class="role">ACL : SSH en TCP</td></tr>
-<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netstat -an</td><td class="role">Connexions et ports (Windows)</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> ss -tuln</td><td class="role">Ports à l’écoute (Linux)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netstat -an</td><td class="role" data-v="VÉRIF.">Connexions et ports (Windows)</td></tr>
+<tr class="show"><td class="c"><span class="p">$</span> ss -tuln</td><td class="role" data-v="VÉRIF.">Ports à l’écoute (Linux)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>DNS n’est pas limité à UDP : transferts de zone et réponses volumineuses passent par TCP 53.</li>
 <li>TFTP utilise UDP 69 ; FTP utilise TCP 20 et 21.</li>
@@ -813,9 +796,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> no shutdown</td><td class="role">Active l’interface (éteinte par défaut)</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> ip address 192.168.10.2 255.255.255.128</td><td class="role">Adresse de gestion (SVI VLAN 1)</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> ip default-gateway 192.168.10.1</td><td class="role">Passerelle d’un switch L2</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface brief</td><td class="role">Adresse et état de chaque interface</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role">Adresse /25, état, ACL</td></tr>
-<tr class="show"><td class="c"><span class="p">C:\&gt;</span> ipconfig /all</td><td class="role">Paramètres IP sous Windows</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface brief</td><td class="role" data-v="VÉRIF.">Adresse et état de chaque interface</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role" data-v="VÉRIF.">Adresse /25, état, ACL</td></tr>
+<tr class="show"><td class="c"><span class="p">C:\&gt;</span> ipconfig /all</td><td class="role" data-v="VÉRIF.">Paramètres IP sous Windows</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un /27 offre 30 hôtes, pas 32 : réseau et broadcast ne s’attribuent pas.</li>
 <li>IOS refuse <code>ip address 192.168.10.1/25</code> : en IPv4, le masque s’écrit en décimal pointé.</li>
@@ -884,8 +867,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 address 2001:db8:acad:1::/64 eui-64</td><td class="role">Identifiant en EUI-64</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 address fe80::1 link-local</td><td class="role">Link-local manuelle</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ipv6 enable</td><td class="role">Link-local seule, automatique</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface brief</td><td class="role">Adresses et état</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface g0/0/0</td><td class="role">Groupes multicast rejoints</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface brief</td><td class="role" data-v="VÉRIF.">Adresses et état</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 interface g0/0/0</td><td class="role" data-v="VÉRIF.">Groupes multicast rejoints</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>::</code> ne s’emploie qu’une fois : <code>2001:db8::1::5</code> est invalide.</li>
 <li>Sans <code>ipv6 unicast-routing</code>, les adresses se configurent, mais le routeur ne route pas et n’émet pas de RA.</li>
@@ -938,11 +921,11 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">07<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role">AP joints au contrôleur (C9800)</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role">Clients associés (C9800)</td></tr>
-<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netsh wlan show interfaces</td><td class="role">SSID, BSSID, canal, signal</td></tr>
-<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netsh wlan show networks mode=bssid</td><td class="role">SSID et canaux visibles</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> iw dev wlan0 link</td><td class="role">SSID, fréquence, signal en dBm</td></tr></tbody></table>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role" data-v="VÉRIF.">AP joints au contrôleur (C9800)</td></tr>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role" data-v="VÉRIF.">Clients associés (C9800)</td></tr>
+<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netsh wlan show interfaces</td><td class="role" data-v="VÉRIF.">SSID, BSSID, canal, signal</td></tr>
+<tr class="show"><td class="c"><span class="p">C:\&gt;</span> netsh wlan show networks mode=bssid</td><td class="role" data-v="VÉRIF.">SSID et canaux visibles</td></tr>
+<tr class="show"><td class="c"><span class="p">$</span> iw dev wlan0 link</td><td class="role" data-v="VÉRIF.">SSID, fréquence, signal en dBm</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Deux AP voisins sur les canaux 1 et 3 se perturbent : seuls 1, 6 et 11 sont disjoints en 2,4 GHz.</li>
 <li>Le BSSID est l’adresse MAC de la radio de l’AP ; le SSID est le nom du réseau.</li>
@@ -1007,10 +990,10 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">08<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role">Table MAC complète</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table dynamic</td><td class="role">Entrées apprises seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table interface g0/1</td><td class="role">Entrées d’un port</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table aging-time</td><td class="role">Délai de vieillissement</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table</td><td class="role" data-v="VÉRIF.">Table MAC complète</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table dynamic</td><td class="role" data-v="VÉRIF.">Entrées apprises seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table interface g0/1</td><td class="role" data-v="VÉRIF.">Entrées d’un port</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show mac address-table aging-time</td><td class="role" data-v="VÉRIF.">Délai de vieillissement</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> mac address-table aging-time 600</td><td class="role">Délai porté à 600 s</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> mac address-table static 0011.1111.1111 vlan 1 interface g0/1</td><td class="role">Entrée statique</td></tr>
 <tr><td class="c"><span class="p">SW1#</span> clear mac address-table dynamic</td><td class="role">Vide les entrées dynamiques</td></tr></tbody></table>
@@ -1082,8 +1065,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport mode access</td><td class="role">Port d’accès fixe</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport access vlan 10</td><td class="role">VLAN de données</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport voice vlan 20</td><td class="role">VLAN voix</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show vlan brief</td><td class="role">VLAN et ports d’accès</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role">Mode, VLAN accès et voix</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show vlan brief</td><td class="role" data-v="VÉRIF.">VLAN et ports d’accès</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role" data-v="VÉRIF.">Mode, VLAN accès et voix</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>no vlan 10</code> rend inactifs les ports qui y étaient affectés ; ils ne reviennent pas dans le VLAN 1.</li>
 <li><code>show vlan brief</code> n’affiche pas les trunks : un port absent de la liste est souvent un trunk.</li>
@@ -1163,8 +1146,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport trunk allowed vlan 10,20,999</td><td class="role">Liste des VLAN autorisés</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport trunk allowed vlan add 30</td><td class="role">Ajoute le VLAN 30</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport nonegotiate</td><td class="role">Désactive DTP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces trunk</td><td class="role">Trunks, native, VLAN actifs</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role">Mode administratif et opérationnel</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces trunk</td><td class="role" data-v="VÉRIF.">Trunks, native, VLAN actifs</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1 switchport</td><td class="role" data-v="VÉRIF.">Mode administratif et opérationnel</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>allowed vlan 30</code> sans <code>add</code> remplace la liste : tous les autres VLAN sont coupés.</li>
 <li>Deux ports en dynamic auto ne forment pas de trunk : ils restent en accès.</li>
@@ -1235,8 +1218,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> no shutdown</td><td class="role">Sur l’interface physique g0/0/1</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> ip routing</td><td class="role">Active le routage (switch L3)</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> interface vlan 20</td><td class="role">SVI du VLAN 20, puis ip address</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show vlans</td><td class="role">Sous-interfaces 802.1Q</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show ip interface brief</td><td class="role">État des SVI</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show vlans</td><td class="role" data-v="VÉRIF.">Sous-interfaces 802.1Q</td></tr>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show ip interface brief</td><td class="role" data-v="VÉRIF.">État des SVI</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Sans <code>no shutdown</code> sur l’interface physique, toutes ses sous-interfaces restent down.</li>
 <li>Le numéro <code>.10</code> n’est qu’un nom : seul <code>encapsulation dot1Q 10</code> lie la sous-interface au VLAN 10.</li>
@@ -1302,10 +1285,10 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config-if)#</span> no cdp enable</td><td class="role">Désactive CDP sur un port</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> lldp run</td><td class="role">Active LLDP globalement</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> lldp transmit</td><td class="role">Émission LLDP (et lldp receive)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role">Voisins, ports, plateforme</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors detail</td><td class="role">IP et version du voisin</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show lldp neighbors</td><td class="role">Voisins LLDP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp</td><td class="role">Timers 60 et 180 s, version</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role" data-v="VÉRIF.">Voisins, ports, plateforme</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors detail</td><td class="role" data-v="VÉRIF.">IP et version du voisin</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show lldp neighbors</td><td class="role" data-v="VÉRIF.">Voisins LLDP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp</td><td class="role" data-v="VÉRIF.">Timers 60 et 180 s, version</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>show cdp neighbors</code> n’affiche pas l’adresse IP : il faut <code>detail</code> ou <code>show cdp entry</code>.</li>
 <li>Local Intrfce désigne l’interface du switch local ; Port ID celle du voisin.</li>
@@ -1369,9 +1352,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config)#</span> interface port-channel 1</td><td class="role">Interface logique Po1</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> switchport mode trunk</td><td class="role">Appliqué à tous les membres</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> port-channel load-balance src-dst-ip</td><td class="role">Hachage sur les IP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role">Canaux, protocole, flags</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show lacp neighbor</td><td class="role">Partenaires LACP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel load-balance</td><td class="role">Méthode de hachage</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role" data-v="VÉRIF.">Canaux, protocole, flags</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show lacp neighbor</td><td class="role" data-v="VÉRIF.">Partenaires LACP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel load-balance</td><td class="role" data-v="VÉRIF.">Méthode de hachage</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>passive + passive : aucun canal. Au moins un côté doit être en active.</li>
 <li><code>on</code> ne négocie rien : face à active ou desirable, le canal ne se forme pas.</li>
@@ -1438,8 +1421,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW2(config)#</span> spanning-tree vlan 10 root secondary</td><td class="role">Priorité 28672</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> spanning-tree vlan 10 priority 4096</td><td class="role">Priorité fixée (multiple de 4096)</td></tr>
 <tr><td class="c"><span class="p">SW3(config-if)#</span> spanning-tree vlan 10 cost 10</td><td class="role">Coût du port</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree vlan 10</td><td class="role">Root, rôles, états, coûts</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree root</td><td class="role">Root de chaque VLAN</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree vlan 10</td><td class="role" data-v="VÉRIF.">Root, rôles, états, coûts</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show spanning-tree root</td><td class="role" data-v="VÉRIF.">Root de chaque VLAN</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Le root bridge est le plus petit BID, pas la plus haute priorité ni le switch le plus récent.</li>
 <li><code>spanning-tree vlan 10 priority 30000</code> est refusé : la priorité est un multiple de 4096.</li>
@@ -1510,8 +1493,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config-if)#</span> spanning-tree guard root</td><td class="role">Root Guard</td></tr>
 <tr><td class="c"><span class="p">SW2(config-if)#</span> spanning-tree guard loop</td><td class="role">Loop Guard</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> errdisable recovery cause bpduguard</td><td class="role">Réactivation automatique</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show interfaces status err-disabled</td><td class="role">Ports en err-disabled</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show spanning-tree interface g0/10 detail</td><td class="role">PortFast, BPDU Guard, BPDU</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show interfaces status err-disabled</td><td class="role" data-v="VÉRIF.">Ports en err-disabled</td></tr>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show spanning-tree interface g0/10 detail</td><td class="role" data-v="VÉRIF.">PortFast, BPDU Guard, BPDU</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>PortFast ne désactive pas STP : il supprime seulement l’attente avant forwarding.</li>
 <li>Root Guard bloque tant que des BPDU supérieurs arrivent ; BPDU Guard coupe le port au premier BPDU.</li>
@@ -1577,9 +1560,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW2(config-if)#</span> switchport access vlan 100</td><td class="role">VLAN de gestion des AP</td></tr>
 <tr><td class="c"><span class="p">SW2(config-if)#</span> switchport mode trunk</td><td class="role">Port d’un AP FlexConnect</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if-range)#</span> channel-group 1 mode on</td><td class="role">LAG vers le WLC AireOS</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show power inline</td><td class="role">Alimentation PoE des AP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role">État du LAG</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role">AP joints au WLC (C9800)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show power inline</td><td class="role" data-v="VÉRIF.">Alimentation PoE des AP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role" data-v="VÉRIF.">État du LAG</td></tr>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role" data-v="VÉRIF.">AP joints au WLC (C9800)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>AP en mode local : un port access suffit ; le WLC associe chaque SSID à son VLAN.</li>
 <li>LAG d’un WLC AireOS : EtherChannel en <code>on</code> ; LACP et PAgP ne sont pas pris en charge.</li>
@@ -1632,11 +1615,11 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">17<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role">Table IPv4 complète</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role">Routes O seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route connected</td><td class="role">Réseaux connectés</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.3.0</td><td class="role">Détail d’une entrée</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route</td><td class="role">Table IPv6</td></tr></tbody></table>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role" data-v="VÉRIF.">Table IPv4 complète</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role" data-v="VÉRIF.">Routes O seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route connected</td><td class="role" data-v="VÉRIF.">Réseaux connectés</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.3.0</td><td class="role" data-v="VÉRIF.">Détail d’une entrée</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route</td><td class="role" data-v="VÉRIF.">Table IPv6</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>L n’est pas un réseau : c’est l’adresse de l’interface du routeur, en /32 (/128 en IPv6).</li>
 <li>Dans [110/3], 110 est la distance administrative et 3 la métrique, jamais l’inverse.</li>
@@ -1688,9 +1671,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">18<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.1.70</td><td class="role">Entrée retenue pour cette adresse</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef 10.1.1.70</td><td class="role">Next hop réellement utilisé</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role">Table complète</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.1.70</td><td class="role" data-v="VÉRIF.">Entrée retenue pour cette adresse</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef 10.1.1.70</td><td class="role" data-v="VÉRIF.">Next hop réellement utilisé</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role" data-v="VÉRIF.">Table complète</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 10.1.1.0 255.255.255.0 192.0.2.9</td><td class="role">Statique /24 de l’exemple</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> maximum-paths 2</td><td class="role">Nombre de chemins ECMP (OSPF)</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> distance 115</td><td class="role">Modifie l’AD d’OSPF</td></tr></tbody></table>
@@ -1766,9 +1749,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 192.168.2.0 255.255.255.0 g0/0/1 10.0.12.2</td><td class="role">Entièrement spécifiée</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 192.168.2.10 255.255.255.255 10.0.12.2</td><td class="role">Route d’hôte /32</td></tr>
 <tr><td class="c"><span class="p">R2(config)#</span> ip route 192.168.1.0 255.255.255.0 10.0.12.1</td><td class="role">Route de retour</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role">Routes S installées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping 192.168.2.10 source 192.168.1.1</td><td class="role">Test aller et retour</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> traceroute 192.168.2.10</td><td class="role">Chemin suivi</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role" data-v="VÉRIF.">Routes S installées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping 192.168.2.10 source 192.168.1.1</td><td class="role" data-v="VÉRIF.">Test aller et retour</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> traceroute 192.168.2.10</td><td class="role" data-v="VÉRIF.">Chemin suivi</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Ping en échec malgré une route aller correcte : vérifier la route retour.</li>
 <li>Next hop injoignable : la route reste configurée, mais hors de la table.</li>
@@ -1835,9 +1818,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route 2001:db8:2::/64 g0/0/1 fe80::2</td><td class="role">Next hop link-local</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route 2001:db8:2::10/128 2001:db8:12::2</td><td class="role">Route d’hôte</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:12::2</td><td class="role">Route par défaut</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route static</td><td class="role">Routes S installées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 neighbors</td><td class="role">Résolution NDP du next hop</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping 2001:db8:2::10</td><td class="role">Test de bout en bout</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 route static</td><td class="role" data-v="VÉRIF.">Routes S installées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ipv6 neighbors</td><td class="role" data-v="VÉRIF.">Résolution NDP du next hop</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping 2001:db8:2::10</td><td class="role" data-v="VÉRIF.">Test de bout en bout</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ipv6 route 2001:db8:2::/64 fe80::2</code> sans interface est refusé.</li>
 <li>Sans <code>ipv6 unicast-routing</code>, le routeur ne relaie aucun paquet IPv6, routes statiques comprises.</li>
@@ -1897,9 +1880,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 0.0.0.0 0.0.0.0 198.51.100.1 5</td><td class="role">Flottante, AD 5</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:f1::1</td><td class="role">Défaut IPv6 principale</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ipv6 route ::/0 2001:db8:f2::1 5</td><td class="role">Flottante IPv6, AD 5</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role">Route active seulement</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show running-config | include ip route</td><td class="role">Toutes les statiques configurées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 0.0.0.0</td><td class="role">Détail de la route par défaut</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role" data-v="VÉRIF.">Route active seulement</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show running-config | include ip route</td><td class="role" data-v="VÉRIF.">Toutes les statiques configurées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route 0.0.0.0</td><td class="role" data-v="VÉRIF.">Détail de la route par défaut</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>La flottante n’apparaît pas dans <code>show ip route</code> tant que la principale est active : la vérifier dans la running-config.</li>
 <li>Pour secourir une route OSPF (AD 110), une flottante en AD 5 ne convient pas : elle prendrait la place de la route OSPF.</li>
@@ -1952,12 +1935,12 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">22<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">État, Dead time, rôle DR/BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/1</td><td class="role">Aire, timers, type de réseau</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf database</td><td class="role">Contenu de la LSDB</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">État, Dead time, rôle DR/BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/1</td><td class="role" data-v="VÉRIF.">Aire, timers, type de réseau</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf database</td><td class="role" data-v="VÉRIF.">Contenu de la LSDB</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf hello-interval 5</td><td class="role">Hello à 5 s (Dead suit à 20 s)</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf dead-interval 20</td><td class="role">Dead interval explicite</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf adj</td><td class="role">Suivi des transitions d’état</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf adj</td><td class="role" data-v="VÉRIF.">Suivi des transitions d’état</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Voisin bloqué en ExStart ou Exchange : MTU différente aux deux extrémités.</li>
 <li>2-Way entre deux DROther : situation normale, pas une panne.</li>
@@ -2030,9 +2013,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-router)#</span> network 10.0.12.0 0.0.0.3 area 0</td><td class="role">Active OSPF sur g0/0/1 ; idem pour le LAN (0.0.0.255)</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> passive-interface g0/0/2</td><td class="role">Supprime les Hello vers le LAN</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> default-information originate</td><td class="role">Propage la route par défaut existante</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">Voisins, états, DR/BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip protocols</td><td class="role">RID, réseaux, passives</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role">Routes O et O*E2</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">Voisins, états, DR/BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip protocols</td><td class="role" data-v="VÉRIF.">RID, réseaux, passives</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role" data-v="VÉRIF.">Routes O et O*E2</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Process ID différents : adjacence formée. Area ID, Hello/Dead ou masque (réseau broadcast) différents : échec.</li>
 <li>Un <code>router-id</code> saisi sur un processus actif n’est appliqué qu’après <code>clear ip ospf process</code>.</li>
@@ -2101,9 +2084,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R4(config-if)#</span> ip ospf priority 0</td><td class="role">Exclut de l’élection</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip ospf network point-to-point</td><td class="role">Supprime l’élection sur le lien</td></tr>
 <tr><td class="c"><span class="p">R1#</span> clear ip ospf process</td><td class="role">Relance l’élection</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">FULL/DR, FULL/BDR, 2WAY/DROTHER</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/0</td><td class="role">Type réseau, priorité, DR, BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface brief</td><td class="role">État par interface (DR, P2P…)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">FULL/DR, FULL/BDR, 2WAY/DROTHER</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface g0/0/0</td><td class="role" data-v="VÉRIF.">Type réseau, priorité, DR, BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf interface brief</td><td class="role" data-v="VÉRIF.">État par interface (DR, P2P…)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Augmenter la priorité ne suffit pas : l’élection n’est pas préemptive.</li>
 <li>Priorité 0 n’empêche pas les adjacences : le routeur reste DROther, en Full avec DR et BDR.</li>
@@ -2166,8 +2149,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip address 1.1.1.1 255.255.255.255</td><td class="role">Adresse candidate au RID</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> router-id 1.1.1.1</td><td class="role">RID manuel, prioritaire</td></tr>
 <tr><td class="c"><span class="p">R1#</span> clear ip ospf process</td><td class="role">Applique un nouveau RID</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf</td><td class="role">RID et paramètres du processus</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf hello</td><td class="role">Paramètres Hello incompatibles</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf</td><td class="role" data-v="VÉRIF.">RID et paramètres du processus</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> debug ip ospf hello</td><td class="role" data-v="VÉRIF.">Paramètres Hello incompatibles</td></tr>
 <tr><td class="c"><span class="p">R1#</span> undebug all</td><td class="role">Arrête tous les debug</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Le RID n’a pas besoin d’être joignable ni annoncé : c’est un identifiant.</li>
@@ -2240,9 +2223,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> standby 10 ip 192.168.10.1</td><td class="role">IP virtuelle du groupe 10</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> standby 10 priority 110</td><td class="role">Priorité (100 par défaut)</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> standby 10 preempt</td><td class="role">Reprend le rôle actif</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show standby brief</td><td class="role">Rôle, priorité, IP virtuelle</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show standby</td><td class="role">MAC virtuelle, timers</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show vrrp brief</td><td class="role">État des groupes VRRP</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show standby brief</td><td class="role" data-v="VÉRIF.">Rôle, priorité, IP virtuelle</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show standby</td><td class="role" data-v="VÉRIF.">MAC virtuelle, timers</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show vrrp brief</td><td class="role" data-v="VÉRIF.">État des groupes VRRP</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>HSRP sans <code>preempt</code> : le routeur le plus prioritaire, de retour après une panne, reste standby.</li>
 <li>Les hôtes pointent vers l’IP virtuelle, jamais vers l’adresse réelle d’un routeur.</li>
@@ -2317,8 +2300,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat pool PUB 203.0.113.17 203.0.113.30 netmask 255.255.255.240</td><td class="role">Pool d’adresses publiques</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat inside source list 1 pool PUB</td><td class="role">NAT dynamique</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip nat inside source list 1 interface g0/0/0 overload</td><td class="role">PAT sur l’interface</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat translations</td><td class="role">Table des traductions</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat statistics</td><td class="role">Compteurs, interfaces in/out</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat translations</td><td class="role" data-v="VÉRIF.">Table des traductions</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip nat statistics</td><td class="role" data-v="VÉRIF.">Compteurs, interfaces in/out</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ip nat inside</code> et <code>ip nat outside</code> inversés : aucune traduction.</li>
 <li>ACL qui ne couvre pas le LAN : le trafic sort sans traduction et les réponses ne reviennent pas.</li>
@@ -2376,10 +2359,10 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> ip name-server 192.0.2.53</td><td class="role">Serveur DNS du routeur</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ntp server 192.0.2.123</td><td class="role">Client NTP</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ntp master 3</td><td class="role">Source NTP locale, stratum 3</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role">Ligne « Helper address is »</td></tr>
-<tr class="show"><td class="c"><span class="p">R2#</span> show dhcp lease</td><td class="role">Bail obtenu par l’interface</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ntp status</td><td class="role">Synchronisé ou non, stratum</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ntp associations</td><td class="role">Serveurs NTP joints</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role" data-v="VÉRIF.">Ligne « Helper address is »</td></tr>
+<tr class="show"><td class="c"><span class="p">R2#</span> show dhcp lease</td><td class="role" data-v="VÉRIF.">Bail obtenu par l’interface</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ntp status</td><td class="role" data-v="VÉRIF.">Synchronisé ou non, stratum</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ntp associations</td><td class="role" data-v="VÉRIF.">Serveurs NTP joints</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ip helper-address</code> se place sur l’interface qui reçoit les broadcasts des clients, pas sur celle tournée vers le serveur.</li>
 <li>Stratum élevé = source moins fiable ; stratum 16 = non synchronisé.</li>
@@ -2449,8 +2432,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> logging trap warnings</td><td class="role">Niveaux 0 à 4 vers le serveur</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> service timestamps log datetime msec</td><td class="role">Horodatage précis des logs</td></tr>
 <tr><td class="c"><span class="p">R1#</span> copy running-config tftp:</td><td class="role">Sauvegarde vers TFTP</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show logging</td><td class="role">Niveaux actifs et messages</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show snmp</td><td class="role">Compteurs SNMP</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show logging</td><td class="role" data-v="VÉRIF.">Niveaux actifs et messages</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show snmp</td><td class="role" data-v="VÉRIF.">Compteurs SNMP</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>logging trap warnings</code> (niveau 4) envoie les niveaux 0 à 4, pas le seul niveau 4.</li>
 <li>Le niveau le plus grave porte le plus petit numéro : 0 = emergency, 7 = debugging.</li>
@@ -2513,7 +2496,7 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-pmap-c)#</span> priority percent 20</td><td class="role">LLQ : file prioritaire, 20 %</td></tr>
 <tr><td class="c"><span class="p">R1(config-pmap-c)#</span> bandwidth percent 30</td><td class="role">CBWFQ, sous une autre classe</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> service-policy output WAN-OUT</td><td class="role">Applique en sortie</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show policy-map interface g0/0/0</td><td class="role">Compteurs par classe</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show policy-map interface g0/0/0</td><td class="role" data-v="VÉRIF.">Compteurs par classe</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Policing rejette, shaping retarde. Le shaping ne s’applique qu’en sortie.</li>
 <li>La CoS vit dans l’étiquette 802.1Q et disparaît au routage ; le DSCP voyage dans l’en-tête IP.</li>
@@ -2576,8 +2559,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> security passwords min-length 10</td><td class="role">Longueur minimale imposée</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> login block-for 120 attempts 3 within 60</td><td class="role">Blocage 120 s après 3 échecs en 60 s</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> login on-failure log</td><td class="role">Journalise les échecs</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show login</td><td class="role">État du blocage</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show login failures</td><td class="role">Tentatives échouées</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show login</td><td class="role" data-v="VÉRIF.">État du blocage</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show login failures</td><td class="role" data-v="VÉRIF.">Tentatives échouées</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Mot de passe et code PIN : un seul facteur (deux éléments que l’on sait).</li>
 <li>Une vulnérabilité peut exister sans exploit connu ; l’exploit, lui, suppose une vulnérabilité.</li>
@@ -2652,8 +2635,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config)#</span> enable secret Ens3cret-Lab</td><td class="role">Mot de passe enable haché</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> login local</td><td class="role">VTY : comptes locaux</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> transport input ssh</td><td class="role">VTY : SSH seul</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ssh</td><td class="role">Version, délais, état</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ssh</td><td class="role">Sessions SSH ouvertes</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ssh</td><td class="role" data-v="VÉRIF.">Version, délais, état</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ssh</td><td class="role" data-v="VÉRIF.">Sessions SSH ouvertes</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>crypto key generate rsa</code> échoue tant que le nom d’hôte est Router ou que le nom de domaine manque.</li>
 <li><code>login</code> utilise le mot de passe de ligne ; <code>login local</code> utilise les comptes <code>username</code>.</li>
@@ -2733,9 +2716,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-radius-server)#</span> address ipv4 10.0.50.20 auth-port 1812 acct-port 1813</td><td class="role">Adresse et ports</td></tr>
 <tr><td class="c"><span class="p">R1(config-radius-server)#</span> key Rad1us-Lab</td><td class="role">Secret partagé</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> aaa authentication login default group radius local</td><td class="role">RADIUS, puis comptes locaux</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show aaa servers</td><td class="role">État et compteurs des serveurs</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show crypto isakmp sa</td><td class="role">Phase 1 IKE</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show crypto ipsec sa</td><td class="role">Tunnels, paquets chiffrés</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show aaa servers</td><td class="role" data-v="VÉRIF.">État et compteurs des serveurs</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show crypto isakmp sa</td><td class="role" data-v="VÉRIF.">Phase 1 IKE</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show crypto ipsec sa</td><td class="role" data-v="VÉRIF.">Tunnels, paquets chiffrés</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>RADIUS ne chiffre que le mot de passe ; TACACS+ chiffre tout le corps du paquet.</li>
 <li><code>local</code> en fin de liste ne sert que si le serveur ne répond pas, pas si l’utilisateur est refusé.</li>
@@ -2819,8 +2802,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip access-group FILTRE-WEB in</td><td class="role">Applique l’ACL en entrée de g0/0/0</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> access-list 10 permit host 192.168.10.5</td><td class="role">ACL standard : poste d’administration</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> access-class 10 in</td><td class="role">VTY réservées au poste .5</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show access-lists</td><td class="role">Lignes et compteurs</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/0</td><td class="role">ACL in / out actives</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show access-lists</td><td class="role" data-v="VÉRIF.">Lignes et compteurs</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/0</td><td class="role" data-v="VÉRIF.">ACL in / out actives</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un <code>deny ip any any</code> en séquence 10 rend inutiles tous les <code>permit</code> suivants.</li>
 <li>Sans <code>permit ip any any</code> final, tout est bloqué, Hello OSPF compris.</li>
@@ -2895,8 +2878,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">SW1(config)#</span> ip dhcp snooping vlan 10</td><td class="role">Snooping sur le VLAN 10 (avec ip dhcp snooping)</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> ip dhcp snooping trust</td><td class="role">Port vers le vrai serveur</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> ip arp inspection vlan 10</td><td class="role">DAI sur le VLAN 10</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show port-security interface g0/5</td><td class="role">Mode, MAC, violations</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show ip dhcp snooping binding</td><td class="role">Table de liaisons</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show port-security interface g0/5</td><td class="role" data-v="VÉRIF.">Mode, MAC, violations</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show ip dhcp snooping binding</td><td class="role" data-v="VÉRIF.">Table de liaisons</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Port security sur un port en dynamic auto : commande refusée ; le port doit être access ou trunk.</li>
 <li>Mode protect : ni journal ni compteur, les violations passent inaperçues.</li>
@@ -2954,8 +2937,8 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> security wpa akm psk</td><td class="role">Authentification par PSK</td></tr>
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> security wpa psk set-key ascii 0 Cle-WPA2-Lab</td><td class="role">Clé partagée</td></tr>
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> no shutdown</td><td class="role">Active le WLAN</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show wlan summary</td><td class="role">WLAN, SSID, état</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role">Clients associés</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show wlan summary</td><td class="role" data-v="VÉRIF.">WLAN, SSID, état</td></tr>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role" data-v="VÉRIF.">Clients associés</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>TKIP au lieu d’AES : chiffrement obsolète, et le 802.11n limite alors le débit à 54 Mbit/s.</li>
 <li>Une PSK de moins de 8 caractères est refusée.</li>
@@ -3040,9 +3023,9 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> netconf-yang</td><td class="role">Active NETCONF (TCP 830)</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip http secure-server</td><td class="role">Serveur HTTPS, prérequis RESTCONF</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> restconf</td><td class="role">Active RESTCONF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show netconf-yang sessions</td><td class="role">Sessions NETCONF ouvertes</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show platform software yang-management process</td><td class="role">Processus du modèle YANG</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show archive config differences</td><td class="role">Écart running / startup</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show netconf-yang sessions</td><td class="role" data-v="VÉRIF.">Sessions NETCONF ouvertes</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show platform software yang-management process</td><td class="role" data-v="VÉRIF.">Processus du modèle YANG</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show archive config differences</td><td class="role" data-v="VÉRIF.">Écart running / startup</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Une configuration rédigée par une IA générative se relit et se teste : elle peut être plausible et fausse.</li>
 <li>Avec un contrôleur comme Catalyst Center, les équipements gardent leurs protocoles de routage ; le contrôleur centralise configuration, politique et supervision.</li>
@@ -3118,12 +3101,12 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">38<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">Plan de contrôle : voisins</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef</td><td class="role">Plan de données : table FIB</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show adjacency</td><td class="role">Plan de données : réécriture L2</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">Plan de contrôle : voisins</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef</td><td class="role" data-v="VÉRIF.">Plan de données : table FIB</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show adjacency</td><td class="role" data-v="VÉRIF.">Plan de données : réécriture L2</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> netconf-yang</td><td class="role">Southbound : NETCONF</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> restconf</td><td class="role">Southbound : RESTCONF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show interfaces tunnel 0</td><td class="role">Interface d’overlay (GRE)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show interfaces tunnel 0</td><td class="role" data-v="VÉRIF.">Interface d’overlay (GRE)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Northbound : vers les applications. Southbound : vers les équipements.</li>
 <li>L’underlay n’est pas seulement le câblage : il comprend le routage IP entre les nœuds.</li>
@@ -3183,7 +3166,7 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
 <tr><td class="c"><span class="p">$</span> curl -X DELETE …</td><td class="role">Delete : supprime</td></tr>
 <tr><td class="c"><span class="p">$</span> curl -u admin:Lab-Pass …</td><td class="role">Authentification Basic</td></tr>
 <tr><td class="c"><span class="p">$</span> curl -H "Accept: application/yang-data+json" …</td><td class="role">Format de réponse attendu</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> python3 -m json.tool reponse.json</td><td class="role">Valide et indente un JSON</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">$</span> python3 -m json.tool reponse.json</td><td class="role" data-v="VÉRIF.">Valide et indente un JSON</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>PUT remplace toute la ressource ; PATCH ne modifie que les champs fournis.</li>
 <li>401 : authentification absente ou invalide. 403 : identité reconnue, accès refusé.</li>
@@ -3240,11 +3223,11 @@ table.toc td.pg { text-align: right; width: 10mm; font-family: var(--f-title); f
     <span class="num">40<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">$</span> ansible-inventory -i hosts.yml --list</td><td class="role">Affiche l’inventaire</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> ansible-playbook -i hosts.yml ntp.yml --check</td><td class="role">Simulation, sans changement</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">$</span> ansible-inventory -i hosts.yml --list</td><td class="role" data-v="VÉRIF.">Affiche l’inventaire</td></tr>
+<tr class="show"><td class="c"><span class="p">$</span> ansible-playbook -i hosts.yml ntp.yml --check</td><td class="role" data-v="VÉRIF.">Simulation, sans changement</td></tr>
 <tr><td class="c"><span class="p">$</span> ansible-playbook -i hosts.yml ntp.yml</td><td class="role">Exécute le playbook</td></tr>
 <tr><td class="c"><span class="p">$</span> terraform init</td><td class="role">Télécharge les providers</td></tr>
-<tr class="show"><td class="c"><span class="p">$</span> terraform plan</td><td class="role">Aperçu des changements</td></tr>
+<tr class="show"><td class="c"><span class="p">$</span> terraform plan</td><td class="role" data-v="VÉRIF.">Aperçu des changements</td></tr>
 <tr><td class="c"><span class="p">$</span> terraform apply</td><td class="role">Applique l’état voulu</td></tr>
 <tr><td class="c"><span class="p">$</span> terraform destroy</td><td class="role">Supprime les ressources gérées</td></tr></tbody></table>
   </section>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -379,9 +379,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <span class="num">18<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.1.70</td><td class="role">Entrée retenue pour cette adresse</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef 10.1.1.70</td><td class="role">Next hop réellement utilisé</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role">Table complète</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip route 10.1.1.70</td><td class="role" data-v="VÉRIF.">Entrée retenue pour cette adresse</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef 10.1.1.70</td><td class="role" data-v="VÉRIF.">Next hop réellement utilisé</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route</td><td class="role" data-v="VÉRIF.">Table complète</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 10.1.1.0 255.255.255.0 192.0.2.9</td><td class="role">Statique /24 de l’exemple</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> maximum-paths 2</td><td class="role">Nombre de chemins ECMP (OSPF)</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> distance 115</td><td class="role">Modifie l’AD d’OSPF</td></tr></tbody></table>

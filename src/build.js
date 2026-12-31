@@ -1,31 +1,34 @@
 // Génère HTML autonome + PDF vectoriel pour chaque fiche.
-// Usage : node src/build.js [05 23 34 ...]
+// Usage : node src/build.js [--lang en] [05 23 34 ...]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { render } = require('./template');
 
 const ROOT = path.join(__dirname, '..');
-const HTML_DIR = path.join(ROOT, 'dist', 'html');
-const PDF_DIR = path.join(ROOT, 'dist', 'pdf');
+const ARGS = process.argv.slice(2);
+const LANG = ARGS.includes('--lang') ? ARGS[ARGS.indexOf('--lang') + 1] : 'fr';
+const IDS = ARGS.filter((a, i) => a !== '--lang' && ARGS[i - 1] !== '--lang');
+const SRC = path.join(__dirname, LANG === 'en' ? 'fiches-en' : 'fiches');
+const OUTD = LANG === 'en' ? path.join(ROOT, 'dist', 'en') : path.join(ROOT, 'dist');
+const HTML_DIR = path.join(OUTD, 'html');
+const PDF_DIR = path.join(OUTD, 'pdf');
 const PNG_DIR = process.env.PNG_DIR; // aperçus facultatifs
 
 (async () => {
   fs.mkdirSync(HTML_DIR, { recursive: true });
   fs.mkdirSync(PDF_DIR, { recursive: true });
-  const ids = process.argv.slice(2).length
-    ? process.argv.slice(2)
-    : fs.readdirSync(path.join(__dirname, 'fiches')).map((f) => f.replace('.js', ''));
+  const ids = IDS.length ? IDS : fs.readdirSync(SRC).filter((f) => !f.startsWith('_')).map((f) => f.replace('.js', ''));
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 560, height: 794 } });
   let failed = false;
 
   for (const id of ids.sort()) {
-    const f = require(path.join(__dirname, 'fiches', id + '.js'));
+    const f = require(path.join(SRC, id + '.js'));
     const name = `fiche-${String(f.num).padStart(2, '0')}`;
     const htmlPath = path.join(HTML_DIR, name + '.html');
-    fs.writeFileSync(htmlPath, render(f));
+    fs.writeFileSync(htmlPath, render(f, LANG));
 
     await page.goto('file://' + htmlPath, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);

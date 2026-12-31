@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -402,8 +402,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW1(config)#</span> ip dhcp snooping vlan 10</td><td class="role">Snooping sur le VLAN 10 (avec ip dhcp snooping)</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> ip dhcp snooping trust</td><td class="role">Port vers le vrai serveur</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> ip arp inspection vlan 10</td><td class="role">DAI sur le VLAN 10</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show port-security interface g0/5</td><td class="role">Mode, MAC, violations</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show ip dhcp snooping binding</td><td class="role">Table de liaisons</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show port-security interface g0/5</td><td class="role" data-v="VÉRIF.">Mode, MAC, violations</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show ip dhcp snooping binding</td><td class="role" data-v="VÉRIF.">Table de liaisons</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Port security sur un port en dynamic auto : commande refusée ; le port doit être access ou trunk.</li>
 <li>Mode protect : ni journal ni compteur, les violations passent inaperçues.</li>

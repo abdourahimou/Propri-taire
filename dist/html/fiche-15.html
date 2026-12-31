@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -398,8 +398,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW1(config-if)#</span> spanning-tree guard root</td><td class="role">Root Guard</td></tr>
 <tr><td class="c"><span class="p">SW2(config-if)#</span> spanning-tree guard loop</td><td class="role">Loop Guard</td></tr>
 <tr><td class="c"><span class="p">SW2(config)#</span> errdisable recovery cause bpduguard</td><td class="role">Réactivation automatique</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show interfaces status err-disabled</td><td class="role">Ports en err-disabled</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show spanning-tree interface g0/10 detail</td><td class="role">PortFast, BPDU Guard, BPDU</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show interfaces status err-disabled</td><td class="role" data-v="VÉRIF.">Ports en err-disabled</td></tr>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show spanning-tree interface g0/10 detail</td><td class="role" data-v="VÉRIF.">PortFast, BPDU Guard, BPDU</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>PortFast ne désactive pas STP : il supprime seulement l’attente avant forwarding.</li>
 <li>Root Guard bloque tant que des BPDU supérieurs arrivent ; BPDU Guard coupe le port au premier BPDU.</li>

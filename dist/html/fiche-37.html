@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -412,9 +412,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">R1(config)#</span> netconf-yang</td><td class="role">Active NETCONF (TCP 830)</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip http secure-server</td><td class="role">Serveur HTTPS, prérequis RESTCONF</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> restconf</td><td class="role">Active RESTCONF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show netconf-yang sessions</td><td class="role">Sessions NETCONF ouvertes</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show platform software yang-management process</td><td class="role">Processus du modèle YANG</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show archive config differences</td><td class="role">Écart running / startup</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show netconf-yang sessions</td><td class="role" data-v="VÉRIF.">Sessions NETCONF ouvertes</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show platform software yang-management process</td><td class="role" data-v="VÉRIF.">Processus du modèle YANG</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show archive config differences</td><td class="role" data-v="VÉRIF.">Écart running / startup</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Une configuration rédigée par une IA générative se relit et se teste : elle peut être plausible et fausse.</li>
 <li>Avec un contrôleur comme Catalyst Center, les équipements gardent leurs protocoles de routage ; le contrôleur centralise configuration, politique et supervision.</li>

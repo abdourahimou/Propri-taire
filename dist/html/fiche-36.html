@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -385,8 +385,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> security wpa akm psk</td><td class="role">Authentification par PSK</td></tr>
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> security wpa psk set-key ascii 0 Cle-WPA2-Lab</td><td class="role">Clé partagée</td></tr>
 <tr><td class="c"><span class="p">WLC(config-wlan)#</span> no shutdown</td><td class="role">Active le WLAN</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show wlan summary</td><td class="role">WLAN, SSID, état</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role">Clients associés</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show wlan summary</td><td class="role" data-v="VÉRIF.">WLAN, SSID, état</td></tr>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show wireless client summary</td><td class="role" data-v="VÉRIF.">Clients associés</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>TKIP au lieu d’AES : chiffrement obsolète, et le 802.11n limite alors le débit à 54 Mbit/s.</li>
 <li>Une PSK de moins de 8 caractères est refusée.</li>

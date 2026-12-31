@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -389,9 +389,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td class="c"><span class="p">SW1(config-if)#</span> speed 100</td><td class="role">Force la vitesse</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> duplex full</td><td class="role">Force le duplex</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> speed auto</td><td class="role">Rétablit l’autonégociation (idem <code>duplex auto</code>)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1</td><td class="role">CRC, runts, collisions</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces status</td><td class="role">Vitesse et duplex (a- = négocié)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces counters errors</td><td class="role">Erreurs par port</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces g0/1</td><td class="role" data-v="VÉRIF.">CRC, runts, collisions</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces status</td><td class="role" data-v="VÉRIF.">Vitesse et duplex (a- = négocié)</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show interfaces counters errors</td><td class="role" data-v="VÉRIF.">Erreurs par port</td></tr>
 <tr><td class="c"><span class="p">SW1#</span> clear counters g0/1</td><td class="role">Remet les compteurs à zéro</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un duplex mismatch laisse l’interface up/up : seuls les compteurs (late collisions, CRC) le révèlent.</li>

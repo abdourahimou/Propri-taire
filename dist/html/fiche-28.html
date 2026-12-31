@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -385,10 +385,10 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> ip name-server 192.0.2.53</td><td class="role">Serveur DNS du routeur</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ntp server 192.0.2.123</td><td class="role">Client NTP</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ntp master 3</td><td class="role">Source NTP locale, stratum 3</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role">Ligne « Helper address is »</td></tr>
-<tr class="show"><td class="c"><span class="p">R2#</span> show dhcp lease</td><td class="role">Bail obtenu par l’interface</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ntp status</td><td class="role">Synchronisé ou non, stratum</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ntp associations</td><td class="role">Serveurs NTP joints</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/1</td><td class="role" data-v="VÉRIF.">Ligne « Helper address is »</td></tr>
+<tr class="show"><td class="c"><span class="p">R2#</span> show dhcp lease</td><td class="role" data-v="VÉRIF.">Bail obtenu par l’interface</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ntp status</td><td class="role" data-v="VÉRIF.">Synchronisé ou non, stratum</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ntp associations</td><td class="role" data-v="VÉRIF.">Serveurs NTP joints</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>ip helper-address</code> se place sur l’interface qui reçoit les broadcasts des clients, pas sur celle tournée vers le serveur.</li>
 <li>Stratum élevé = source moins fiable ; stratum 16 = non synchronisé.</li>

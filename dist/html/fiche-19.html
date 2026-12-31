@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -400,9 +400,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 192.168.2.0 255.255.255.0 g0/0/1 10.0.12.2</td><td class="role">Entièrement spécifiée</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> ip route 192.168.2.10 255.255.255.255 10.0.12.2</td><td class="role">Route d’hôte /32</td></tr>
 <tr><td class="c"><span class="p">R2(config)#</span> ip route 192.168.1.0 255.255.255.0 10.0.12.1</td><td class="role">Route de retour</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role">Routes S installées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping 192.168.2.10 source 192.168.1.1</td><td class="role">Test aller et retour</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> traceroute 192.168.2.10</td><td class="role">Chemin suivi</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route static</td><td class="role" data-v="VÉRIF.">Routes S installées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping 192.168.2.10 source 192.168.1.1</td><td class="role" data-v="VÉRIF.">Test aller et retour</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> traceroute 192.168.2.10</td><td class="role" data-v="VÉRIF.">Chemin suivi</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Ping en échec malgré une route aller correcte : vérifier la route retour.</li>
 <li>Next hop injoignable : la route reste configurée, mais hors de la table.</li>

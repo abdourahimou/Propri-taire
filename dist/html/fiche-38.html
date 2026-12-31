@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -403,12 +403,12 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
     <span class="num">38<small>/40</small></span>
   </header>
   <section class="cmd" style="margin-top:2.4mm"><h2><span class="n">02</span>Commandes clés</h2>
-    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">Plan de contrôle : voisins</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef</td><td class="role">Plan de données : table FIB</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show adjacency</td><td class="role">Plan de données : réécriture L2</td></tr>
+    <table class="cmd"><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">Plan de contrôle : voisins</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip cef</td><td class="role" data-v="VÉRIF.">Plan de données : table FIB</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show adjacency</td><td class="role" data-v="VÉRIF.">Plan de données : réécriture L2</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> netconf-yang</td><td class="role">Southbound : NETCONF</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> restconf</td><td class="role">Southbound : RESTCONF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show interfaces tunnel 0</td><td class="role">Interface d’overlay (GRE)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show interfaces tunnel 0</td><td class="role" data-v="VÉRIF.">Interface d’overlay (GRE)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Northbound : vers les applications. Southbound : vers les équipements.</li>
 <li>L’underlay n’est pas seulement le câblage : il comprend le routage IP entre les nœuds.</li>

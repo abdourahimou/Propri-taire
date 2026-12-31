@@ -63,6 +63,15 @@ node src/pack.js           # pages liminaires + assemblage du pack
 
 Le script signale tout débordement de page. Prérequis : Node.js, Playwright avec Chromium, `pdfunite` (poppler), accès à Google Fonts.
 
+### Version anglaise
+
+```
+node src/build.js --lang en         # dist/en/pdf/fiche-NN.pdf
+node src/pack.js --lang en          # dist/en/CCNA-200-301-Revision-sheets.pdf (ajouter --a4 pour l'A4)
+```
+
+Les fiches anglaises (`src/fiches-en/`) réutilisent les schémas français et n'en traduisent que les libellés (`src/fiches-en/_tr.js` échoue si un libellé n'est pas trouvé).
+
 ### Bonus et diffusion
 
 ```

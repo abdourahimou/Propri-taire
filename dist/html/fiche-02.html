@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -435,9 +435,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-vrf)#</span> address-family ipv4</td><td class="role">Active IPv4 dans la VRF</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> vrf forwarding CLIENT-A</td><td class="role">Rattache l’interface à la VRF</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip address 10.0.0.1 255.255.255.0</td><td class="role">Adresse (à ressaisir)</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show vrf</td><td class="role">VRF et interfaces associées</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route vrf CLIENT-A</td><td class="role">Table de routage de la VRF</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> ping vrf CLIENT-A 10.0.0.2</td><td class="role">Test dans le contexte VRF</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show vrf</td><td class="role" data-v="VÉRIF.">VRF et interfaces associées</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route vrf CLIENT-A</td><td class="role" data-v="VÉRIF.">Table de routage de la VRF</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> ping vrf CLIENT-A 10.0.0.2</td><td class="role" data-v="VÉRIF.">Test dans le contexte VRF</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>vrf forwarding</code> efface l’adresse IP déjà configurée sur l’interface : il faut la ressaisir.</li>
 <li>Spine-leaf : aucun lien leaf–leaf ni spine–spine. Un schéma qui en contient n’est pas un spine-leaf.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -411,8 +411,8 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-if)#</span> ip access-group FILTRE-WEB in</td><td class="role">Applique l’ACL en entrée de g0/0/0</td></tr>
 <tr><td class="c"><span class="p">R1(config)#</span> access-list 10 permit host 192.168.10.5</td><td class="role">ACL standard : poste d’administration</td></tr>
 <tr><td class="c"><span class="p">R1(config-line)#</span> access-class 10 in</td><td class="role">VTY réservées au poste .5</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show access-lists</td><td class="role">Lignes et compteurs</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/0</td><td class="role">ACL in / out actives</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show access-lists</td><td class="role" data-v="VÉRIF.">Lignes et compteurs</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip interface g0/0/0</td><td class="role" data-v="VÉRIF.">ACL in / out actives</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Un <code>deny ip any any</code> en séquence 10 rend inutiles tous les <code>permit</code> suivants.</li>
 <li>Sans <code>permit ip any any</code> final, tout est bloqué, Hello OSPF compris.</li>

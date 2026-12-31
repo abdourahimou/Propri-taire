@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -393,10 +393,10 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW1(config-if)#</span> no cdp enable</td><td class="role">Désactive CDP sur un port</td></tr>
 <tr><td class="c"><span class="p">SW1(config)#</span> lldp run</td><td class="role">Active LLDP globalement</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if)#</span> lldp transmit</td><td class="role">Émission LLDP (et lldp receive)</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role">Voisins, ports, plateforme</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors detail</td><td class="role">IP et version du voisin</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show lldp neighbors</td><td class="role">Voisins LLDP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp</td><td class="role">Timers 60 et 180 s, version</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors</td><td class="role" data-v="VÉRIF.">Voisins, ports, plateforme</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp neighbors detail</td><td class="role" data-v="VÉRIF.">IP et version du voisin</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show lldp neighbors</td><td class="role" data-v="VÉRIF.">Voisins LLDP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show cdp</td><td class="role" data-v="VÉRIF.">Timers 60 et 180 s, version</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li><code>show cdp neighbors</code> n’affiche pas l’adresse IP : il faut <code>detail</code> ou <code>show cdp entry</code>.</li>
 <li>Local Intrfce désigne l’interface du switch local ; Port ID celle du voisin.</li>

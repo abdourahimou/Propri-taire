@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -390,7 +390,7 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-pmap-c)#</span> priority percent 20</td><td class="role">LLQ : file prioritaire, 20 %</td></tr>
 <tr><td class="c"><span class="p">R1(config-pmap-c)#</span> bandwidth percent 30</td><td class="role">CBWFQ, sous une autre classe</td></tr>
 <tr><td class="c"><span class="p">R1(config-if)#</span> service-policy output WAN-OUT</td><td class="role">Applique en sortie</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show policy-map interface g0/0/0</td><td class="role">Compteurs par classe</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show policy-map interface g0/0/0</td><td class="role" data-v="VÉRIF.">Compteurs par classe</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Policing rejette, shaping retarde. Le shaping ne s’applique qu’en sortie.</li>
 <li>La CoS vit dans l’étiquette 802.1Q et disparaît au routage ; le DSCP voyage dans l’en-tête IP.</li>

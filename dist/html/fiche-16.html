@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -393,9 +393,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">SW2(config-if)#</span> switchport access vlan 100</td><td class="role">VLAN de gestion des AP</td></tr>
 <tr><td class="c"><span class="p">SW2(config-if)#</span> switchport mode trunk</td><td class="role">Port d’un AP FlexConnect</td></tr>
 <tr><td class="c"><span class="p">SW1(config-if-range)#</span> channel-group 1 mode on</td><td class="role">LAG vers le WLC AireOS</td></tr>
-<tr class="show"><td class="c"><span class="p">SW2#</span> show power inline</td><td class="role">Alimentation PoE des AP</td></tr>
-<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role">État du LAG</td></tr>
-<tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role">AP joints au WLC (C9800)</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">SW2#</span> show power inline</td><td class="role" data-v="VÉRIF.">Alimentation PoE des AP</td></tr>
+<tr class="show"><td class="c"><span class="p">SW1#</span> show etherchannel summary</td><td class="role" data-v="VÉRIF.">État du LAG</td></tr>
+<tr class="show"><td class="c"><span class="p">WLC#</span> show ap summary</td><td class="role" data-v="VÉRIF.">AP joints au WLC (C9800)</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>AP en mode local : un port access suffit ; le WLC associe chaque SSID à son VLAN.</li>
 <li>LAG d’un WLC AireOS : EtherChannel en <code>on</code> ; LACP et PAgP ne sont pas pris en charge.</li>

@@ -233,7 +233,7 @@ table.cmd td.c .p { color: var(--ink-2); }
 table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
 table.cmd tr.show td.c { font-weight: 600; }
 table.cmd tr.show td.role::before {
-  content: "VÉRIF. ";
+  content: attr(data-v) " ";
   font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
   letter-spacing: 0.04em; color: var(--ok);
 }
@@ -400,9 +400,9 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 <tr><td class="c"><span class="p">R1(config-router)#</span> network 10.0.12.0 0.0.0.3 area 0</td><td class="role">Active OSPF sur g0/0/1 ; idem pour le LAN (0.0.0.255)</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> passive-interface g0/0/2</td><td class="role">Supprime les Hello vers le LAN</td></tr>
 <tr><td class="c"><span class="p">R1(config-router)#</span> default-information originate</td><td class="role">Propage la route par défaut existante</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role">Voisins, états, DR/BDR</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip protocols</td><td class="role">RID, réseaux, passives</td></tr>
-<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role">Routes O et O*E2</td></tr></tbody></table>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip ospf neighbor</td><td class="role" data-v="VÉRIF.">Voisins, états, DR/BDR</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip protocols</td><td class="role" data-v="VÉRIF.">RID, réseaux, passives</td></tr>
+<tr class="show"><td class="c"><span class="p">R1#</span> show ip route ospf</td><td class="role" data-v="VÉRIF.">Routes O et O*E2</td></tr></tbody></table>
   </section>
   <section class="pieges"><h2><span class="n">03</span>Pièges d’examen</h2><ol><li>Process ID différents : adjacence formée. Area ID, Hello/Dead ou masque (réseau broadcast) différents : échec.</li>
 <li>Un <code>router-id</code> saisi sur un processus actif n’est appliqué qu’après <code>clear ip ospf process</code>.</li>
