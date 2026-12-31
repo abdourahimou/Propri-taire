@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Fiches de révision</title>
+<meta name="description" content="40 fiches de révision CCNA 200-301 v1.1 en français, 120 QCM, 12 labs Packet Tracer, exercices de calcul et mémo.">
+<meta property="og:title" content="CCNA 200-301 — Fiches de révision">
+<meta property="og:description" content="40 fiches · 120 QCM · 12 labs · en français">
+<meta property="og:image" content="img/lien-1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --paper:#F4F1EA; --ink:#1C1F26; --ink-2:#5B6470; --accent:#C8432B; --ok:#2E5E4E; --rule:#D6D0C4; --code-bg:#E9E4D8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body { font-family: "Source Sans 3", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.45; font-size: 18px; max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+h1, h2, .top, .kick, .nums b, .toc b { font-family: "Archivo Narrow", sans-serif; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding: 18px 0 10px; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; padding: 40px 0; }
+.hero img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.kick { text-transform: uppercase; letter-spacing: .04em; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+h1 { font-weight: 700; font-size: clamp(64px, 12vw, 120px); line-height: .9; margin: 14px 0 20px; }
+h1 span { color: var(--ink-2); font-size: .55em; }
+h2 { font-weight: 700; font-size: 28px; border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 16px; }
+section { margin-bottom: 44px; }
+.lead { font-size: 20px; margin-bottom: 22px; }
+.small { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+.btn { display: inline-block; background: var(--ink); color: var(--paper); padding: 14px 22px; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .03em; text-decoration: none; }
+.btn:hover { background: var(--accent); }
+.btn.off { background: var(--code-bg); color: var(--ink-2); }
+.nums { list-style: none; }
+.nums li { display: flex; gap: 20px; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 10px 0; }
+.nums b { color: var(--accent); font-size: 36px; min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--rule); display: block; }
+figcaption { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+table.dom { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.dom th { text-align: left; font-family: "Archivo Narrow", sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding: 6px 4px; }
+table.dom td { border-bottom: 1px solid var(--rule); padding: 8px 4px; }
+.toc { list-style: none; columns: 2; column-gap: 32px; font-size: 16px; }
+.toc li { display: grid; grid-template-columns: 34px 1fr; column-gap: 6px; break-inside: avoid; border-bottom: 1px solid var(--rule); padding: 5px 0; }
+.toc b { color: var(--accent); }
+.toc em { grid-column: 2; font-style: normal; font-size: 13px; color: var(--ink-2); }
+.faq dt { font-weight: 700; margin-top: 14px; }
+.faq dd { color: var(--ink-2); margin-bottom: 4px; }
+.bot { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 720px) {
+  .hero, .shots { grid-template-columns: 1fr; }
+  .toc { columns: 1; }
+  .hero img { max-width: 420px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><span>CCNA 200-301 · fiches de révision</span><span>Seidou Hama Abdou Rahimou</span></header>
+<section class="hero">
+  <div>
+    <p class="kick">Examen 200-301 · blueprint v1.1 · en français</p>
+    <h1>CCNA<br><span>200-301</span></h1>
+    <p class="lead">40 fiches de révision recto-verso, pensées pour les étudiants et techniciens francophones. Une notion par fiche : l’essentiel, un schéma, les commandes IOS, les pièges d’examen et trois QCM corrigés.</p>
+    <p><span class="btn off">Lien de vente à renseigner (data/vente.json)</span></p>
+    <p class="small">PDF A5, lisible sur téléphone et imprimable. Version A4 deux pages par feuille incluse.</p>
+  </div>
+  <img src="img/apercu-fiche-23-p1.png" alt="Aperçu de la fiche 23 : OSPFv2, configuration zone unique" width="560" height="794">
+</section>
+
+<section>
+  <h2>Contenu du pack</h2>
+  <ol class="nums">
+    <li><b>40</b><span>fiches recto-verso, réparties selon le poids des six domaines de l’examen</span></li>
+    <li><b>120</b><span>QCM au format de l’examen, avec corrigé justifié</span></li>
+    <li><b>12</b><span>labs Packet Tracer guidés, avec la configuration complète de chaque équipement</span></li>
+    <li><b>6</b><span>séries d’exercices de calcul : sous-réseaux, VLSM, wildcard, IPv6, résumé de routes</span></li>
+    <li><b>1</b><span>mémo A4 de deux pages pour la veille de l’examen</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Aperçu</h2>
+  <div class="shots">
+    <figure><img src="img/apercu-fiche-05-p1.png" alt="Fiche 05, recto" loading="lazy" width="560" height="794"><figcaption>Fiche 05 · recto : l’essentiel et le schéma</figcaption></figure>
+    <figure><img src="img/apercu-fiche-34-p2.png" alt="Fiche 34, verso" loading="lazy" width="560" height="794"><figcaption>Fiche 34 · verso : commandes, pièges, QCM</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Répartition</h2>
+  <table class="dom"><thead><tr><th>Domaine</th><th>Poids</th><th>Fiches</th></tr></thead><tbody>
+  <tr><td>1.0 Network Fundamentals</td><td>20 %</td><td>8</td></tr><tr><td>2.0 Network Access</td><td>20 %</td><td>8</td></tr><tr><td>3.0 IP Connectivity</td><td>25 %</td><td>10</td></tr><tr><td>4.0 IP Services</td><td>10 %</td><td>4</td></tr><tr><td>5.0 Security Fundamentals</td><td>15 %</td><td>6</td></tr><tr><td>6.0 Automation & Programmability</td><td>10 %</td><td>4</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>Sommaire des 40 fiches</h2>
+  <ol class="toc"><li><b>01</b><span>Composants réseau et leurs rôles</span><em>1.1</em></li><li><b>02</b><span>Topologies, cloud et virtualisation</span><em>1.2 · 1.12</em></li><li><b>03</b><span>Câblage et défauts d’interface</span><em>1.3 · 1.4</em></li><li><b>04</b><span>TCP et UDP comparés</span><em>1.5</em></li><li><b>05</b><span>IPv4 : sous-réseaux et adressage privé</span><em>1.6 · 1.7 · 1.10</em></li><li><b>06</b><span>IPv6 : adressage et types</span><em>1.8 · 1.9</em></li><li><b>07</b><span>Principes radio du Wi-Fi</span><em>1.11</em></li><li><b>08</b><span>Commutation et table MAC</span><em>1.13</em></li><li><b>09</b><span>VLAN : ports données et voix</span><em>2.1</em></li><li><b>10</b><span>Trunk 802.1Q et native VLAN</span><em>2.2</em></li><li><b>11</b><span>Routage inter-VLAN</span><em>2.1</em></li><li><b>12</b><span>Découverte L2 : CDP, LLDP</span><em>2.3</em></li><li><b>13</b><span>EtherChannel LACP</span><em>2.4</em></li><li><b>14</b><span>Rapid PVST+ : élection et rôles</span><em>2.5</em></li><li><b>15</b><span>Rapid PVST+ : PortFast et protections</span><em>2.5</em></li><li><b>16</b><span>Architectures WLAN Cisco</span><em>2.6 · 2.7</em></li><li><b>17</b><span>Lire la table de routage</span><em>3.1</em></li><li><b>18</b><span>Décision d’acheminement du routeur</span><em>3.2</em></li><li><b>19</b><span>Routes statiques IPv4</span><em>3.3</em></li><li><b>20</b><span>Routes statiques IPv6</span><em>3.3</em></li><li><b>21</b><span>Routes par défaut et flottantes</span><em>3.3</em></li><li><b>22</b><span>OSPFv2 : voisinage et états</span><em>3.4</em></li><li><b>23</b><span>OSPFv2 : configuration zone unique</span><em>3.4</em></li><li><b>24</b><span>OSPF : DR, BDR, types réseau</span><em>3.4</em></li><li><b>25</b><span>OSPF : router ID et dépannage</span><em>3.4</em></li><li><b>26</b><span>FHRP : HSRP, VRRP, GLBP</span><em>3.5</em></li><li><b>27</b><span>NAT statique, pool et PAT</span><em>4.1</em></li><li><b>28</b><span>Services IP : DHCP, DNS, NTP</span><em>4.2 · 4.3 · 4.6</em></li><li><b>29</b><span>Supervision : SNMP, Syslog, TFTP</span><em>4.4 · 4.5 · 4.9</em></li><li><b>30</b><span>QoS : comportement par saut</span><em>4.7</em></li><li><b>31</b><span>Concepts et politiques de sécurité</span><em>5.1 · 5.2 · 5.4</em></li><li><b>32</b><span>Accès aux équipements : SSH</span><em>5.3 · 4.8 · 2.8</em></li><li><b>33</b><span>AAA et VPN IPsec</span><em>5.8 · 5.5</em></li><li><b>34</b><span>Listes de contrôle d’accès</span><em>5.6</em></li><li><b>35</b><span>Sécurité L2 : port security, snooping</span><em>5.7</em></li><li><b>36</b><span>Wi-Fi : WPA2, WPA3, GUI WLC</span><em>5.9 · 5.10 · 2.9</em></li><li><b>37</b><span>Automatisation, contrôleurs et IA</span><em>6.1 · 6.2 · 6.4</em></li><li><b>38</b><span>SDN : plans et API</span><em>6.3</em></li><li><b>39</b><span>API REST et JSON</span><em>6.5 · 6.7</em></li><li><b>40</b><span>Ansible et Terraform</span><em>6.6</em></li></ol>
+</section>
+
+<section>
+  <h2>Questions fréquentes</h2>
+  <dl class="faq">
+    <dt>Les fiches suivent-elles la version actuelle de l’examen ?</dt>
+    <dd>Oui : le blueprint officiel CCNA 200-301 v1.1, y compris l’IA en exploitation réseau, Ansible et Terraform.</dd>
+    <dt>Faut-il du matériel Cisco ?</dt>
+    <dd>Non. Les labs utilisent Cisco Packet Tracer, gratuit avec un compte Cisco Networking Academy.</dd>
+    <dt>Puis-je imprimer les fiches ?</dt>
+    <dd>Oui, en A5 recto-verso ou en A4 avec le recto et le verso d’une fiche sur la même feuille.</dd>
+    <dt>Le document est-il officiel ?</dt>
+    <dd>Non. C’est un support indépendant, ni produit ni approuvé par Cisco.</dd>
+  </dl>
+  <p><span class="btn off">Lien de vente à renseigner (data/vente.json)</span></p>
+  
+</section>
+
+<footer class="bot">Seidou Hama Abdou Rahimou · Cisco, CCNA et IOS sont des marques de Cisco Systems, Inc.</footer>
+</body>
+</html>
