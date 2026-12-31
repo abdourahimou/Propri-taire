@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 200-301 — Mémo de la veille</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&text=%E2%86%92%E2%86%94%E2%89%88%E2%98%91%E2%98%90&display=swap">
+<style>
+/* Charte — Fiches CCNA 200-301 */
+:root {
+  --paper: #F4F1EA;
+  --ink: #1C1F26;
+  --ink-2: #5B6470;
+  --accent: #C8432B;
+  --ok: #2E5E4E;
+  --rule: #D6D0C4;
+  --code-bg: #E9E4D8;
+  --hair: 0.5pt;
+  --f-title: "Archivo Narrow", "Archivo", sans-serif;
+  --f-text: "Source Sans 3", sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+html, body { background: var(--paper); }
+
+body {
+  font-family: var(--f-text);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  hyphens: auto;
+}
+
+/* ---- Page A5 : marges 12 mm, grille 6 colonnes, gouttière 4 mm ---- */
+.page {
+  width: 148mm;
+  height: 210mm;
+  padding: 12mm 12mm 13mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+}
+
+/* ---- Bandeau ---- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  align-items: end;
+  padding-bottom: 1.6mm;
+  border-bottom: var(--hair) solid var(--ink);
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+.band .dom { grid-column: 1 / 4; }
+.band .obj { grid-column: 4 / 6; color: var(--ink); }
+.band .num {
+  grid-column: 6 / 7;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.band .num small { font-size: 8pt; color: var(--ink-2); letter-spacing: 0.04em; }
+.band.cont .num { font-size: 11pt; }
+
+h1 {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: 19pt;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 3.2mm 0 2.6mm;
+}
+
+h2 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: var(--hair) solid var(--ink);
+  padding-top: 1.1mm;
+  margin-bottom: 1.4mm;
+}
+h2 .n { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+
+section, .attend, figure { margin-bottom: 2.2mm; }
+
+/* ---- Ce que l'examen attend ---- */
+.attend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 1.4mm 0;
+}
+.attend .lbl {
+  grid-column: 1 / 2;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.2;
+  hyphens: none;
+}
+.attend p { grid-column: 2 / 7; font-size: 10pt; line-height: 1.3; }
+
+/* ---- L'essentiel ---- */
+ol.ess { list-style: none; counter-reset: e; }
+ol.ess > li {
+  counter-increment: e;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1.1mm;
+}
+ol.ess > li::before {
+  content: counter(e, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.2mm;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 7.5pt;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+b, strong { font-weight: 700; }
+
+code {
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  font-variant-ligatures: none;
+}
+p code, li code, td.role code, .qcm code {
+  background: var(--code-bg);
+  padding: 0 0.6mm;
+  white-space: nowrap;
+}
+
+/* Mini-tableau de référence dans l'essentiel */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1mm 0 0.6mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+}
+table.ref th, table.ref td {
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.5mm 1mm;
+  text-align: right;
+}
+table.ref th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; width: 17%;
+}
+table.ref th:first-child, table.ref td:first-child { text-align: left; }
+table.ref td { font-family: var(--f-mono); font-size: 8pt; line-height: 1.2; }
+
+/* ---- Schéma ---- */
+figure.schema { margin-top: auto; }
+figure.schema svg { display: block; width: 100%; height: auto; }
+figure.schema figcaption {
+  font-size: 8pt;
+  color: var(--ink-2);
+  border-top: var(--hair) solid var(--rule);
+  margin-top: 1mm;
+  padding-top: 0.8mm;
+  line-height: 1.3;
+}
+figure.schema figcaption b { color: var(--ink); font-family: var(--f-title); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 7pt; margin-right: 1.2mm; }
+
+/* ---- Commandes clés ---- */
+table.cmd {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.cmd th {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  text-align: left; padding: 0 1.2mm 0.6mm; border-bottom: var(--hair) solid var(--ink);
+}
+table.cmd td {
+  vertical-align: top;
+  border-bottom: var(--hair) solid var(--rule);
+  padding: 0.55mm 1.2mm;
+}
+table.cmd td.c {
+  width: 63%;
+  background: var(--code-bg);
+  font-family: var(--f-mono);
+  font-size: 8.5pt;
+  line-height: 1.3;
+  padding-left: 4.2mm;
+  text-indent: -3mm;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+table.cmd td.c .p { color: var(--ink-2); }
+table.cmd td.role { font-size: 8.5pt; line-height: 1.25; hyphens: none; }
+table.cmd tr.show td.c { font-weight: 600; }
+table.cmd tr.show td.role::before {
+  content: "VÉRIF. ";
+  font-family: var(--f-title); font-weight: 600; font-size: 6.5pt;
+  letter-spacing: 0.04em; color: var(--ok);
+}
+
+/* ---- Pièges ---- */
+.pieges h2 { color: var(--accent); border-top-color: var(--accent); }
+.pieges ol { list-style: none; counter-reset: p; }
+.pieges li {
+  counter-increment: p;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 0.9mm;
+  font-size: 9.5pt;
+}
+.pieges li::before {
+  content: "P" counter(p);
+  position: absolute; left: 0; top: 0.1mm;
+  font-family: var(--f-title); font-weight: 700; font-size: 7.5pt;
+  color: var(--accent);
+}
+
+/* ---- Auto-test ---- */
+.qcm ol.q { list-style: none; counter-reset: q; }
+.qcm ol.q > li {
+  counter-increment: q;
+  position: relative;
+  padding-left: 5mm;
+  margin-bottom: 1mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.qcm ol.q > li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 0;
+  font-family: var(--f-title); font-weight: 700; font-size: 8.5pt;
+}
+.qcm ul.o {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  row-gap: 0.2mm;
+  margin-top: 0.5mm;
+}
+.qcm ul.o.one { grid-template-columns: 1fr; }
+.qcm ul.o.four { grid-template-columns: repeat(4, 1fr); }
+.qcm ul.o li { padding-left: 3.6mm; text-indent: -3.6mm; font-variant-ligatures: none; }
+.reponses, table.cmd td.role { font-variant-ligatures: none; }
+.qcm ul.o li .l { font-family: var(--f-title); font-weight: 700; display: inline-block; width: 3.6mm; text-indent: 0; }
+
+/* ---- Mnémotechnique ---- */
+.mnemo {
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-size: 9pt;
+}
+.mnemo .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 7pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+  margin-right: 1.6mm;
+}
+
+/* ---- Réponses tête-bêche ---- */
+.reponses {
+  margin-top: auto;
+  transform: rotate(180deg);
+  border-bottom: var(--hair) solid var(--ink);
+  padding-bottom: 1mm;
+  font-size: 7.3pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.reponses .lbl {
+  font-family: var(--f-title); font-weight: 600; font-size: 6.8pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  margin-right: 1.4mm;
+}
+.reponses .a { font-family: var(--f-title); font-weight: 700; color: var(--ok); margin-right: 0.6mm; }
+.reponses p + p { margin-top: 0.3mm; }
+
+/* ---- Pied de page ---- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 6mm;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 4mm;
+  border-top: var(--hair) solid var(--rule);
+  padding-top: 1mm;
+  font-family: var(--f-title);
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.foot .t { grid-column: 1 / 4; }
+.foot .brand { grid-column: 4 / 6; min-height: 3mm; color: var(--ink); white-space: nowrap; }
+.foot .pg { grid-column: 6 / 7; text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---- SVG ---- */
+svg text { font-family: var(--f-text); fill: var(--ink); }
+svg .m { font-family: var(--f-mono); }
+svg .t2 { fill: var(--ink-2); }
+svg .acc { fill: var(--accent); }
+
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+
+
+code.p { background: none; padding: 0; white-space: nowrap; }
+table.ex { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1.6mm; }
+table.ex th { font-family: var(--f-title); font-weight: 600; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); text-align: left; border-bottom: var(--hair) solid var(--ink); padding: 0 1mm .6mm; }
+table.ex td { border-bottom: var(--hair) solid var(--rule); padding: .9mm 1mm; font-size: 9pt; vertical-align: top; }
+table.ex td.n { font-family: var(--f-title); font-weight: 700; color: var(--ink-2); width: 5mm; }
+table.ex td.m, table.ex td.m code { font-family: var(--f-mono); font-size: 8.5pt; }
+table.ex td.blank { height: 6.2mm; border-left: var(--hair) solid var(--rule); }
+table.ex td.ans { color: var(--ok); }
+.lead { font-size: 9.5pt; margin-bottom: 2mm; }
+.sec-title { font-family: var(--f-title); font-weight: 700; font-size: 13pt; margin: 2.4mm 0 1.6mm; }
+.note { font-size: 8pt; color: var(--ink-2); }
+
+@page { size: 210mm 297mm; margin: 0; } .page { width: 210mm; height: 297mm; }
+
+.cols { column-count: 3; column-gap: 5mm; column-fill: balance; height: 252mm; }
+.blk { break-inside: avoid; margin-bottom: 3mm; }
+.blk h2 { margin-bottom: .8mm; }
+table.mm { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.mm td { border-bottom: var(--hair) solid var(--rule); padding: .45mm .6mm; font-size: 9pt; line-height: 1.22; vertical-align: top; }
+table.mm td.m, table.mm td code { font-family: var(--f-mono); font-size: 8.5pt; background: none; padding: 0; }
+table.mm td.r { text-align: right; }
+table.mm.st .v { color: var(--ink-2); }
+table.mm.st .k code { font-weight: 600; }
+.blk .note { font-size: 8pt; margin-top: .6mm; }
+.memo-title { font-family: var(--f-title); font-weight: 700; font-size: 20pt; line-height: 1; margin: 2.6mm 0 1.4mm; }
+
+</style>
+</head>
+<body>
+<section class="page"><header class="band"><span class="dom">Bonus · Mémo</span><span class="obj">À relire la veille</span><span class="num">M1<small>/2</small></span></header>
+<div class="memo-title">Mémo de la veille</div>
+<div class="cols">
+
+<div class="blk"><h2>Distances administratives</h2>
+<table class="mm"><tbody><tr><td>Connectée</td><td class="r">0</td></tr><tr><td>Statique</td><td class="r">1</td></tr><tr><td>eBGP</td><td class="r">20</td></tr><tr><td>EIGRP interne</td><td class="r">90</td></tr><tr><td>OSPF</td><td class="r">110</td></tr><tr><td>IS-IS</td><td class="r">115</td></tr><tr><td>RIP</td><td class="r">120</td></tr><tr><td>EIGRP externe</td><td class="r">170</td></tr><tr><td>iBGP</td><td class="r">200</td></tr><tr><td>Inconnue (jamais installée)</td><td class="r">255</td></tr></tbody></table>
+<p class="note">Ordre de choix : préfixe le plus long, puis AD, puis métrique.</p></div>
+
+<div class="blk"><h2>Masques</h2>
+<table class="mm"><tbody><tr><td>/16</td><td><code class="p">255.255.0.0</code></td><td class="r">65 534</td></tr><tr><td>/20</td><td><code class="p">255.255.240.0</code></td><td class="r">4 094</td></tr><tr><td>/21</td><td><code class="p">255.255.248.0</code></td><td class="r">2 046</td></tr><tr><td>/22</td><td><code class="p">255.255.252.0</code></td><td class="r">1 022</td></tr><tr><td>/23</td><td><code class="p">255.255.254.0</code></td><td class="r">510</td></tr><tr><td>/24</td><td><code class="p">255.255.255.0</code></td><td class="r">254</td></tr><tr><td>/25</td><td><code class="p">255.255.255.128</code></td><td class="r">126</td></tr><tr><td>/26</td><td><code class="p">255.255.255.192</code></td><td class="r">62</td></tr><tr><td>/27</td><td><code class="p">255.255.255.224</code></td><td class="r">30</td></tr><tr><td>/28</td><td><code class="p">255.255.255.240</code></td><td class="r">14</td></tr><tr><td>/29</td><td><code class="p">255.255.255.248</code></td><td class="r">6</td></tr><tr><td>/30</td><td><code class="p">255.255.255.252</code></td><td class="r">2</td></tr><tr><td>/31</td><td><code class="p">255.255.255.254</code></td><td class="r">2 (P2P)</td></tr><tr><td>/32</td><td><code class="p">255.255.255.255</code></td><td class="r">hôte</td></tr></tbody></table>
+<p class="note">Pas = 256 − octet du masque. Wildcard = 255 − octet du masque.</p></div>
+
+<div class="blk"><h2>Plages IPv4</h2>
+<table class="mm st"><tbody><tr><td><span class="k">Privées (RFC 1918)</span><br><span class="v"><code class="p">10/8 · 172.16/12 · 192.168/16</code></span></td></tr><tr><td><span class="k">APIPA</span><br><span class="v"><code class="p">169.254.0.0/16</code></span></td></tr><tr><td><span class="k">Loopback</span><br><span class="v"><code class="p">127.0.0.0/8</code></span></td></tr><tr><td><span class="k">Multicast</span><br><span class="v"><code class="p">224.0.0.0/4</code></span></td></tr><tr><td><span class="k">Documentation (RFC 5737)</span><br><span class="v"><code class="p">192.0.2.0/24</code><br><code class="p">198.51.100.0/24</code><br><code class="p">203.0.113.0/24</code></span></td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>IPv6</h2>
+<table class="mm"><tbody><tr><td>GUA</td><td><code class="p">2000::/3</code></td></tr><tr><td>ULA</td><td><code class="p">FC00::/7</code></td></tr><tr><td>Link-local</td><td><code class="p">FE80::/10</code></td></tr><tr><td>Multicast</td><td><code class="p">FF00::/8</code></td></tr><tr><td>Tous les nœuds</td><td><code class="p">FF02::1</code></td></tr><tr><td>Tous les routeurs</td><td><code class="p">FF02::2</code></td></tr><tr><td>Solicited-node</td><td><code class="p">FF02::1:FF00:0/104</code></td></tr><tr><td>Loopback / non spécifiée</td><td><code class="p">::1 · ::</code></td></tr><tr><td>Défaut</td><td><code class="p">::/0</code></td></tr></tbody></table>
+<p class="note">EUI-64 : FFFE au milieu, 7<sup>e</sup> bit inversé.</p></div>
+
+<div class="blk"><h2>Ports TCP</h2>
+<table class="mm"><tbody><tr><td>FTP</td><td class="r">20, 21</td></tr><tr><td>SSH / SCP / SFTP</td><td class="r">22</td></tr><tr><td>Telnet</td><td class="r">23</td></tr><tr><td>SMTP</td><td class="r">25</td></tr><tr><td>DNS</td><td class="r">53</td></tr><tr><td>HTTP</td><td class="r">80</td></tr><tr><td>POP3</td><td class="r">110</td></tr><tr><td>IMAP</td><td class="r">143</td></tr><tr><td>HTTPS</td><td class="r">443</td></tr><tr><td>NETCONF</td><td class="r">830</td></tr><tr><td>TACACS+</td><td class="r">49</td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>Ports UDP</h2>
+<table class="mm"><tbody><tr><td>DNS</td><td class="r">53</td></tr><tr><td>DHCP serveur / client</td><td class="r">67 / 68</td></tr><tr><td>TFTP</td><td class="r">69</td></tr><tr><td>NTP</td><td class="r">123</td></tr><tr><td>SNMP / traps</td><td class="r">161 / 162</td></tr><tr><td>Syslog</td><td class="r">514</td></tr><tr><td>RADIUS</td><td class="r">1812 / 1813</td></tr><tr><td>IKE / NAT-T</td><td class="r">500 / 4500</td></tr><tr><td>CAPWAP</td><td class="r">5246 / 5247</td></tr></tbody></table>
+<p class="note">IP 50 = ESP · IP 51 = AH · IP 89 = OSPF.</p></div>
+
+<div class="blk"><h2>Spanning Tree</h2>
+<table class="mm st"><tbody><tr><td><span class="k">Priorité par défaut</span><br><span class="v">32768 + VLAN</span></td></tr><tr><td><span class="k">Pas de priorité</span><br><span class="v">4096</span></td></tr><tr><td><span class="k">root primary / secondary</span><br><span class="v">24576 / 28672</span></td></tr><tr><td><span class="k">Hello, max age, forward delay</span><br><span class="v">2 s, 20 s, 15 s</span></td></tr><tr><td><span class="k">Coût 10 M / 100 M / 1 G / 10 G</span><br><span class="v">100 / 19 / 4 / 2</span></td></tr><tr><td><span class="k">États RSTP</span><br><span class="v">discarding, learning, forwarding</span></td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>OSPFv2</h2>
+<table class="mm st"><tbody><tr><td><span class="k">Hello / Dead (broadcast, P2P)</span><br><span class="v">10 / 40 s</span></td></tr><tr><td><span class="k">Bande passante de référence</span><br><span class="v">100 Mbit/s</span></td></tr><tr><td><span class="k">Priorité d’interface</span><br><span class="v">1 (0 = jamais DR)</span></td></tr><tr><td><span class="k">Multicast</span><br><span class="v">224.0.0.5 / .6</span></td></tr><tr><td><span class="k">RID</span><br><span class="v">manuel > loopback > physique</span></td></tr><tr><td><span class="k">États</span><br><span class="v">Down, Init, 2-Way, ExStart, Exchange, Loading, Full</span></td></tr></tbody></table>
+</div>
+</div><footer class="foot"><span class="t">CCNA 200-301 — Mémo de la veille</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">1</span></footer></section>
+<section class="page"><header class="band"><span class="dom">Bonus · Mémo</span><span class="obj">À relire la veille</span><span class="num">M2<small>/2</small></span></header>
+<div class="cols" style="height:263mm">
+
+<div class="blk"><h2>Valeurs par défaut</h2>
+<table class="mm"><tbody><tr><td>Table MAC (aging)</td><td class="r">300 s</td></tr><tr><td>Cache ARP (routeur Cisco)</td><td class="r">4 h</td></tr><tr><td>CDP annonce / holdtime</td><td class="r">60 / 180 s</td></tr><tr><td>LLDP annonce / holdtime</td><td class="r">30 / 120 s</td></tr><tr><td>HSRP hello / hold, priorité</td><td class="r">3 / 10 s, 100</td></tr><tr><td>VRRP priorité, préemption</td><td class="r">100, oui</td></tr><tr><td>HSRP préemption</td><td class="r">non</td></tr><tr><td>exec-timeout</td><td class="r">10 min</td></tr><tr><td>NAT dynamique (expiration)</td><td class="r">24 h</td></tr><tr><td>Port security max, violation</td><td class="r">1, shutdown</td></tr><tr><td>DAI (ports untrusted)</td><td class="r">15 ARP/s</td></tr><tr><td>errdisable recovery</td><td class="r">300 s</td></tr><tr><td>ntp master</td><td class="r">stratum 8</td></tr><tr><td>Native VLAN</td><td class="r">1</td></tr><tr><td>VLAN normaux / étendus</td><td class="r">1–1005 / 1006–4094</td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>Codes de la table de routage</h2>
+<table class="mm"><tbody><tr><td class="m">C</td><td>connecté</td></tr><tr><td class="m">L</td><td>local (adresse de l’interface)</td></tr><tr><td class="m">S</td><td>statique</td></tr><tr><td class="m">O</td><td>OSPF intra-area</td></tr><tr><td class="m">O IA</td><td>OSPF inter-area</td></tr><tr><td class="m">O E1 / E2</td><td>OSPF externe</td></tr><tr><td class="m">D</td><td>EIGRP</td></tr><tr><td class="m">R</td><td>RIP</td></tr><tr><td class="m">B</td><td>BGP</td></tr><tr><td class="m">*</td><td>candidat par défaut</td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>Syslog</h2>
+<table class="mm"><tbody><tr><td>0 emergency</td><td>4 warning</td></tr><tr><td>1 alert</td><td>5 notification</td></tr><tr><td>2 critical</td><td>6 informational</td></tr><tr><td>3 error</td><td>7 debugging</td></tr></tbody></table>
+<p class="note">Un niveau inclut tous les niveaux plus graves (numéro plus petit).</p></div>
+
+<div class="blk"><h2>QoS (DSCP)</h2>
+<table class="mm"><tbody><tr><td class="m">EF</td><td>46 · voix</td></tr><tr><td class="m">AF41</td><td>34 · vidéo interactive</td></tr><tr><td class="m">CS6</td><td>48 · contrôle réseau</td></tr><tr><td class="m">BE / CS0</td><td>0 · best effort</td></tr><tr><td class="m">AFxy</td><td>x = classe, y = rejet</td></tr></tbody></table>
+<p class="note">Voix : ≤ 150 ms, gigue ≤ 30 ms, perte ≤ 1 %.</p></div>
+
+<div class="blk"><h2>Wi-Fi</h2>
+<table class="mm"><tbody><tr><td>2,4 GHz non chevauchants</td><td>1, 6, 11</td></tr><tr><td>WPA / WPA2 / WPA3</td><td>TKIP / AES-CCMP / SAE</td></tr><tr><td>PSK</td><td>8 à 63 caractères</td></tr><tr><td>QoS WLC</td><td>Platinum, Gold, Silver, Bronze</td></tr><tr><td>Accès au média</td><td>CSMA/CA, half-duplex</td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>REST</h2>
+<table class="mm"><tbody><tr><td>Create · Read</td><td>POST · GET</td></tr><tr><td>Update · Delete</td><td>PUT/PATCH · DELETE</td></tr><tr><td>200 · 201 · 204</td><td>OK · Created · No Content</td></tr><tr><td>400 · 401 · 403 · 404</td><td>requête · auth · interdit · introuvable</td></tr><tr><td>500</td><td>erreur serveur</td></tr></tbody></table>
+</div>
+
+<div class="blk"><h2>Commandes show essentielles</h2>
+<table class="mm st"><tbody><tr><td><span class="k"><code class="p">show ip interface brief</code></span><br><span class="v">adresses, état</span></td></tr><tr><td><span class="k"><code class="p">show interfaces</code></span><br><span class="v">erreurs, duplex</span></td></tr><tr><td><span class="k"><code class="p">show interfaces status</code></span><br><span class="v">ports, VLAN, vitesse</span></td></tr><tr><td><span class="k"><code class="p">show vlan brief</code></span><br><span class="v">VLAN et ports d’accès</span></td></tr><tr><td><span class="k"><code class="p">show interfaces trunk</code></span><br><span class="v">trunks, native</span></td></tr><tr><td><span class="k"><code class="p">show spanning-tree vlan 10</code></span><br><span class="v">root, rôles</span></td></tr><tr><td><span class="k"><code class="p">show etherchannel summary</code></span><br><span class="v">Po, flags</span></td></tr><tr><td><span class="k"><code class="p">show cdp neighbors detail</code></span><br><span class="v">voisins, IP</span></td></tr><tr><td><span class="k"><code class="p">show mac address-table</code></span><br><span class="v">table MAC</span></td></tr><tr><td><span class="k"><code class="p">show ip route</code></span><br><span class="v">table de routage</span></td></tr><tr><td><span class="k"><code class="p">show ip ospf neighbor</code></span><br><span class="v">voisins OSPF</span></td></tr><tr><td><span class="k"><code class="p">show ip protocols</code></span><br><span class="v">RID, réseaux</span></td></tr><tr><td><span class="k"><code class="p">show ip nat translations</code></span><br><span class="v">traductions</span></td></tr><tr><td><span class="k"><code class="p">show access-lists</code></span><br><span class="v">ACL, compteurs</span></td></tr><tr><td><span class="k"><code class="p">show port-security interface</code></span><br><span class="v">violations</span></td></tr><tr><td><span class="k"><code class="p">show ip dhcp snooping binding</code></span><br><span class="v">liaisons</span></td></tr><tr><td><span class="k"><code class="p">show standby brief</code></span><br><span class="v">HSRP</span></td></tr><tr><td><span class="k"><code class="p">show ntp status</code></span><br><span class="v">synchro</span></td></tr><tr><td><span class="k"><code class="p">show ipv6 interface brief</code></span><br><span class="v">IPv6</span></td></tr><tr><td><span class="k"><code class="p">show running-config</code></span><br><span class="v">configuration active</span></td></tr></tbody></table>
+</div>
+</div><footer class="foot"><span class="t">CCNA 200-301 — Mémo de la veille</span><span class="brand" data-brand>Seidou Hama Abdou Rahimou</span><span class="pg">2</span></footer></section>
+</body>
+</html>
